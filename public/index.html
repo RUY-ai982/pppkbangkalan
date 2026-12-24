@@ -4310,6 +4310,16 @@
               </button>
             </div>
           </div>
+          <div id="inbox-ai-auto-wrap" class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2 text-slate-700">
+              <span class="font-semibold text-slate-900">Asisten Balasan AI:</span>
+              <span id="inbox-ai-status-badge" class="inline-block px-2 py-0.5 rounded border border-slate-300 bg-white font-semibold text-slate-600">Balas Otomatis Nonaktif</span>
+              <span id="inbox-ai-key-note" class="text-[11px] text-slate-500"></span>
+            </div>
+            <button id="btn-toggle-inbox-ai-auto" type="button" onclick="toggleGasInboxAiAutoReply()" class="hidden px-3 py-1.5 text-xs font-semibold rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 whitespace-nowrap">
+              Aktifkan Balas Otomatis
+            </button>
+          </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
@@ -5159,8 +5169,14 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Balasan / Tanggapan Pengelola</label>
-            <textarea id="inbox-reply-text" rows="3" placeholder="Tuliskan balasan resmi untuk pegawai atau catatan tindak lanjut..." class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <label for="inbox-reply-text" class="block font-semibold text-slate-700">Balasan / Tanggapan Pengelola</label>
+              <button id="btn-inbox-ai-draft" type="button" onclick="generateGasAiInboxDraft()" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100">
+                Buat Draf Balasan AI
+              </button>
+            </div>
+            <textarea id="inbox-reply-text" rows="4" placeholder="Tuliskan balasan resmi untuk pegawai atau catatan tindak lanjut..." class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></textarea>
+            <p id="inbox-ai-draft-note" class="text-[11px] text-slate-500 mt-1">Draf AI dibuat dari konteks layanan &amp; periode aktif tanpa mengirim data identitas pribadi pengirim. Periksa sebelum menyimpan.</p>
           </div>
           <div id="inbox-reply-readonly-note" class="hidden text-slate-500 italic">
             Mode pemantauan (Dashboard): hanya dapat melihat detail tanpa mengubah status atau mengirim balasan.
@@ -16594,6 +16610,8 @@
     if (elSud) elSud.textContent = sudah;
     if (elTin) elTin.textContent = tindak;
 
+    syncInboxAiAutoReplyUi_(data);
+
     var flt = getActiveInboxFilterValues();
     var q = flt.search.trim().toLowerCase();
     var filtered = list.filter(function (m) {
@@ -16646,7 +16664,12 @@
           '<td class="py-3 px-4 max-w-md">' +
             '<div class="font-semibold text-slate-900">' + escapeHtml(m.Subjek) + '</div>' +
             '<div class="text-slate-600 mt-0.5 line-clamp-2">' + escapeHtml(m.Isi_Pesan) + '</div>' +
-            (m.Balasan_Admin ? '<div class="text-[11px] text-emerald-700 mt-1 font-medium">Balasan: ' + escapeHtml(m.Balasan_Admin) + '</div>' : '') +
+            (m.Balasan_Admin
+              ? '<div class="text-[11px] text-emerald-700 mt-1 font-medium">' +
+                  (m.Dibalas_Oleh === 'Asisten AI Layanan' ? 'Balasan AI: ' : 'Balasan: ') +
+                  escapeHtml(m.Balasan_Admin) +
+                '</div>'
+              : '') +
           '</td>' +
           '<td class="py-3 px-4 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded border font-semibold ' + badgeCls + '">' + escapeHtml(m.Status) + '</span></td>' +
           '<td class="py-3 px-4 text-right whitespace-nowrap">' +
@@ -16679,6 +16702,8 @@
     var statusSel = document.getElementById('inbox-reply-status');
     var replyText = document.getElementById('inbox-reply-text');
     var submitBtn = document.getElementById('inbox-reply-submit');
+    var draftBtn = document.getElementById('btn-inbox-ai-draft');
+    var draftNote = document.getElementById('inbox-ai-draft-note');
     var roNote = document.getElementById('inbox-reply-readonly-note');
     var isDashboardOnly = APP_STATE.adminData.session && APP_STATE.adminData.session.role === 'Dashboard';
 
@@ -16689,6 +16714,16 @@
     if (submitBtn) {
       if (isDashboardOnly) submitBtn.classList.add('hidden');
       else submitBtn.classList.remove('hidden');
+    }
+    if (draftBtn) {
+      draftBtn.disabled = false;
+      draftBtn.textContent = 'Buat Draf Balasan AI';
+      if (isDashboardOnly) draftBtn.classList.add('hidden');
+      else draftBtn.classList.remove('hidden');
+    }
+    if (draftNote) {
+      if (isDashboardOnly) draftNote.classList.add('hidden');
+      else draftNote.classList.remove('hidden');
     }
     if (roNote) {
       if (isDashboardOnly) roNote.classList.remove('hidden');
@@ -16752,6 +16787,137 @@
             renderAdminInboxSection();
           }
           loadAdminDashboard(APP_STATE.adminData.activePeriodeId, true);
+        })
+        .catch(showError);
+    });
+  }
+
+  function syncInboxAiAutoReplyUi_(data) {
+    var badge = document.getElementById('inbox-ai-status-badge');
+    var note = document.getElementById('inbox-ai-key-note');
+    var btn = document.getElementById('btn-toggle-inbox-ai-auto');
+    if (!data) return;
+    var isOn = Boolean(data.inboxAiAutoReply);
+    var hasKey = Boolean(data.inboxAiKeyConfigured);
+    var role = data.session ? data.session.role : '';
+    var isSuperAdmin = role === 'SuperAdmin';
+
+    if (badge) {
+      if (isOn && hasKey) {
+        badge.textContent = 'Balas Otomatis Aktif';
+        badge.className = 'inline-block px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 font-semibold text-emerald-700';
+      } else if (isOn && !hasKey) {
+        badge.textContent = 'Menunggu GEMINI_API_KEY';
+        badge.className = 'inline-block px-2 py-0.5 rounded border border-amber-200 bg-amber-50 font-semibold text-amber-800';
+      } else {
+        badge.textContent = 'Balas Otomatis Nonaktif';
+        badge.className = 'inline-block px-2 py-0.5 rounded border border-slate-300 bg-white font-semibold text-slate-600';
+      }
+    }
+    if (note) {
+      if (!hasKey) {
+        note.textContent = 'Tambahkan GEMINI_API_KEY di Project Settings > Script Properties Apps Script agar Draf AI & Balas Otomatis dapat berjalan.';
+      } else if (isOn) {
+        note.textContent = 'Setiap pesan baru akan mendapat balasan awal otomatis dan tetap dapat diedit pengelola.';
+      } else {
+        note.textContent = 'Mode Draf AI tersedia di tombol Baca & Balas.';
+      }
+    }
+    if (btn) {
+      if (!isSuperAdmin) {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+        if (isOn) {
+          btn.textContent = 'Nonaktifkan Balas Otomatis';
+          btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 whitespace-nowrap';
+        } else {
+          btn.textContent = 'Aktifkan Balas Otomatis';
+          btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 whitespace-nowrap';
+        }
+      }
+    }
+  }
+
+  function generateGasAiInboxDraft() {
+    var targetMsgId = APP_STATE.selectedInboxId;
+    if (!targetMsgId) return;
+    var replyText = document.getElementById('inbox-reply-text');
+    var draftBtn = document.getElementById('btn-inbox-ai-draft');
+    if (draftBtn) {
+      draftBtn.disabled = true;
+      draftBtn.textContent = 'Menyusun draf...';
+    }
+    gasCall('generateAiInboxReplyDraft', [APP_STATE.token, targetMsgId])
+      .then(function (res) {
+        if (draftBtn) {
+          draftBtn.disabled = false;
+          draftBtn.textContent = 'Buat Draf Balasan AI';
+        }
+        if (res && res.draft && replyText) {
+          replyText.value = res.draft;
+          replyText.focus();
+          Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'Draf AI siap diperiksa sebelum disimpan',
+            showConfirmButton: false,
+            timer: 2600
+          });
+        } else {
+          showError(new Error('Draf AI tidak berisi teks. Silakan coba lagi.'));
+        }
+      })
+      .catch(function (err) {
+        if (draftBtn) {
+          draftBtn.disabled = false;
+          draftBtn.textContent = 'Buat Draf Balasan AI';
+        }
+        showError(err);
+      });
+  }
+
+  function toggleGasInboxAiAutoReply() {
+    if (!APP_STATE.adminData) return;
+    var currentOn = Boolean(APP_STATE.adminData.inboxAiAutoReply);
+    var nextOn = !currentOn;
+    var hasKey = Boolean(APP_STATE.adminData.inboxAiKeyConfigured);
+    if (nextOn && !hasKey) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'GEMINI_API_KEY Belum Diatur',
+        text: 'Tambahkan properti GEMINI_API_KEY terlebih dahulu pada Project Settings > Script Properties di Google Apps Script, lalu muat ulang dashboard.',
+        confirmButtonColor: '#13293D'
+      });
+      return;
+    }
+    Swal.fire({
+      icon: 'question',
+      title: nextOn ? 'Aktifkan Balas Otomatis AI?' : 'Nonaktifkan Balas Otomatis AI?',
+      text: nextOn
+        ? 'Setiap pesan baru di Inbox Layanan akan langsung menerima balasan awal otomatis dari Asisten AI (tetap dapat diedit admin).'
+        : 'Pesan baru tidak lagi dibalas otomatis. Admin tetap dapat memakai tombol Buat Draf Balasan AI.',
+      showCancelButton: true,
+      confirmButtonText: nextOn ? 'Ya, Aktifkan' : 'Ya, Nonaktifkan',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: nextOn ? '#4338CA' : '#DC2626'
+    }).then(function (result) {
+      if (!result.isConfirmed) return;
+      showLoading('Menyimpan pengaturan AI Inbox...');
+      gasCall('setInboxAiAutoReplyConfig', [APP_STATE.token, nextOn])
+        .then(function (res) {
+          Swal.close();
+          APP_STATE.adminData.inboxAiAutoReply = Boolean(res && res.enabled);
+          if (res && typeof res.keyConfigured === 'boolean') {
+            APP_STATE.adminData.inboxAiKeyConfigured = res.keyConfigured;
+          }
+          syncInboxAiAutoReplyUi_(APP_STATE.adminData);
+          Swal.fire({
+            icon: 'success',
+            title: nextOn ? 'Balas Otomatis AI Aktif' : 'Balas Otomatis AI Nonaktif',
+            confirmButtonColor: '#13293D'
+          });
         })
         .catch(showError);
     });
