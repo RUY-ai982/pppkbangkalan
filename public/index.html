@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LAYANAN DIGITAL PERPANJANGAN TANPA TATAP MUKA</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <style>
@@ -287,6 +287,14 @@
             <div id="header-user-meta" class="text-xs text-slate-500"></div>
           </div>
           <button
+            id="btn-admin-akun-profil"
+            type="button"
+            onclick="openOpdProfilAkunModal('profil')"
+            class="hidden px-3 py-2 text-xs font-semibold text-[#13293D] bg-slate-100 border border-slate-300 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap"
+          >
+            Profil &amp; Password
+          </button>
+          <button
             type="button"
             onclick="handleLogout()"
             class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
@@ -519,6 +527,7 @@
                 id="input-admin-user"
                 type="text"
                 required
+                autocomplete="username"
                 placeholder="Masukkan username (mis. superadmin / diskominfo)"
                 class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#13293D]"
               />
@@ -529,6 +538,7 @@
                 id="input-admin-pass"
                 type="password"
                 required
+                autocomplete="current-password"
                 placeholder="Masukkan password"
                 class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#13293D]"
               />
@@ -540,6 +550,15 @@
             >
               Masuk Konsol Pengelola
             </button>
+            <div class="text-center pt-1">
+              <button
+                type="button"
+                onclick="showAdminForgotPasswordHelp()"
+                class="text-xs font-semibold text-[#13293D] hover:underline"
+              >
+                Lupa / Reset Password OPD atau Pengelola?
+              </button>
+            </div>
           </form>
         </div>
       </div>
@@ -599,7 +618,7 @@
               <div class="flex flex-wrap items-center justify-center gap-1.5">
                 <label class="cursor-pointer px-2.5 py-1 text-[11px] font-semibold bg-[#13293D] text-white rounded-md hover:bg-[#1b3a56]">
                   <span id="pppk-pasfoto-upload-label">Upload Foto</span>
-                  <input id="pppk-pasfoto-input" type="file" accept="image/jpeg,image/png,image/webp" onchange="handlePPPKPasFotoSelect(event)" class="hidden" />
+                  <input id="pppk-pasfoto-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="handlePPPKPasFotoSelect(event)" class="hidden" />
                 </label>
                 <button id="pppk-pasfoto-view-btn" type="button" onclick="openPppkPasFotoModal()" class="hidden px-2 py-1 text-[11px] font-semibold text-[#13293D] border border-slate-300 rounded-md hover:bg-slate-50">
                   Lihat
@@ -4591,7 +4610,7 @@
               <thead>
                 <tr class="border-b border-slate-200 text-slate-500">
                   <th class="py-2">Username</th>
-                  <th class="py-2">Nama</th>
+                  <th class="py-2">Nama &amp; Identitas Operator</th>
                   <th class="py-2">Role &amp; Status</th>
                   <th class="py-2">Unit Binaan &amp; ASN Naungan</th>
                   <th class="py-2 text-right">Aksi</th>
@@ -4946,6 +4965,15 @@
           <div id="mv-pasfoto-wrap" class="md:col-span-4 p-3.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center gap-3 text-xs"></div>
           <div id="mv-swafoto-wrap" class="md:col-span-4 p-3.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center gap-3 text-xs"></div>
           <div id="mv-kontrak-wrap" class="md:col-span-4 p-3.5 bg-slate-50 border border-slate-200 rounded-lg flex flex-col justify-center gap-1.5 text-xs"></div>
+        </div>
+        <div id="mv-ai-toolbar" class="p-3 bg-indigo-50/75 border border-indigo-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div class="space-y-0.5 min-w-0">
+            <div class="font-bold text-indigo-950">Pemeriksaan &amp; Koreksi Dokumen PDF Otomatis (AI)</div>
+            <div id="mv-ai-all-status" class="text-[11px] text-indigo-900/80">AI membaca isi PDF/scan dan mencocokkan Nama, NIP, Jabatan, Unit Kerja, serta kelengkapan berkas terhadap Master PPPK. Hasil bersifat rekomendasi sebelum Anda klik Valid atau Tolak / Revisi.</div>
+          </div>
+          <button id="mv-ai-all-btn" type="button" onclick="runGasAiReviewAllDocs()" class="px-3.5 py-2 text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+            Cek Semua PDF (AI)
+          </button>
         </div>
         <div id="mv-docs-list" class="space-y-3"></div>
         <div id="mv-kelayakan-section" class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
@@ -5432,7 +5460,7 @@
       <div class="bg-[#13293D] text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div class="min-w-0">
           <h2 id="bpf-modal-title" class="text-sm sm:text-base font-bold leading-tight truncate">Buku Petunjuk &mdash; PPPK Penuh Waktu</h2>
-          <p class="text-[11px] text-slate-300 truncate">Layanan Digital Perpanjangan Tanpa Tatap Muka &middot; Skema 2026_12_TMT_MANUAL_V19</p>
+          <p id="bpf-modal-subtitle" class="text-[11px] text-slate-300 truncate">Layanan Digital Perpanjangan Tanpa Tatap Muka &middot; Sesuai Hak Akses Login Anda</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button
@@ -5633,6 +5661,126 @@
             Gunakan &amp; Simpan Swafoto
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Identitas Operator OPD & Ganti / Reset Password -->
+  <div id="modal-opd-profil-akun" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-[#13293D] text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold leading-tight">Identitas Operator &amp; Keamanan Akun</h3>
+          <p class="text-[11px] text-slate-200 mt-0.5">Kelola biodata operator penanggung jawab dan ganti password akun Anda.</p>
+        </div>
+        <button type="button" onclick="closeOpdProfilAkunModal()" class="text-slate-200 hover:text-white text-xl font-bold leading-none px-1">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div id="opa-incomplete-banner" class="hidden p-3 rounded-lg border border-amber-300 bg-amber-50 text-amber-950">
+          <strong>Lengkapi Identitas Operator:</strong> Mohon isi Nama Lengkap, Jabatan, dan No. HP/WhatsApp operator OPD yang bertugas. Disarankan juga mengganti password default agar akun lebih aman.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Username</div>
+            <div id="opa-meta-username" class="font-mono font-bold text-slate-900 truncate">-</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Role</div>
+            <div id="opa-meta-role" class="font-semibold text-slate-900 truncate">-</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Unit Kerja Binaan</div>
+            <div id="opa-meta-unit" class="font-semibold text-slate-900 truncate">-</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-2.5">
+          <button id="opa-tab-profil" type="button" onclick="switchOpdProfilAkunTab('profil')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white">
+            Identitas Operator
+          </button>
+          <button id="opa-tab-password" type="button" onclick="switchOpdProfilAkunTab('password')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Ganti / Reset Password
+          </button>
+        </div>
+
+        <div id="opa-feedback" class="hidden p-3 rounded-lg border text-xs font-medium"></div>
+
+        <!-- Tab 1: Form Identitas Operator -->
+        <form id="opa-panel-profil" onsubmit="submitMyOperatorProfileForm(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="opa-nama" class="block font-semibold text-slate-700 mb-1">Nama Lengkap Operator <span class="text-red-600">*</span></label>
+              <input id="opa-nama" type="text" required maxlength="120" placeholder="Nama sesuai KTP / SK" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+            </div>
+            <div>
+              <label for="opa-nip" class="block font-semibold text-slate-700 mb-1">NIP / NI PPPK Operator <span class="font-normal text-slate-400">(Opsional)</span></label>
+              <input id="opa-nip" type="text" inputmode="numeric" maxlength="18" placeholder="18 digit angka (opsional)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+            </div>
+          </div>
+          <div>
+            <label for="opa-jabatan" class="block font-semibold text-slate-700 mb-1">Jabatan Operator <span class="text-red-600">*</span></label>
+            <input id="opa-jabatan" type="text" required maxlength="150" placeholder="Contoh: Pengelola Kepegawaian / Analis SDM" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="opa-hp" class="block font-semibold text-slate-700 mb-1">No. HP / WhatsApp Aktif <span class="text-red-600">*</span></label>
+              <input id="opa-hp" type="tel" required maxlength="22" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+            </div>
+            <div>
+              <label for="opa-email" class="block font-semibold text-slate-700 mb-1">Email Operator <span class="font-normal text-slate-400">(Opsional)</span></label>
+              <input id="opa-email" type="email" maxlength="120" placeholder="nama@instansi.go.id" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+            <span id="opa-profil-updated" class="text-[11px] text-slate-500">Belum pernah diperbarui.</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeOpdProfilAkunModal()" class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">
+                Nanti Saja
+              </button>
+              <button id="opa-profil-save-btn" type="submit" class="px-4 py-2 text-xs font-bold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg">
+                Simpan Identitas Operator
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Tab 2: Form Ganti / Reset Password -->
+        <form id="opa-panel-password" onsubmit="submitChangeMyAdminPasswordForm(event)" class="hidden space-y-3">
+          <div>
+            <label for="opa-cur-pass" class="block font-semibold text-slate-700 mb-1">Password Saat Ini <span class="text-red-600">*</span></label>
+            <input id="opa-cur-pass" type="password" required autocomplete="current-password" placeholder="Masukkan password aktif Anda" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="opa-new-pass" class="block font-semibold text-slate-700 mb-1">Password Baru <span class="text-red-600">*</span></label>
+              <input id="opa-new-pass" type="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="Minimal 8 karakter" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+            </div>
+            <div>
+              <label for="opa-conf-pass" class="block font-semibold text-slate-700 mb-1">Konfirmasi Password Baru <span class="text-red-600">*</span></label>
+              <input id="opa-conf-pass" type="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="Ulangi password baru" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-[11px] text-slate-600 cursor-pointer select-none">
+            <input id="opa-show-pass" type="checkbox" onchange="toggleOpdPasswordVisibility(this.checked)" class="rounded border-slate-300 text-[#13293D]" />
+            <span>Tampilkan password</span>
+          </label>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+            Gunakan password unik (kombinasi huruf besar, kecil, angka, dan simbol) agar peringatan Chrome Password Checkup tidak muncul lagi. Jika lupa password saat ini, hubungi <strong>SuperAdmin BKPSDM</strong> untuk reset password.
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+            <span id="opa-pass-updated" class="text-[11px] text-slate-500">-</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeOpdProfilAkunModal()" class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">
+                Tutup
+              </button>
+              <button id="opa-pass-save-btn" type="submit" class="px-4 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg">
+                Simpan Password Baru
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -6624,6 +6772,8 @@
         APP_STATE.showPppkWelcomeQuote = true;
         APP_STATE.pppkMotivationIdx = Math.floor(Math.random() * GAS_PPPK_MOTIVATION_QUOTES.length);
         enterWorkspaceHeader(res.user.Nama, 'PPPK · ' + res.user.NI_PPPK);
+        var acctBtnPppk = document.getElementById('btn-admin-akun-profil');
+        if (acctBtnPppk) acctBtnPppk.classList.add('hidden');
         if (res.dashboard) {
           APP_STATE.pppkData = res.dashboard;
           document.getElementById('view-pppk').classList.remove('hidden');
@@ -6653,11 +6803,18 @@
         } else {
           loadAdminDashboard('', false);
         }
+        syncAdminProfileHeaderButton((res.dashboard && res.dashboard.session) || res.admin);
+        if (res.role === 'Verifikator' && res.admin && !res.admin.operatorProfileComplete) {
+          setTimeout(function () {
+            openOpdProfilAkunModal('profil', { autoPrompt: true });
+          }, 260);
+        }
       })
       .catch(showError);
   }
 
   function enterWorkspaceHeader(name, meta) {
+    APP_STATE.activeBpfChapter = 'ALL';
     document.getElementById('view-login').classList.add('hidden');
     document.getElementById('header-user-name').textContent = name;
     document.getElementById('header-user-meta').textContent = meta;
@@ -6677,6 +6834,7 @@
     APP_STATE.diskominfoBatchMatches = [];
     APP_STATE.dashLengkapFiltered = [];
     APP_STATE.parsedAdminUserRecords = [];
+    APP_STATE.activeBpfChapter = 'ALL';
     APP_STATE.showPppkWelcomeQuote = false;
     if (APP_STATE.opdVerifTickerId && !APP_STATE.publicOpdVerifAvail) {
       clearInterval(APP_STATE.opdVerifTickerId);
@@ -6701,6 +6859,9 @@
     document.getElementById('view-login').classList.remove('hidden');
     document.getElementById('header-user-area').classList.add('hidden');
     document.getElementById('header-user-area').classList.remove('flex');
+    var acctBtnLogout = document.getElementById('btn-admin-akun-profil');
+    if (acctBtnLogout) acctBtnLogout.classList.add('hidden');
+    closeOpdProfilAkunModal();
     if (APP_STATE.publicOpdVerifAvail) {
       renderGasLoginOpdVerifBanner(APP_STATE.publicOpdVerifAvail);
     }
@@ -7418,16 +7579,12 @@
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onload = function () {
-        var bytes = new Uint8Array(reader.result);
-        var binary = '';
-        var chunk = 0x8000;
-        for (var i = 0; i < bytes.length; i += chunk) {
-          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-        }
-        resolve(btoa(binary));
+        var result = String(reader.result || '');
+        var commaIdx = result.indexOf(',');
+        resolve(commaIdx !== -1 ? result.slice(commaIdx + 1) : result);
       };
       reader.onerror = function () { reject(new Error('Gagal membaca berkas.')); };
-      reader.readAsArrayBuffer(file);
+      reader.readAsDataURL(file);
     });
   }
 
@@ -7502,7 +7659,7 @@
       Swal.fire({ icon: 'warning', title: 'Ukuran Terlalu Besar', text: 'Maksimal ukuran file adalah 15 MB.' });
       return;
     }
-    showLoading('Mengunggah berkas ke Google Drive...');
+    showLoading('Membaca & mengunggah berkas ke Google Drive...');
     readFileAsBase64(file).then(function (base64Data) {
       return gasCall('uploadDokumenPPPK', [APP_STATE.token, {
         idDokumen: idDokumen,
@@ -7516,7 +7673,7 @@
         (APP_STATE.pppkData.checklist || []).forEach(function (c) {
           if (c.ID_Dokumen === idDokumen) {
             c.Link_File_Upload = res.fileUrl;
-            c.Status_Dokumen = 'Menunggu';
+            c.Status_Dokumen = res.statusDokumen || 'Menunggu';
             c.Catatan = '';
           }
         });
@@ -7524,14 +7681,13 @@
           if (res.folderUrl && !APP_STATE.pppkData.user.Link_Folder_Drive) {
             APP_STATE.pppkData.user.Link_Folder_Drive = res.folderUrl;
           }
-          if (APP_STATE.pppkData.user.Status_Verifikasi === 'Belum Upload') {
-            APP_STATE.pppkData.user.Status_Verifikasi = 'Menunggu Verifikasi';
+          if (res.statusVerifikasi) {
+            APP_STATE.pppkData.user.Status_Verifikasi = res.statusVerifikasi;
           }
         }
         renderPPPKDashboard(APP_STATE.pppkData);
       }
       Swal.fire({ icon: 'success', title: 'Berhasil Diunggah', text: 'Dokumen tersimpan dan menunggu verifikasi.', confirmButtonColor: '#13293D' });
-      loadPPPKDashboard(true);
     }).catch(function (err) {
       event.target.value = '';
       showError(err);
@@ -8049,66 +8205,85 @@
 
   function processGasPasFoto3x4(file) {
     return new Promise(function (resolve, reject) {
-      if (!file || !file.type || file.type.indexOf('image/') !== 0) {
-        reject(new Error('File pas foto harus berupa gambar (JPG / PNG / WEBP).'));
+      var fName = String((file && file.name) || '').toLowerCase();
+      var fType = String((file && file.type) || '').toLowerCase();
+      var isImgMime = fType.indexOf('image/') === 0;
+      var isImgExt = /\.(jpe?g|png|webp|bmp|gif)$/i.test(fName);
+      if (!file || (!isImgMime && !isImgExt)) {
+        reject(new Error('File pas foto harus berupa gambar (JPG, JPEG, PNG, atau WEBP).'));
         return;
       }
       var reader = new FileReader();
       reader.onerror = function () { reject(new Error('Gagal membaca file gambar.')); };
       reader.onload = function () {
         var img = new Image();
-        img.onerror = function () { reject(new Error('Berkas gambar rusak atau tidak didukung.')); };
+        img.onerror = function () { reject(new Error('Berkas gambar rusak atau format belum didukung browser (gunakan JPG/PNG).')); };
         img.onload = function () {
-          var targetW = 600;
-          var targetH = 800;
-          var targetRatio = 3 / 4;
-          var srcRatio = img.width / img.height;
-          var sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
-          var wasCropped = Math.abs(srcRatio - targetRatio) > 0.02;
+          try {
+            var targetW = 600;
+            var targetH = 800;
+            var targetRatio = 3 / 4;
+            var srcRatio = (img.width && img.height) ? (img.width / img.height) : targetRatio;
+            var sx = 0, sy = 0, sWidth = img.width || targetW, sHeight = img.height || targetH;
+            var wasCropped = Math.abs(srcRatio - targetRatio) > 0.02;
 
-          if (srcRatio > targetRatio) {
-            sWidth = img.height * targetRatio;
-            sx = (img.width - sWidth) / 2;
-          } else if (srcRatio < targetRatio) {
-            sHeight = img.width / targetRatio;
-            sy = Math.max(0, (img.height - sHeight) * 0.25);
-          }
-
-          var canvas = document.createElement('canvas');
-          canvas.width = targetW;
-          canvas.height = targetH;
-          var ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#DC2626';
-          ctx.fillRect(0, 0, targetW, targetH);
-          ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
-
-          var imgData = ctx.getImageData(0, 0, targetW, targetH).data;
-          var sampleTotal = 0;
-          var redCount = 0;
-          var isRedPixel = function (r, g, b) {
-            return r >= 115 && r > g * 1.45 && r > b * 1.45 && (r - Math.max(g, b)) >= 45;
-          };
-          for (var y = 0; y < targetH; y += 6) {
-            for (var x = 0; x < targetW; x += 6) {
-              var inTop = y < targetH * 0.14;
-              var inSide = y < targetH * 0.6 && (x < targetW * 0.14 || x > targetW * 0.86);
-              if (!inTop && !inSide) continue;
-              var idx = (y * targetW + x) * 4;
-              sampleTotal++;
-              if (isRedPixel(imgData[idx], imgData[idx + 1], imgData[idx + 2])) redCount++;
+            if (srcRatio > targetRatio) {
+              sWidth = img.height * targetRatio;
+              sx = (img.width - sWidth) / 2;
+            } else if (srcRatio < targetRatio) {
+              sHeight = img.width / targetRatio;
+              sy = Math.max(0, (img.height - sHeight) * 0.25);
             }
+
+            var canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#DC2626';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
+
+            var redPercent = 100;
+            var isRedBackground = true;
+            try {
+              var imgData = ctx.getImageData(0, 0, targetW, targetH).data;
+              var sampleTotal = 0;
+              var redCount = 0;
+              var isRedPixel = function (r, g, b) {
+                return r >= 100 && r > g * 1.35 && r > b * 1.35 && (r - Math.max(g, b)) >= 35;
+              };
+              for (var y = 0; y < targetH; y += 6) {
+                for (var x = 0; x < targetW; x += 6) {
+                  var inTop = y < targetH * 0.14;
+                  var inSide = y < targetH * 0.6 && (x < targetW * 0.14 || x > targetW * 0.86);
+                  if (!inTop && !inSide) continue;
+                  var idx = (y * targetW + x) * 4;
+                  sampleTotal++;
+                  if (isRedPixel(imgData[idx], imgData[idx + 1], imgData[idx + 2])) redCount++;
+                }
+              }
+              redPercent = sampleTotal > 0 ? Math.round((redCount / sampleTotal) * 100) : 0;
+              isRedBackground = redPercent >= 35;
+            } catch (eImgData) {
+              // Jika browser membatasi pembacaan piksel canvas, lanjutkan tanpa memblokir upload
+              redPercent = -1;
+              isRedBackground = true;
+            }
+
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            var commaIdx = dataUrl.indexOf(',');
+            resolve({
+              dataUrl: dataUrl,
+              base64Data: commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : '',
+              mimeType: 'image/jpeg',
+              fileName: file.name || 'pas_foto.jpg',
+              wasCropped: wasCropped,
+              redPercent: redPercent,
+              isRedBackground: isRedBackground
+            });
+          } catch (eProc) {
+            reject(new Error('Gagal memproses pas foto di browser: ' + (eProc && eProc.message ? eProc.message : 'coba file JPG/PNG lain.')));
           }
-          var redPercent = sampleTotal > 0 ? Math.round((redCount / sampleTotal) * 100) : 0;
-          var dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-          resolve({
-            dataUrl: dataUrl,
-            base64Data: dataUrl.split(',')[1] || '',
-            mimeType: 'image/jpeg',
-            fileName: file.name,
-            wasCropped: wasCropped,
-            redPercent: redPercent,
-            isRedBackground: redPercent >= 40
-          });
         };
         img.src = reader.result;
       };
@@ -8117,30 +8292,49 @@
   }
 
   function handlePPPKPasFotoSelect(event) {
-    var file = event.target.files[0];
+    var inputEl = event && event.target ? event.target : null;
+    var file = inputEl && inputEl.files ? inputEl.files[0] : null;
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) {
-      event.target.value = '';
+      if (inputEl) inputEl.value = '';
       Swal.fire({ icon: 'warning', title: 'Ukuran Terlalu Besar', text: 'Ukuran file foto maksimal 10 MB.' });
       return;
     }
     showLoading('Memproses rasio 3:4 & memeriksa latar merah...');
     processGasPasFoto3x4(file).then(function (processed) {
-      Swal.close();
-      event.target.value = '';
+      if (inputEl) inputEl.value = '';
       if (!processed.isRedBackground) {
         APP_STATE.pendingPasFoto = processed;
+        var msgWarn = 'Warna latar belakang merah terdeteksi sekitar ' + processed.redPercent + '% (disarankan ≥ 35%). Pastikan menggunakan pas foto latar merah resmi.';
         var warnBox = document.getElementById('pppk-pasfoto-warning');
         var warnText = document.getElementById('pppk-pasfoto-warning-text');
-        if (warnText) {
-          warnText.textContent = 'Peringatan: Warna latar belakang merah terdeteksi hanya ' + processed.redPercent + '% (disarankan >= 40%). Gunakan pas foto berlatar belakang merah agar sesuai ketentuan kepegawaian, atau klik "Tetap Simpan Foto" jika foto sudah benar.';
-        }
+        if (warnText) warnText.textContent = 'Peringatan: ' + msgWarn + ' Klik "Tetap Simpan Foto" jika foto sudah benar.';
         if (warnBox) warnBox.classList.remove('hidden');
+        Swal.fire({
+          icon: 'warning',
+          title: 'Konfirmasi Latar Belakang Foto',
+          html:
+            '<div class="space-y-3 text-xs text-slate-700">' +
+              '<img src="' + escapeHtml(processed.dataUrl) + '" alt="Pratinjau Pas Foto" class="w-28 aspect-[3/4] object-cover mx-auto rounded-lg border-2 border-red-600 shadow-xs" />' +
+              '<p>' + escapeHtml(msgWarn) + '</p>' +
+              '<p class="font-semibold text-slate-900">Apakah foto ini sudah benar dan ingin tetap disimpan?</p>' +
+            '</div>',
+          showCancelButton: true,
+          confirmButtonText: 'Tetap Simpan Foto',
+          cancelButtonText: 'Pilih Foto Lain',
+          confirmButtonColor: '#13293D'
+        }).then(function (choice) {
+          if (choice && choice.isConfirmed) {
+            confirmPendingGasPasFoto();
+          } else {
+            cancelPendingGasPasFoto();
+          }
+        });
         return;
       }
       uploadGasPasFotoToServer(processed);
     }).catch(function (err) {
-      event.target.value = '';
+      if (inputEl) inputEl.value = '';
       showError(err);
     });
   }
@@ -8149,13 +8343,15 @@
     var pending = APP_STATE.pendingPasFoto;
     if (!pending) return;
     APP_STATE.pendingPasFoto = null;
-    document.getElementById('pppk-pasfoto-warning').classList.add('hidden');
+    var warnBox = document.getElementById('pppk-pasfoto-warning');
+    if (warnBox) warnBox.classList.add('hidden');
     uploadGasPasFotoToServer(pending);
   }
 
   function cancelPendingGasPasFoto() {
     APP_STATE.pendingPasFoto = null;
-    document.getElementById('pppk-pasfoto-warning').classList.add('hidden');
+    var warnBox = document.getElementById('pppk-pasfoto-warning');
+    if (warnBox) warnBox.classList.add('hidden');
   }
 
   function uploadGasPasFotoToServer(processed) {
@@ -8171,6 +8367,9 @@
         gasSessionSet('ptm_pf_' + gasShortHash(res.pasFotoUrl), { dataUrl: processed.dataUrl });
         if (APP_STATE.pppkData && APP_STATE.pppkData.user) {
           APP_STATE.pppkData.user.Pas_Foto_Url = res.pasFotoUrl;
+          if (res.folderUrl && !APP_STATE.pppkData.user.Link_Folder_Drive) {
+            APP_STATE.pppkData.user.Link_Folder_Drive = res.folderUrl;
+          }
           renderPPPKDashboard(APP_STATE.pppkData);
         }
       }
@@ -8182,7 +8381,6 @@
           : 'Pas foto rasio 3:4 berhasil disimpan.',
         confirmButtonColor: '#13293D'
       });
-      loadPPPKDashboard(true);
     }).catch(showError);
   }
 
@@ -8205,7 +8403,6 @@
             renderPPPKDashboard(APP_STATE.pppkData);
           }
           Swal.fire({ icon: 'success', title: 'Pas Foto Dihapus', confirmButtonColor: '#13293D' });
-          loadPPPKDashboard(true);
         })
         .catch(showError);
     });
@@ -11310,13 +11507,16 @@
         if (isGasDriveFileUrl(trx.Link_File_Upload)) {
           docActionHtml =
             '<div class="flex flex-wrap items-center gap-2">' +
-              '<button type="button" onclick="openAdminVerifyDocPreview(\'' + escapeHtml(m.ID_Dokumen) + '\')" class="px-2.5 py-1 text-xs font-semibold text-white bg-[#13293D] rounded-lg hover:bg-[#1b3a56]">Lihat Berkas</button>' +
-              '<button type="button" onclick="downloadAdminVerifyDoc(\'' + escapeHtml(m.ID_Dokumen) + '\')" class="px-2.5 py-1 text-xs font-semibold text-[#13293D] bg-slate-100 border border-slate-300 rounded-lg hover:bg-slate-200">Unduh File</button>' +
+              '<button type="button" onclick="openAdminVerifyDocPreview(\'' + escapeJsAttr(m.ID_Dokumen) + '\')" class="px-2.5 py-1 text-xs font-semibold text-white bg-[#13293D] rounded-lg hover:bg-[#1b3a56]">Lihat Berkas</button>' +
+              '<button id="ai-btn-' + escapeHtml(m.ID_Dokumen) + '" type="button" onclick="runGasAiReviewSingleDoc(\'' + escapeJsAttr(m.ID_Dokumen) + '\')" class="px-2.5 py-1 text-xs font-semibold text-indigo-800 bg-indigo-50 border border-indigo-300 rounded-lg hover:bg-indigo-100 disabled:opacity-50">Cek AI</button>' +
+              '<button type="button" onclick="downloadAdminVerifyDoc(\'' + escapeJsAttr(m.ID_Dokumen) + '\')" class="px-2.5 py-1 text-xs font-semibold text-[#13293D] bg-slate-100 border border-slate-300 rounded-lg hover:bg-slate-200">Unduh File</button>' +
             '</div>';
         } else {
           docActionHtml = '<a href="' + escapeHtml(trx.Link_File_Upload) + '" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#13293D] hover:underline">Buka Tautan Berkas &rarr;</a>';
         }
       }
+      var cachedAi = getCachedGasAiDocReview(niPppk, m.ID_Dokumen);
+      var aiPanelHtml = cachedAi ? renderGasAiDocReviewCardHtml(m.ID_Dokumen, cachedAi) : '';
       return (
         '<div class="p-4 border border-slate-200 rounded-lg space-y-2.5 text-xs">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
@@ -11328,12 +11528,20 @@
           '</div>' +
           '<div class="flex flex-col sm:flex-row gap-2">' +
             '<input id="note-' + escapeHtml(m.ID_Dokumen) + '"' + disAttr + ' type="text" value="' + escapeHtml(noteVal) + '" placeholder="Catatan verifikator (wajib jika ditolak)" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg disabled:bg-slate-100 disabled:text-slate-400" />' +
-            '<button type="button"' + disAttr + ' onclick="submitVerifyDoc(\'' + escapeHtml(m.ID_Dokumen) + '\', \'Valid\')" class="px-3 py-1.5 bg-emerald-700 text-white font-semibold rounded-lg hover:bg-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed">Valid</button>' +
-            '<button type="button"' + disAttr + ' onclick="submitVerifyDoc(\'' + escapeHtml(m.ID_Dokumen) + '\', \'Ditolak\')" class="px-3 py-1.5 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed">Tolak / Revisi</button>' +
+            '<button type="button"' + disAttr + ' onclick="submitVerifyDoc(\'' + escapeJsAttr(m.ID_Dokumen) + '\', \'Valid\')" class="px-3 py-1.5 bg-emerald-700 text-white font-semibold rounded-lg hover:bg-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed">Valid</button>' +
+            '<button type="button"' + disAttr + ' onclick="submitVerifyDoc(\'' + escapeJsAttr(m.ID_Dokumen) + '\', \'Ditolak\')" class="px-3 py-1.5 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed">Tolak / Revisi</button>' +
           '</div>' +
+          '<div id="ai-review-' + escapeHtml(m.ID_Dokumen) + '" class="' + (aiPanelHtml ? '' : 'hidden') + '">' + aiPanelHtml + '</div>' +
         '</div>'
       );
     }).join('');
+
+    var aiStatusTop = document.getElementById('mv-ai-all-status');
+    var aiAllBtn = document.getElementById('mv-ai-all-btn');
+    if (aiAllBtn) { aiAllBtn.disabled = false; aiAllBtn.textContent = 'Cek Semua PDF (AI)'; }
+    if (aiStatusTop) {
+      aiStatusTop.textContent = 'AI membaca isi PDF/scan dan mencocokkan Nama, NIP, Jabatan, Unit Kerja, serta kelengkapan berkas terhadap Master PPPK. Hasil bersifat rekomendasi sebelum Anda klik Valid atau Tolak / Revisi.';
+    }
 
     document.getElementById('modal-verify').classList.remove('hidden');
   }
@@ -11373,6 +11581,162 @@
       return;
     }
     downloadRawDriveFile(found.trx.Link_File_Upload, '');
+  }
+
+  function getCachedGasAiDocReview(niPppk, idDokumen) {
+    if (!APP_STATE.aiDocReviewCache || !niPppk || !idDokumen) return null;
+    return APP_STATE.aiDocReviewCache[niPppk + '::' + idDokumen] || null;
+  }
+
+  function renderGasAiDocReviewCardHtml(idDokumen, res) {
+    if (!res || !res.review) return '';
+    var rv = res.review;
+    var idc = rv.kecocokanIdentitas || {};
+    var isOk = rv.rekomendasi === 'Valid';
+    var isRev = rv.rekomendasi === 'Perlu Revisi';
+    var wrapCls = isOk
+      ? 'bg-emerald-50/75 border-emerald-200 text-emerald-950'
+      : (isRev ? 'bg-red-50/75 border-red-200 text-red-950' : 'bg-amber-50/80 border-amber-200 text-amber-950');
+    var badgeCls = isOk
+      ? 'bg-emerald-700 text-white'
+      : (isRev ? 'bg-red-600 text-white' : 'bg-amber-600 text-white');
+    var temuanHtml = '';
+    if (rv.temuan && rv.temuan.length > 0) {
+      temuanHtml = '<div class="space-y-1"><div class="font-semibold">Temuan Pemeriksaan AI:</div><ul class="list-disc pl-4 space-y-0.5">' +
+        rv.temuan.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') +
+        '</ul></div>';
+    }
+    var saran = String(rv.saranCatatanVerifikator || '').trim();
+    var fileLabel = res.fileName ? escapeHtml(res.fileName) : 'PDF/Gambar';
+    return (
+      '<div class="mt-1 p-3 rounded-lg border space-y-2 text-[11px] leading-relaxed ' + wrapCls + '">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="px-2 py-0.5 rounded font-bold ' + badgeCls + '">Rekomendasi AI: ' + escapeHtml(rv.rekomendasi) + '</span>' +
+            '<span class="px-2 py-0.5 rounded bg-white/85 border border-black/10 font-mono font-bold">Skor ' + escapeHtml(String(rv.skor)) + '/100</span>' +
+            '<span class="text-[10px] opacity-75 truncate max-w-[200px]">' + fileLabel + '</span>' +
+          '</div>' +
+          '<button type="button" onclick="dismissGasAiDocReview(\'' + escapeJsAttr(idDokumen) + '\')" class="text-[10px] font-semibold underline opacity-80 hover:opacity-100">Tutup</button>' +
+        '</div>' +
+        (rv.ringkasan ? ('<p class="font-medium">' + escapeHtml(rv.ringkasan) + '</p>') : '') +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white/70 border border-black/5 rounded-md p-2">' +
+          '<div><span class="font-semibold">Nama:</span> ' + escapeHtml(idc.nama || '-') + '</div>' +
+          '<div><span class="font-semibold">NIP:</span> ' + escapeHtml(idc.nip || '-') + '</div>' +
+          '<div><span class="font-semibold">Jabatan:</span> ' + escapeHtml(idc.jabatan || '-') + '</div>' +
+          '<div><span class="font-semibold">Unit Kerja:</span> ' + escapeHtml(idc.unitKerja || '-') + '</div>' +
+        '</div>' +
+        temuanHtml +
+        (saran ? (
+          '<div class="pt-1 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div class="min-w-0"><span class="font-semibold">Saran Catatan:</span> ' + escapeHtml(saran) + '</div>' +
+            '<button type="button" onclick="applyGasAiDocSuggestedNote(\'' + escapeJsAttr(idDokumen) + '\')" class="px-2.5 py-1 rounded bg-[#13293D] text-white font-semibold hover:bg-[#1b3a56] whitespace-nowrap shrink-0">Pakai Catatan AI</button>' +
+          '</div>'
+        ) : '') +
+      '</div>'
+    );
+  }
+
+  function applyGasAiDocSuggestedNote(idDokumen) {
+    var niTarget = APP_STATE.selectedVerifyNi;
+    var cached = getCachedGasAiDocReview(niTarget, idDokumen);
+    var saran = cached && cached.review ? String(cached.review.saranCatatanVerifikator || '').trim() : '';
+    var noteEl = document.getElementById('note-' + idDokumen);
+    if (!noteEl || !saran) return;
+    if (noteEl.disabled) {
+      Swal.fire({ icon: 'info', title: 'Mode Terkunci', text: 'Kolom catatan sedang terkunci.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    noteEl.value = saran;
+    noteEl.focus();
+  }
+
+  function dismissGasAiDocReview(idDokumen) {
+    var panel = document.getElementById('ai-review-' + idDokumen);
+    if (panel) {
+      panel.innerHTML = '';
+      panel.classList.add('hidden');
+    }
+  }
+
+  function runGasAiReviewSingleDoc(idDokumen, silentBatch) {
+    var niTarget = APP_STATE.selectedVerifyNi;
+    if (!APP_STATE.token || !niTarget || !idDokumen) return Promise.resolve(null);
+    var btn = document.getElementById('ai-btn-' + idDokumen);
+    var panel = document.getElementById('ai-review-' + idDokumen);
+    if (btn) { btn.disabled = true; btn.textContent = 'Membaca AI...'; }
+    if (panel) {
+      panel.innerHTML = '<div class="mt-1 p-2.5 rounded-lg border border-indigo-200 bg-indigo-50/70 text-[11px] text-indigo-900 font-medium">AI sedang membaca isi dokumen PDF/gambar dan mencocokkan dengan Master PPPK...</div>';
+      panel.classList.remove('hidden');
+    }
+    return gasCall('analyzeDokumenPppkWithAi', [APP_STATE.token, {
+      niPppk: niTarget,
+      idDokumen: idDokumen
+    }], { retries: 0 }).then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Cek AI'; }
+      if (!APP_STATE.aiDocReviewCache) APP_STATE.aiDocReviewCache = {};
+      APP_STATE.aiDocReviewCache[niTarget + '::' + idDokumen] = res;
+      if (APP_STATE.selectedVerifyNi === niTarget) {
+        var curPanel = document.getElementById('ai-review-' + idDokumen);
+        if (curPanel) {
+          curPanel.innerHTML = renderGasAiDocReviewCardHtml(idDokumen, res);
+          curPanel.classList.remove('hidden');
+        }
+      }
+      return res;
+    }).catch(function (err) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Cek AI'; }
+      var msg = (err && err.message) ? err.message : 'Gagal memeriksa dokumen dengan AI.';
+      var curPanel = document.getElementById('ai-review-' + idDokumen);
+      if (curPanel) {
+        curPanel.innerHTML = '<div class="mt-1 p-2.5 rounded-lg border border-red-200 bg-red-50 text-[11px] text-red-800 font-medium">' + escapeHtml(msg) + '</div>';
+        curPanel.classList.remove('hidden');
+      }
+      if (!silentBatch) {
+        Swal.fire({ icon: 'error', title: 'Gagal Cek AI', text: msg, confirmButtonColor: '#13293D' });
+      }
+      return null;
+    });
+  }
+
+  function runGasAiReviewAllDocs() {
+    var data = APP_STATE.adminData;
+    var niTarget = APP_STATE.selectedVerifyNi;
+    if (!data || !niTarget || !APP_STATE.token) return;
+    var entry = (data.pppkList || []).filter(function (r) { return r.user.NI_PPPK === niTarget; })[0];
+    if (!entry) return;
+    var trxMap = {};
+    (entry.dokumen || []).forEach(function (d) { trxMap[d.ID_Dokumen] = d; });
+    var targets = (data.masterDokumen || []).filter(function (m) {
+      var t = trxMap[m.ID_Dokumen];
+      return t && t.Link_File_Upload && isGasDriveFileUrl(t.Link_File_Upload);
+    });
+    var statusEl = document.getElementById('mv-ai-all-status');
+    var allBtn = document.getElementById('mv-ai-all-btn');
+    if (targets.length === 0) {
+      if (statusEl) statusEl.textContent = 'Belum ada berkas PDF/gambar Google Drive yang dapat diperiksa AI.';
+      return;
+    }
+    if (allBtn) { allBtn.disabled = true; allBtn.textContent = 'Memeriksa...'; }
+    var okCount = 0;
+    var failCount = 0;
+    var chain = Promise.resolve();
+    targets.forEach(function (m, idx) {
+      chain = chain.then(function () {
+        if (APP_STATE.selectedVerifyNi !== niTarget) return;
+        if (statusEl) {
+          statusEl.textContent = 'Memeriksa dokumen ' + (idx + 1) + '/' + targets.length + ': ' + (m.Nama_Dokumen || m.ID_Dokumen) + '...';
+        }
+        return runGasAiReviewSingleDoc(m.ID_Dokumen, true).then(function (r) {
+          if (r) okCount++; else failCount++;
+        });
+      });
+    });
+    chain.then(function () {
+      if (allBtn) { allBtn.disabled = false; allBtn.textContent = 'Cek Semua PDF (AI)'; }
+      if (statusEl) {
+        statusEl.textContent = 'Selesai memeriksa ' + okCount + '/' + targets.length + ' dokumen' + (failCount ? (' (' + failCount + ' gagal/dilewati).') : '.') + ' Tinjau hasil AI sebelum menyimpan verifikasi.';
+      }
+    });
   }
 
   function openGasMasterContohPreview(idDokumen) {
@@ -14501,10 +14865,37 @@
               : 'text-amber-800 bg-amber-50 hover:bg-amber-100 border-amber-200') + '">' +
             (isDisabled ? 'Aktifkan' : 'Nonaktifkan') + '</button>')
         : '';
+      var opNama = String(a.Nama_Operator || '').trim();
+      var opNip = String(a.NIP_Operator || '').trim();
+      var opJab = String(a.Jabatan_Operator || '').trim();
+      var opHp = String(a.No_HP_Operator || '').trim();
+      var opEmail = String(a.Email_Operator || '').trim();
+      var opResetAt = String(a.Last_Password_Reset_At || '').trim();
+      var opHtml = '';
+      if (opNama || opHp || opEmail || opNip) {
+        var opParts = [];
+        if (opNama) opParts.push('Operator: <strong>' + escapeHtml(opNama) + '</strong>' + (opJab ? (' (' + escapeHtml(opJab) + ')') : ''));
+        if (opNip) opParts.push('NIP: ' + escapeHtml(opNip));
+        if (opHp) opParts.push('WA: ' + escapeHtml(opHp));
+        if (opEmail) opParts.push(escapeHtml(opEmail));
+        opHtml = '<div class="text-[10px] text-slate-600 mt-0.5 leading-snug">' + opParts.join(' &middot; ') + '</div>';
+      } else if (String(a.Role || '') === 'Verifikator') {
+        opHtml = '<div class="text-[10px] text-amber-700 font-medium mt-0.5">Identitas operator belum diisi</div>';
+      }
+      if (opResetAt) {
+        opHtml += '<div class="text-[10px] text-slate-400 mt-0.5">Reset/ubah pass: ' + escapeHtml(opResetAt) + '</div>';
+      }
+      var canResetRow = (data.session && data.session.role === 'SuperAdmin') || String(a.Role || '') !== 'SuperAdmin';
+      var resetPassBtn = canResetRow
+        ? '<button type="button" onclick="handleResetAdminPasswordGas(\'' + escapeJsAttr(a.Username) + '\', \'' + escapeJsAttr(a.Nama) + '\')" class="px-2 py-1 text-[11px] font-semibold rounded-md border text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border-indigo-200">Reset Pass</button>'
+        : '';
       return (
         '<tr' + rowClass + '>' +
           '<td class="py-2 font-mono">' + escapeHtml(a.Username) + '</td>' +
-          '<td class="py-2">' + escapeHtml(a.Nama) + '</td>' +
+          '<td class="py-2">' +
+            '<div class="font-medium text-slate-900">' + escapeHtml(a.Nama) + '</div>' +
+            opHtml +
+          '</td>' +
           '<td class="py-2">' +
             '<div class="font-semibold text-slate-900">' + escapeHtml(a.Role) + '</div>' +
             '<div class="mt-1 flex flex-wrap items-center gap-1">' +
@@ -14523,6 +14914,7 @@
           '<td class="py-2 text-right whitespace-nowrap">' +
             '<div class="inline-flex items-center gap-2">' +
               toggleBtn +
+              resetPassBtn +
               '<button type="button" onclick="editAdminUser(\'' + escapeJsAttr(a.Username) + '\')" class="font-semibold text-[#13293D] hover:underline">Edit</button>' +
               '<button type="button" onclick="handleDeleteAdmin(\'' + escapeJsAttr(a.Username) + '\')" class="text-red-600 hover:underline">Hapus</button>' +
             '</div>' +
@@ -22068,84 +22460,128 @@
   }
 
   /* =========================================================================
-   * BUKU PETUNJUK IN-APP — PPPK PENUH WAKTU (ES5)
+   * BUKU PETUNJUK IN-APP — DISESUAIKAN DENGAN LOGIN AKTIF (ES5)
    * ========================================================================= */
   var BUKU_PETUNJUK_FULL_CHAPTERS = [
     {
-      id: 'bab1',
-      tag: 'BAB 1',
+      id: 'umum',
+      roles: ['SuperAdmin'],
       title: 'Gambaran Umum & Matriks Hak Akses',
       keywords: 'umum hak akses role peran publik pppk verifikator superadmin admin ppi periode dashboard pimpinan diskominfo tte sesi 6 jam',
       html: ''
-        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Aplikasi <strong>Layanan Digital Perpanjangan Tanpa Tatap Muka</strong> mengelola seluruh siklus perpanjangan kontrak <strong>PPPK Penuh Waktu</strong>: Usulan Awal OPD, pemberkasan &amp; verifikasi kelayakan, penomoran urut &amp; pembuatan dokumen Perjanjian Kerja (PK) ber-spasi normal (1,15), tanda tangan digital &amp; e-Meterai, TTE Diskominfo, distribusi SK SIASN BKN, Perpanjangan Manual, hingga arsip dan laporan.</p>'
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Aplikasi <strong>Layanan Digital Perpanjangan Tanpa Tatap Muka</strong> mengelola seluruh siklus perpanjangan kontrak <strong>PPPK Penuh Waktu</strong>: Usulan Awal OPD, pemberkasan &amp; verifikasi kelayakan (didukung AI pembaca PDF), penomoran urut &amp; pembuatan dokumen Perjanjian Kerja (PK) ber-spasi normal (1,15), tanda tangan digital &amp; e-Meterai, TTE Diskominfo, distribusi SK SIASN BKN, Perpanjangan Manual, hingga arsip dan laporan.</p>'
         + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">'
         + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">Publik (Tanpa Login)</div><p class="text-xs text-slate-600 mt-1">Cek keaslian PK melalui tombol <strong>Cek Keaslian PK</strong> di header atas.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">PPPK (Pegawai)</div><p class="text-xs text-slate-600 mt-1">Upload pas foto 3:4 &amp; alamat, berkas persyaratan, Update Data NIP, TTD digital PK, upload e-Meterai, unduh SK SIASN &amp; TTE Diskominfo, Perpanjangan Manual, &amp; Inbox.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">Verifikator OPD</div><p class="text-xs text-slate-600 mt-1">Wajib kirim <strong>Usulan Awal OPD</strong> agar menu verifikasi &amp; dashboard terbuka setelah periode dibuka BKPSDM.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">SuperAdmin</div><p class="text-xs text-slate-600 mt-1">Akses penuh 21 panel termasuk pembukaan periode, Master PPPK, injeksi CSV/Excel, Perpanjangan Manual, SK SIASN BKN, SK Kolektif Bupati, &amp; rentang Nomor Urut PK per periode.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">PPPK (Pegawai)</div><p class="text-xs text-slate-600 mt-1">Upload pas foto 3:4, swafoto kamera live, alamat, berkas persyaratan, Update Data NIP, TTD digital PK, upload e-Meterai, unduh SK SIASN &amp; TTE Diskominfo, Perpanjangan Manual, &amp; Inbox.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">Verifikator OPD</div><p class="text-xs text-slate-600 mt-1">Wajib kirim <strong>Usulan Awal OPD</strong> agar menu verifikasi (termasuk <strong>Cek AI PDF</strong>) &amp; dashboard terbuka setelah periode dibuka BKPSDM.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">SuperAdmin</div><p class="text-xs text-slate-600 mt-1">Akses penuh 21 panel termasuk pembukaan periode, Master PPPK, injeksi CSV/Excel, AI pembaca PDF, Perpanjangan Manual, SK SIASN BKN, SK Kolektif Bupati, &amp; rentang Nomor Urut PK per periode.</p></div>'
         + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">Admin PPI &amp; Admin Periode</div><p class="text-xs text-slate-600 mt-1">Akses kerja terfokus sesuai <code>Unit_Kerja_Binaan</code> dan daftar menu kustom (<code>allowedMenus</code>).</p></div>'
         + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D]">Dashboard (Pimpinan) &amp; Diskominfo</div><p class="text-xs text-slate-600 mt-1"><strong>Dashboard</strong>: pantau statistik, BUP, gaji, &amp; Telaah Staf. <strong>Diskominfo</strong>: konsol ringan khusus unduh tautan/ZIP PK untuk proses TTE.</p></div>'
         + '</div>'
         + '<div class="mt-3 p-3 rounded-lg border-l-4 border-indigo-600 bg-indigo-50 text-xs text-indigo-950"><strong>Sesi Login:</strong> Berlaku selama <strong>6 jam</strong>. Selalu klik tombol <strong>Keluar</strong> setelah selesai bekerja di perangkat bersama.</div>'
     },
     {
-      id: 'bab2',
-      tag: 'BAB 2',
+      id: 'publik',
+      roles: ['PUBLIC', 'SuperAdmin'],
       title: 'Layanan Publik & Alur Masuk Portal',
       keywords: 'publik cek keaslian pk login masuk pppk update data nip admin opd buku petunjuk',
       html: ''
-        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Halaman awal portal menyediakan utilitas publik di header atas dan 3 tab masuk:</p>'
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Halaman awal portal menyediakan utilitas publik di header atas dan tab masuk sesuai jenis akun:</p>'
         + '<ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mt-2">'
         + '<li><strong>Cek Keaslian PK (Header):</strong> Masukkan Nomor Urut PK atau NI PPPK untuk memverifikasi keabsahan dokumen tanpa perlu login.</li>'
         + '<li><strong>Tab Masuk PPPK:</strong> Digunakan pegawai PPPK Penuh Waktu untuk masuk menggunakan NI PPPK.</li>'
-        + '<li><strong>Tab Update Data NIP (Kondisional):</strong> Muncul otomatis hanya ketika SuperAdmin mengaktifkan <em>Kontrol Periode Update Data PPPK</em>.</li>'
-        + '<li><strong>Tab Admin &amp; OPD:</strong> Digunakan Verifikator OPD, SuperAdmin, Admin PPI, Admin Periode, Dashboard (Pimpinan), dan Diskominfo.</li>'
-        + '<li><strong>Tombol Buku Petunjuk:</strong> Membuka panduan interaktif ini kapan saja dari halaman mana pun.</li>'
+        + '<li><strong>Tab Admin &amp; OPD:</strong> Digunakan Verifikator OPD, SuperAdmin, Admin PPI, Admin Periode, Dashboard (Pimpinan), dan Diskominfo dengan username &amp; password masing-masing.</li>'
+        + '<li><strong>Tombol Buku Petunjuk:</strong> Isi panduan ini otomatis menyesuaikan akun yang sedang login.</li>'
         + '</ul>'
+        + '<div class="mt-3 p-3 rounded-lg border-l-4 border-indigo-600 bg-indigo-50 text-xs text-indigo-950"><strong>Tips:</strong> Setelah masuk ke akun Anda, buka kembali tombol <strong>Buku Petunjuk</strong> untuk melihat panduan lengkap khusus menu akun Anda.</div>'
     },
     {
-      id: 'bab3',
-      tag: 'BAB 3',
+      id: 'pppk_guide',
+      roles: ['PPPK', 'SuperAdmin'],
       title: 'Panduan Pegawai PPPK Penuh Waktu',
-      keywords: 'pegawai pppk pas foto 3:4 latar merah alamat domisili syarat dokumen layak ttd digital pk spasi normal e-meterai tte diskominfo sk siasn bkn perpanjangan manual inbox masukan',
+      keywords: 'pegawai pppk pas foto 3:4 latar merah swafoto kamera live alamat domisili syarat dokumen layak ttd digital pk spasi normal e-meterai tte diskominfo sk siasn bkn perpanjangan manual inbox masukan',
       html: ''
+        + '<div class="mb-3 p-3 rounded-lg border-l-4 border-emerald-600 bg-emerald-50 text-xs text-emerald-950"><strong>Sesi Login:</strong> Berlaku selama <strong>6 jam</strong>. Setelah selesai mengunggah berkas, pastikan selalu menekan tombol <strong>Keluar</strong>.</div>'
         + '<ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700">'
-        + '<li><strong>Pas Foto 3:4 &amp; Alamat Domisili:</strong> Unggah pas foto rasio 3:4 latar merah (tersedia Lihat/Hapus) dan simpan alamat lengkap untuk mengisi otomatis variabel <code>{{ALAMAT}}</code> pada dokumen PK.</li>'
-        + '<li><strong>Status Verifikasi &amp; Grup WhatsApp:</strong> Pantau status kelayakan, lama perjanjian kerja, catatan verifikator, dan tautan grup WhatsApp koordinasi periode (bila tersedia).</li>'
-        + '<li><strong>Persyaratan Dokumen Perpanjangan:</strong> Unggah semua berkas sesuai ketentuan periode aktif lalu tunggu pemeriksaan hingga berstatus <strong>LAYAK</strong>.</li>'
-        + '<li><strong>Update Data PPPK per NIP (Opsional):</strong> Saat periode dibuka, perbarui TMT, Awal Kerja, dan Akhir Kerja agar perhitungan masa perjanjian akurat.</li>'
+        + '<li><strong>Pas Foto 3:4 &amp; Alamat Domisili:</strong> Unggah pas foto rasio 3:4 latar merah (format JPG, JPEG, PNG, atau WEBP; maks. 10 MB). Bila latar merah gelap/kurang terdeteksi, akan muncul jendela pratinjau untuk konfirmasi <em>Tetap Simpan Foto</em> atau <em>Pilih Foto Lain</em>. Simpan juga alamat lengkap untuk mengisi otomatis <code>{{ALAMAT}}</code> pada dokumen PK.</li>'
+        + '<li><strong>Persyaratan Dokumen Perpanjangan:</strong> Unggah semua berkas sesuai format periode aktif (disarankan PDF/scan jelas berukuran di bawah 1–2 MB agar unggah cepat dan mudah dibaca verifikator).</li>'
+        + '<li><strong>Swafoto Kamera Live &amp; Kirim Berkas:</strong> Ambil swafoto langsung lewat kamera perangkat sesuai petunjuk, centang pernyataan kebenaran data, lalu kirim berkas usulan untuk diverifikasi.</li>'
+        + '<li><strong>Status Verifikasi &amp; Grup WhatsApp:</strong> Pantau status kelayakan, catatan perbaikan (jika ada), dan tautan grup WhatsApp periode (bila tersedia). Jika ada dokumen berstatus <em>Ditolak</em>, unggah ulang hanya pada dokumen tersebut.</li>'
+        + '<li><strong>Update Data PPPK per NIP (Opsional):</strong> Saat periode update dibuka oleh BKPSDM, perbarui TMT, Awal Kerja, dan Akhir Kerja agar perhitungan masa perjanjian akurat.</li>'
         + '<li><strong>TTD Digital &amp; PK Spasi Normal (1,15):</strong> Setelah dinyatakan <strong>LAYAK</strong>, bubuhkan tanda tangan digital untuk membuat draf PK ber-spasi normal (1,15). Unduh PDF PK, bubuhkan <strong>e-Meterai</strong> asli, lalu unggah kembali di panel <em>Upload Dokumen Kontrak Ber-e-Meterai</em>.</li>'
         + '<li><strong>Hasil TTE Diskominfo &amp; SK SIASN BKN:</strong> Unduh dokumen final dari panel <em>Dokumen Hasil TTE dari Diskominfo</em> dan <em>SK PPPK dari SIASN BKN</em> begitu tersedia.</li>'
         + '<li><strong>Perpanjangan Manual (Bila Terdaftar):</strong> Unggah file SK Manual dan PK Manual serta lengkapi masa kerja di panel khusus yang tampil pada akun Anda.</li>'
-        + '<li><strong>Masukan &amp; Pengaduan:</strong> Kirim kendala atau pertanyaan langsung ke admin melalui panel <em>Masukan, Saran &amp; Pengaduan Layanan</em>.</li>'
+        + '<li><strong>Masukan &amp; Pengaduan:</strong> Kirim kendala atau pertanyaan langsung ke pengelola melalui panel <em>Masukan, Saran &amp; Pengaduan Layanan</em>.</li>'
         + '</ol>'
     },
     {
-      id: 'bab4',
-      tag: 'BAB 4',
+      id: 'pppk_faq',
+      roles: ['PPPK'],
+      title: 'FAQ & Solusi Cepat Pegawai PPPK',
+      keywords: 'faq masalah error pas foto latar merah ttd digital belum muncul upload ditolak revisi swafoto kamera live sesi habis',
+      html: ''
+        + '<div class="space-y-2 text-xs sm:text-sm text-slate-700">'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Mengapa muncul peringatan warna latar Pas Foto?</strong><p class="mt-0.5 text-slate-600">Sistem memeriksa dominasi latar merah. Jika foto sudah benar berlatar merah namun sedikit gelap/marun, cukup klik <strong>Tetap Simpan Foto</strong> pada jendela pratinjau.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Tombol upload dokumen terkunci?</strong><p class="mt-0.5 text-slate-600">Dokumen yang sudah dikirim atau sudah dinyatakan <em>Valid</em> terkunci otomatis. Unggah ulang hanya terbuka untuk dokumen yang dikembalikan (<em>Ditolak / Perlu Revisi</em>).</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Tombol TTD Digital PK belum muncul?</strong><p class="mt-0.5 text-slate-600">Pastikan berkas sudah diverifikasi dan status kelayakan Anda sudah ditetapkan <strong>LAYAK</strong> oleh verifikator.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Kamera Live swafoto tidak mau terbuka?</strong><p class="mt-0.5 text-slate-600">Pastikan izin kamera di browser aktif, atau gunakan tautan/QR kamera eksternal yang tersedia pada jendela swafoto.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Sesi berakhir saat sedang bekerja?</strong><p class="mt-0.5 text-slate-600">Sesi login berlaku 6 jam. Silakan masuk kembali menggunakan NI PPPK Anda — berkas yang sudah tersimpan tidak akan hilang.</p></div>'
+        + '</div>'
+    },
+    {
+      id: 'verifikator_guide',
+      roles: ['Verifikator', 'SuperAdmin'],
       title: 'Panduan Verifikator OPD',
       keywords: 'verifikator opd usulan awal opd terkunci siap verifikasi dashboard perpanjangan pk e-meterai update data nip download pk selesai bup inbox',
       html: ''
         + '<div class="p-3 rounded-lg border-l-4 border-rose-600 bg-rose-50 text-xs text-rose-950 mb-3"><strong>Wajib Diperhatikan:</strong> Saat pertama kali login, menu verifikasi &amp; dashboard lanjutan terkunci. Verifikator wajib mengirim <strong>Usulan Awal OPD</strong> terlebih dahulu agar BKPSDM dapat membuka periode usul OPD tersebut.</div>'
         + '<ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">'
         + '<li><strong>Dashboard Lengkap:</strong> Rekap menyeluruh progres pegawai OPD binaan (terbuka sejak awal).</li>'
-        + '<li><strong>Usulan Awal OPD:</strong> Unggah surat pengantar &amp; data awal usulan sebelum verifikasi dibuka.</li>'
-        + '<li><strong>Siap Verifikasi:</strong> Periksa berkas pegawai, beri catatan perbaikan, atau tetapkan status <strong>LAYAK</strong> / <strong>TIDAK LAYAK</strong>.</li>'
-        + '<li><strong>Dashboard Perpanjangan &amp; PK/e-Meterai:</strong> Pantau progres perpanjangan kontrak, TTD digital, dan unggah PDF ber-e-Meterai.</li>'
+        + '<li><strong>Usulan Awal OPD:</strong> Unggah surat pengantar, SPTJM, dan daftar NIP yang diusulkan sebelum periode verifikasi dibuka.</li>'
+        + '<li><strong>Siap Verifikasi:</strong> Buka profil pegawai, periksa berkas (termasuk bantuan tombol <strong>Cek AI</strong> / <strong>Cek Semua PDF (AI)</strong>), beri catatan perbaikan bila ditolak, lalu tetapkan status <strong>LAYAK</strong> / <strong>TIDAK LAYAK</strong>.</li>'
+        + '<li><strong>Dashboard Perpanjangan &amp; PK/e-Meterai:</strong> Pantau progres perpanjangan kontrak, TTD digital, dan unggahan PDF ber-e-Meterai.</li>'
         + '<li><strong>Update Data NIP, Download PK Selesai, Dashboard BUP (60/58 Th), &amp; Inbox Masukan:</strong> Pantau perubahan data NIP, unduh PK final, awasi batas usia pensiun, dan tindak lanjuti pesan pegawai.</li>'
         + '</ul>'
     },
     {
-      id: 'bab5',
-      tag: 'BAB 5',
-      title: 'Panduan SuperAdmin, Admin PPI & Admin Periode',
-      keywords: 'superadmin admin ppi periode 21 panel master pppk injek csv excel perpanjangan manual dashboard sudah mengisi belum mengisi excel pdf zip nomor urut pk dari sampai periode usul spasi normal sk kolektif bupati sk siasn timeline telaah staf skp opd user template pk',
+      id: 'admin_ppi_periode',
+      roles: ['Admin_PPI', 'Admin_Periode'],
+      title: 'Panduan Admin PPI & Admin Periode',
+      keywords: 'admin ppi periode unit kerja binaan allowed menus verifikasi dokumen periode master pppk laporan',
       html: ''
-        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>SuperAdmin</strong> mengelola penuh 21 panel kerja. <strong>Admin_PPI</strong> dan <strong>Admin_Periode</strong> beroperasi sesuai <code>Unit_Kerja_Binaan</code> dan hak menu kustom (<code>allowedMenus</code>).</p>'
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Hak akses akun Anda dibatasi sesuai <code>Unit_Kerja_Binaan</code> dan daftar menu yang diaktifkan oleh SuperAdmin (<code>allowedMenus</code>).</p>'
+        + '<ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mt-2">'
+        + '<li><strong>Lingkup Data:</strong> Anda hanya melihat dan mengelola data pegawai di unit kerja / naungan binaan Anda (atau seluruh unit bila disetel <code>ALL</code>).</li>'
+        + '<li><strong>Verifikasi &amp; Cek AI:</strong> Periksa berkas pada menu <em>Siap Verifikasi</em> dan gunakan tombol <strong>Cek AI</strong> / <strong>Cek Semua PDF (AI)</strong> bila tersedia pada akun Anda. <em>Khusus Admin_Periode:</em> kewenangan verifikasi dokumen aktif apabila Unit Kerja Binaan bernilai <code>ALL</code>.</li>'
+        + '<li><strong>Monitoring &amp; Ekspor:</strong> Gunakan filter periode dan tombol ekspor <strong>Excel/PDF</strong> sesuai menu yang muncul pada panel kiri Anda.</li>'
+        + '<li><strong>Bantuan Akses:</strong> Bila ada menu yang diperlukan namun belum terlihat, hubungi SuperAdmin BKPSDM untuk pembaruan hak menu.</li>'
+        + '</ul>'
+    },
+    {
+      id: 'ai_doc_review',
+      roles: ['Verifikator', 'Admin_PPI', 'Admin_Periode', 'SuperAdmin'],
+      title: 'Pemeriksaan & Koreksi Dokumen PDF Otomatis (AI)',
+      keywords: 'ai pdf scan koreksi otomatis gemini cek ai cek semua pdf rekomendasi valid perlu revisi manual skor catatan verifikator',
+      html: ''
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Pada jendela <strong>Verifikasi Berkas</strong> tersedia asisten AI untuk membantu membaca isi <strong>PDF (termasuk hasil scan)</strong> maupun gambar (JPG, PNG, WEBP; maks. 10 MB per berkas) sebelum verifikator mengambil keputusan.</p>'
+        + '<ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mt-2">'
+        + '<li><strong>Cek 1 Dokumen:</strong> Klik tombol <strong>Cek AI</strong> di sebelah tombol <em>Lihat Berkas</em> pada dokumen yang ingin diperiksa.</li>'
+        + '<li><strong>Cek Semua Sekaligus:</strong> Klik tombol <strong>Cek Semua PDF (AI)</strong> di bagian atas daftar dokumen untuk memeriksa berkas Google Drive secara berurutan.</li>'
+        + '<li><strong>Membaca Hasil AI:</strong> AI mencocokkan <em>Nama, NIP, Jabatan, dan Unit Kerja</em> terhadap data <strong>Master PPPK</strong>, menampilkan rekomendasi (<strong>Valid</strong>, <strong>Perlu Revisi</strong>, atau <strong>Perlu Cek Manual</strong>), skor <strong>0–100</strong>, dan daftar temuan.</li>'
+        + '<li><strong>Pakai Catatan AI:</strong> Klik tombol <strong>Pakai Catatan AI</strong> untuk menyalin saran catatan ke kolom catatan verifikator, lalu periksa kembali sebelum menekan <strong>Valid</strong> atau <strong>Tolak / Revisi</strong>.</li>'
+        + '</ol>'
+        + '<div class="mt-3 p-3 rounded-lg border-l-4 border-amber-500 bg-amber-50 text-xs text-amber-950"><strong>Catatan Penting:</strong> Hasil AI bersifat rekomendasi bantu. Keputusan akhir tetap berada pada verifikator manusia.</div>'
+    },
+    {
+      id: 'superadmin_guide',
+      roles: ['SuperAdmin'],
+      title: 'Panduan SuperAdmin (21 Panel Penuh)',
+      keywords: 'superadmin 21 panel master pppk injek csv excel perpanjangan manual dashboard sudah mengisi belum mengisi excel pdf zip nomor urut pk dari sampai periode usul spasi normal sk kolektif bupati sk siasn timeline telaah staf skp opd user template pk',
+      html: ''
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>SuperAdmin</strong> mengelola penuh seluruh 21 panel kerja, termasuk pengaturan akun, hak menu kustom (<code>allowedMenus</code>), dan konfigurasi sistem.</p>'
         + '<div class="mt-3 p-3 rounded-lg border border-emerald-200 bg-emerald-50 text-xs sm:text-sm text-emerald-950 space-y-1">'
         + '<div class="font-bold">Fitur Dashboard &amp; Ekspor &ldquo;Perpanjangan Manual&rdquo;</div>'
-        + '<p>Menampilkan kartu KPI (Total Manual, Sudah Mengisi, Mengisi Sebagian, Belum Mengisi, Upload SK/PK, Isi Masa Kerja), progress bar, rekap per OPD &amp; periode, tombol <strong>Download Bulk ZIP</strong>, serta ekspor terpisah:</p>'
-        + '<p>&bull; <strong>Sudah Mengisi:</strong> tombol <strong>Excel</strong> &amp; <strong>PDF</strong> (pegawai lengkap SK &amp; PK manual).<br />&bull; <strong>Belum Mengisi:</strong> tombol <strong>Excel</strong> &amp; <strong>PDF</strong> (daftar tindak lanjut).</p>'
+        + '<p>Menampilkan kartu KPI (Total Manual, Sudah Mengisi, Mengisi Sebagian, Belum Mengisi, Upload SK/PK, Isi Masa Kerja), progress bar, rekap per OPD &amp; periode, tombol <strong>Download Bulk ZIP</strong>, serta ekspor terpisah <strong>Sudah Mengisi</strong> dan <strong>Belum Mengisi</strong> (Excel &amp; PDF).</p>'
         + '</div>'
         + '<div class="mt-3 p-3 rounded-lg border border-amber-200 bg-amber-50 text-xs sm:text-sm text-amber-950 space-y-1">'
         + '<div class="font-bold">Periode Usul pada Rentang Nomor Urut PK (Dari&ndash;Sampai)</div>'
@@ -22160,66 +22596,192 @@
         + '</ul>'
     },
     {
-      id: 'bab6',
-      tag: 'BAB 6',
-      title: 'Panduan Diskominfo (TTE) & Pimpinan',
-      keywords: 'diskominfo tte fast path zip opd pimpinan dashboard telaah staf bup gaji',
+      id: 'diskominfo_guide',
+      roles: ['Diskominfo', 'SuperAdmin'],
+      title: 'Panduan Konsol Diskominfo (TTE)',
+      keywords: 'diskominfo tte fast path zip opd filter periode status ekspor diskominfo_links',
       html: ''
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
-        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D] mb-1">Role Diskominfo (TTE)</div><p class="text-xs text-slate-700 leading-relaxed">Konsol <em>fast-path</em> ringan khusus daftar PK untuk TTE (tidak memuat Master PPPK, Tabel Gaji, Inbox, atau Perpanjangan Manual). Tersedia filter Periode, OPD, Status, Pencarian, unduh ZIP massal per OPD, serta ekspor <code>diskominfo_links</code>.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-[#13293D] mb-1">Role Dashboard (Pimpinan)</div><p class="text-xs text-slate-700 leading-relaxed">Akses baca-saja ke Dashboard Lengkap, Dashboard Perpanjangan, Dashboard PK &amp; e-Meterai, Ringkasan &amp; Nominasi, Download PK Selesai, Dashboard BUP (60/58 Th), Tabel Gaji PPPK, dan Telaah Staf Pimpinan (ekspor PDF/Excel).</p></div>'
-        + '</div>'
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Konsol <strong>Diskominfo</strong> dirancang ringan (<em>fast-path</em>) khusus untuk memproses <strong>Tanda Tangan Elektronik (TTE)</strong> dokumen PK tanpa memuat tabel Master PPPK, Tabel Gaji, Inbox, maupun Perpanjangan Manual.</p>'
+        + '<ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mt-2">'
+        + '<li><strong>Filter Data:</strong> Saring daftar PK berdasarkan Periode, OPD, Status, atau pencarian NIP/Nama.</li>'
+        + '<li><strong>Unduh Massal (ZIP):</strong> Gunakan tombol unduh ZIP per OPD untuk memproses file PK secara kolektif.</li>'
+        + '<li><strong>Ekspor Tautan:</strong> Ekspor daftar tautan melalui laporan <code>diskominfo_links</code> (Excel/PDF).</li>'
+        + '<li><strong>Unggah Dokumen TTE:</strong> Unggah kembali dokumen PDF hasil TTE sesuai pegawai terkait agar langsung tersedia di akun PPPK.</li>'
+        + '</ul>'
     },
     {
-      id: 'bab7',
-      tag: 'BAB 7',
+      id: 'pimpinan_guide',
+      roles: ['Dashboard', 'SuperAdmin'],
+      title: 'Panduan Dashboard Pimpinan',
+      keywords: 'pimpinan dashboard baca saja statistik telaah staf bup gaji pk selesai',
+      html: ''
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Akun <strong>Dashboard (Pimpinan)</strong> menyediakan akses baca-saja untuk pemantauan eksekutif secara menyeluruh:</p>'
+        + '<ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mt-2">'
+        + '<li><strong>Dashboard Lengkap &amp; Perpanjangan:</strong> Pantau capaian unggah, verifikasi, kelayakan, PK terbit, dan e-Meterai.</li>'
+        + '<li><strong>Download PK Selesai &amp; Ringkasan Nominasi:</strong> Lihat daftar pegawai yang sudah menyelesaikan kontrak serta unduh rekapnya.</li>'
+        + '<li><strong>Dashboard BUP (60/58 Th) &amp; Tabel Gaji PPPK:</strong> Awasi batas usia pensiun dan referensi besaran gaji.</li>'
+        + '<li><strong>Telaah Staf Pimpinan:</strong> Tinjau dan ekspor dokumen telaah staf dalam format PDF/Excel.</li>'
+        + '</ul>'
+    },
+    {
+      id: 'export_guide',
+      roles: ['Verifikator', 'Admin_PPI', 'Admin_Periode', 'Dashboard', 'Diskominfo', 'SuperAdmin'],
       title: 'Ekspor Laporan Excel/PDF & Cetak Dokumen',
       keywords: 'ekspor export excel xlsx pdf cetak print laporan menu report',
       html: ''
-        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Fungsi terpadu <code>exportMenuReport</code> mendukung ekspor <strong>Excel (.xlsx)</strong> dan <strong>PDF</strong> di berbagai menu:</p>'
+        + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Setiap menu yang tersedia di akun Anda dilengkapi tombol ekspor <strong>Excel (.xlsx)</strong> dan/atau <strong>PDF</strong>:</p>'
         + '<ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 mt-2">'
-        + '<li><strong>Utama:</strong> <code>admin_nominasi</code>, <code>dashboard_perpanjangan</code>, <code>admin_perpanjangan_kontrak</code>, <code>admin_monitoring_pk</code>, <code>admin_siap_verifikasi</code>, <code>admin_unit_summary</code>, <code>pk_selesai</code>.</li>'
-        + '<li><strong>Perpanjangan Manual:</strong> <code>admin_manual_perpanjangan</code> (mendukung filter <em>Sudah Mengisi</em> &amp; <em>Belum Mengisi</em>, Excel &amp; PDF).</li>'
-        + '<li><strong>Khusus &amp; Referensi:</strong> <code>diskominfo_links</code>, <code>admin_bup</code>, <code>update_data_pppk</code>, <code>admin_master_pppk</code>, <code>admin_users</code>, <code>admin_tabel_gaji</code>, <code>master_opd</code>, <code>admin_periode</code>, <code>admin_master</code>, <code>admin_inject</code>, <code>admin_inbox</code>, <code>admin_skp_log</code>, <code>pppk_skp_log</code>, <code>pppk_checklist</code>.</li>'
+        + '<li><strong>Laporan Utama:</strong> Nominasi, Dashboard Perpanjangan, Monitoring PK, Siap Verifikasi, Rekap Unit, dan PK Selesai.</li>'
+        + '<li><strong>Laporan Khusus Sesuai Role:</strong> <em>Diskominfo</em> (<code>diskominfo_links</code>), <em>Pimpinan</em> (BUP, Tabel Gaji, Telaah Staf), dan <em>SuperAdmin</em> (Perpanjangan Manual <em>Sudah/Belum Mengisi</em>, Master PPPK, Log SKP, Daftar OPD, dll.).</li>'
         + '</ul>'
         + '<div class="mt-3 p-3 rounded-lg border-l-4 border-indigo-600 bg-indigo-50 text-xs text-indigo-950"><strong>Tips Cetak PDF:</strong> Pilih ukuran <strong>A4</strong>, matikan <em>Header &amp; Footer</em> bawaan browser, dan aktifkan <em>Background graphics</em> bila ingin warna badge ikut tercetak.</div>'
     },
     {
-      id: 'bab8',
-      tag: 'BAB 8',
-      title: 'Checklist Instalasi & Deploy (17 Sheet)',
-      keywords: 'instalasi deploy google apps script gas web app new version 17 sheet schema guard 2026_12_tmt_manual_v19',
+      id: 'deploy_superadmin',
+      roles: ['SuperAdmin'],
+      title: 'Checklist Instalasi, GEMINI_API_KEY & Deploy',
+      keywords: 'instalasi deploy google apps script gas web app new version gemini api key script properties 17 sheet schema guard 2026_12_tmt_manual_v19',
       html: ''
         + '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Skema otomatis <code>2026_12_TMT_MANUAL_V19</code> menyiapkan <strong>17 sheet database</strong>: <code>Users_PPPK</code>, <code>Master_PPPK</code>, <code>Users_Admin</code>, <code>Periode_Usul</code>, <code>Master_Dokumen</code>, <code>Transaksi_Dokumen</code>, <code>Log_SKP_Harian</code>, <code>Inbox_Masukan</code>, <code>Tabel_Gaji_PPPK</code>, <code>Nomor_PK_Terpakai</code>, <code>Usulan_OPD</code>, <code>Update_Data_PPPK</code>, <code>Master_OPD</code>, <code>Config_Aplikasi</code>, <code>SK_SIASN_BKN</code>, <code>Telaah_Staf</code>, dan <code>SK_Kolektif_Bupati</code>.</p>'
         + '<ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mt-3">'
-        + '<li>Buka editor Google Apps Script proyek <strong>PPPK Penuh Waktu</strong>.</li>'
-        + '<li>Salin pembaruan <code>Code.gs</code>, <code>Index.html</code>, <code>JavaScript.html</code>, dan <code>Stylesheet.html</code> (jangan dicampur dengan proyek PPPK Paruh Waktu).</li>'
-        + '<li>Simpan semua file (<strong>Ctrl+S</strong>).</li>'
+        + '<li>Buka editor Google Apps Script proyek <strong>PPPK Penuh Waktu</strong> (jangan dicampur dengan proyek PPPK Paruh Waktu).</li>'
+        + '<li>Salin pembaruan <code>Code.gs</code>, <code>Index.html</code>, dan <code>JavaScript.html</code> lalu simpan (<strong>Ctrl+S</strong>).</li>'
+        + '<li>Pastikan <code>GEMINI_API_KEY</code> terpasang di <strong>Script Properties</strong> (untuk mengaktifkan fitur <strong>Cek AI PDF</strong> dan draf balasan Inbox).</li>'
         + '<li>Klik <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; Version: New version &rarr; Deploy</strong>.</li>'
         + '<li>Lakukan <em>hard refresh</em> (<strong>Ctrl+F5</strong>) di browser pengguna.</li>'
         + '</ol>'
     },
     {
-      id: 'bab9',
-      tag: 'BAB 9',
+      id: 'faq_admin',
+      roles: ['Verifikator', 'Admin_PPI', 'Admin_Periode', 'Dashboard', 'Diskominfo', 'SuperAdmin'],
       title: 'FAQ & Pemecahan Masalah',
-      keywords: 'faq masalah error terkunci deploy new version nomor pk spasi renggang belum mengisi manual update data nip sesi habis',
+      keywords: 'faq masalah error terkunci deploy new version ai belum aktif nomor pk spasi renggang belum mengisi manual update data nip sesi habis',
       html: ''
         + '<div class="space-y-2 text-xs sm:text-sm text-slate-700">'
         + '<div class="p-3 rounded-lg border border-slate-200"><strong>Menu Verifikator OPD masih terkunci?</strong><p class="mt-0.5 text-slate-600">Kirim <em>Usulan Awal OPD</em> terlebih dahulu dan tunggu BKPSDM membuka periode usul OPD tersebut.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Pembaruan kode belum tampil?</strong><p class="mt-0.5 text-slate-600">Wajib jalankan <em>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</em> lalu <em>hard refresh</em> (Ctrl+F5).</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Tombol TTD Digital PK belum muncul di akun pegawai?</strong><p class="mt-0.5 text-slate-600">Pastikan status verifikasi kelayakan pegawai sudah ditetapkan <strong>LAYAK</strong>.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Ingin membedakan blok Nomor Urut PK per periode?</strong><p class="mt-0.5 text-slate-600">Masuk sebagai SuperAdmin &rarr; <em>User &amp; Template PK</em> &rarr; pilih periode pada <em>Periode Usul untuk Rentang Nomor Urut PK</em>.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Ingin mengunduh daftar Sudah/Belum Mengisi Perpanjangan Manual?</strong><p class="mt-0.5 text-slate-600">Masuk sebagai SuperAdmin &rarr; <em>Perpanjangan Manual</em> &rarr; klik tombol <strong>Excel</strong> atau <strong>PDF</strong> pada kategori <em>Sudah Mengisi</em> atau <em>Belum Mengisi</em>.</p></div>'
-        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Tab Update Data NIP tidak terlihat di halaman login?</strong><p class="mt-0.5 text-slate-600">Tab ini hanya tampil saat SuperAdmin membuka <em>Kontrol Periode Update Data PPPK</em> di menu <em>Update Data NIP</em>.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Fitur Cek AI PDF menampilkan pesan belum aktif?</strong><p class="mt-0.5 text-slate-600">Minta SuperAdmin memastikan properti <code>GEMINI_API_KEY</code> sudah tersimpan di <em>Script Properties</em> Google Apps Script PPPK Penuh Waktu.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Perubahan terbaru belum muncul di browser?</strong><p class="mt-0.5 text-slate-600">Pastikan sudah <em>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</em> lalu tekan <strong>Ctrl+F5</strong>.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Sesi login tiba-tiba berakhir?</strong><p class="mt-0.5 text-slate-600">Sesi berlaku 6 jam. Silakan masuk kembali menggunakan akun Anda.</p></div>'
+        + '</div>'
+    },
+    {
+      id: 'faq_public',
+      roles: ['PUBLIC'],
+      title: 'FAQ Umum Portal',
+      keywords: 'faq login gagal lupa password cek keaslian pk periode tutup gratis',
+      html: ''
+        + '<div class="space-y-2 text-xs sm:text-sm text-slate-700">'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Apakah layanan ini berbayar?</strong><p class="mt-0.5 text-slate-600">Tidak. Seluruh layanan administrasi perpanjangan kontrak PPPK diselenggarakan secara gratis (Rp 0).</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Gagal login menggunakan NI PPPK?</strong><p class="mt-0.5 text-slate-600">Pastikan NI PPPK tanpa spasi, status kepegawaian aktif, dan nama Anda sudah terdaftar pada periode usul yang sedang dibuka.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Lupa password akun Admin / OPD?</strong><p class="mt-0.5 text-slate-600">Hubungi SuperAdmin BKPSDM untuk reset password akun pengelola Anda.</p></div>'
+        + '<div class="p-3 rounded-lg border border-slate-200"><strong>Bagaimana cara mengecek keaslian PK?</strong><p class="mt-0.5 text-slate-600">Klik tombol <strong>Cek Keaslian PK</strong> di pojok kanan atas tanpa perlu login, lalu masukkan nomor PK atau NI PPPK.</p></div>'
         + '</div>'
     }
   ];
 
+  function getActiveBukuPetunjukRoleKey_() {
+    if (!APP_STATE.token || !APP_STATE.role) return 'PUBLIC';
+    return String(APP_STATE.role).trim();
+  }
+
+  function getActiveBukuPetunjukRoleMeta_() {
+    var rk = getActiveBukuPetunjukRoleKey_();
+    var map = {
+      PUBLIC: {
+        key: 'PUBLIC',
+        label: 'Portal Publik (Belum Login)',
+        placeholder: 'Cari panduan portal (contoh: Cek Keaslian PK, login PPPK, gagal masuk)...'
+      },
+      PPPK: {
+        key: 'PPPK',
+        label: 'Pegawai PPPK Penuh Waktu',
+        placeholder: 'Cari panduan PPPK (contoh: Pas Foto, Swafoto, TTD Digital, e-Meterai, SIASN)...'
+      },
+      Verifikator: {
+        key: 'Verifikator',
+        label: 'Verifikator OPD',
+        placeholder: 'Cari panduan OPD (contoh: Usulan Awal, Cek AI PDF, Verifikasi, BUP)...'
+      },
+      Admin_PPI: {
+        key: 'Admin_PPI',
+        label: 'Admin PPI',
+        placeholder: 'Cari panduan Admin PPI (contoh: Unit Binaan, Cek AI PDF, Ekspor)...'
+      },
+      Admin_Periode: {
+        key: 'Admin_Periode',
+        label: 'Admin Periode',
+        placeholder: 'Cari panduan Admin Periode (contoh: Verifikasi, Cek AI PDF, Ekspor)...'
+      },
+      Dashboard: {
+        key: 'Dashboard',
+        label: 'Dashboard (Pimpinan)',
+        placeholder: 'Cari panduan Pimpinan (contoh: BUP, Tabel Gaji, Telaah Staf, Ekspor)...'
+      },
+      Diskominfo: {
+        key: 'Diskominfo',
+        label: 'Diskominfo (TTE)',
+        placeholder: 'Cari panduan Diskominfo (contoh: TTE, ZIP per OPD, diskominfo_links)...'
+      },
+      SuperAdmin: {
+        key: 'SuperAdmin',
+        label: 'SuperAdmin (Panduan Lengkap)',
+        placeholder: 'Cari panduan (contoh: Cek AI PDF, Perpanjangan Manual, Nomor Urut PK, Deploy)...'
+      }
+    };
+    return map[rk] || {
+      key: rk,
+      label: rk,
+      placeholder: 'Cari panduan sesuai hak akses Anda...'
+    };
+  }
+
+  function getBukuPetunjukChaptersForCurrentRole_() {
+    var rk = getActiveBukuPetunjukRoleKey_();
+    var out = [];
+    var idx = 0;
+    for (var i = 0; i < BUKU_PETUNJUK_FULL_CHAPTERS.length; i++) {
+      var ch = BUKU_PETUNJUK_FULL_CHAPTERS[i];
+      if (!ch.roles || ch.roles.indexOf(rk) !== -1) {
+        idx++;
+        out.push({
+          id: ch.id,
+          tag: 'BAB ' + idx,
+          title: ch.title,
+          keywords: ch.keywords,
+          html: ch.html
+        });
+      }
+    }
+    return out;
+  }
+
+  function syncBukuPetunjukHeaderMeta_() {
+    var meta = getActiveBukuPetunjukRoleMeta_();
+    var titleEl = document.getElementById('bpf-modal-title');
+    var subEl = document.getElementById('bpf-modal-subtitle');
+    var inpEl = document.getElementById('bpf-search-input');
+    if (titleEl) {
+      titleEl.textContent = 'Buku Petunjuk — ' + meta.label;
+    }
+    if (subEl) {
+      subEl.textContent = 'Layanan Digital Perpanjangan Tanpa Tatap Muka · Isi panduan disesuaikan dengan login aktif Anda';
+    }
+    if (inpEl && meta.placeholder) {
+      inpEl.placeholder = meta.placeholder;
+    }
+  }
+
   function openBukuPetunjukFullModal() {
     var modal = document.getElementById('modal-buku-petunjuk-full');
     if (!modal) return;
-    if (!APP_STATE.activeBpfChapter) APP_STATE.activeBpfChapter = 'ALL';
+    var chapters = getBukuPetunjukChaptersForCurrentRole_();
+    var curId = APP_STATE.activeBpfChapter || 'ALL';
+    var exists = (curId === 'ALL');
+    for (var i = 0; i < chapters.length && !exists; i++) {
+      if (chapters[i].id === curId) exists = true;
+    }
+    if (!exists) APP_STATE.activeBpfChapter = 'ALL';
+    syncBukuPetunjukHeaderMeta_();
     modal.classList.remove('hidden');
     if (document.body && document.body.classList) {
       document.body.classList.add('overflow-hidden');
@@ -22258,6 +22820,8 @@
     var inp = document.getElementById('bpf-search-input');
     if (!navEl || !bodyEl) return;
 
+    syncBukuPetunjukHeaderMeta_();
+    var chapters = getBukuPetunjukChaptersForCurrentRole_();
     var q = inp ? String(inp.value || '').trim().toLowerCase() : '';
     var activeId = APP_STATE.activeBpfChapter || 'ALL';
 
@@ -22267,11 +22831,11 @@
       + (activeId === 'ALL' && !q
         ? 'bg-[#13293D] text-white border-[#13293D]'
         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
-      + '">Semua Bab (1&ndash;9)</button>';
+      + '">Semua Bab (' + (chapters.length > 1 ? ('1&ndash;' + chapters.length) : '1') + ')</button>';
 
     var matched = [];
-    for (var i = 0; i < BUKU_PETUNJUK_FULL_CHAPTERS.length; i++) {
-      var ch = BUKU_PETUNJUK_FULL_CHAPTERS[i];
+    for (var i = 0; i < chapters.length; i++) {
+      var ch = chapters[i];
       var hay = (ch.tag + ' ' + ch.title + ' ' + ch.keywords + ' ' + String(ch.html || '').replace(/<[^>]+>/g, ' ')).toLowerCase();
       var isHit = !q || hay.indexOf(q) !== -1;
       if (isHit && (q || activeId === 'ALL' || activeId === ch.id)) {
@@ -22279,7 +22843,7 @@
       }
       var isActiveBtn = (!q && activeId === ch.id);
       navHtml += ''
-        + '<button type="button" onclick="selectBukuPetunjukFullChapter(\'' + ch.id + '\')" '
+        + '<button type="button" onclick="selectBukuPetunjukFullChapter(\'' + escapeJsAttr(ch.id) + '\')" '
         + 'class="w-full text-left px-3 py-2 rounded-lg text-xs transition-colors border flex items-start gap-2 '
         + (isActiveBtn
           ? 'bg-[#13293D] text-white border-[#13293D]'
@@ -22328,15 +22892,17 @@
       window.print();
       return;
     }
+    var meta = getActiveBukuPetunjukRoleMeta_();
+    var chapters = getBukuPetunjukChaptersForCurrentRole_();
     var prevHtml = sheet.innerHTML;
     var printHtml = ''
       + '<div style="font-family: Arial, Helvetica, sans-serif; color:#0f172a; line-height:1.45;">'
       + '<div style="border-bottom:3px solid #13293D; padding-bottom:10px; margin-bottom:14px;">'
       + '<div style="font-size:16pt; font-weight:800; color:#13293D;">BUKU PETUNJUK PENGGUNAAN APLIKASI</div>'
-      + '<div style="font-size:10.5pt; color:#334155;">LAYANAN DIGITAL PERPANJANGAN TANPA TATAP MUKA &mdash; PPPK PENUH WAKTU (Skema 2026_12_TMT_MANUAL_V19)</div>'
+      + '<div style="font-size:10.5pt; color:#334155;">LAYANAN DIGITAL PERPANJANGAN TANPA TATAP MUKA &mdash; ' + escapeHtml(meta.label) + '</div>'
       + '</div>';
-    for (var i = 0; i < BUKU_PETUNJUK_FULL_CHAPTERS.length; i++) {
-      var ch = BUKU_PETUNJUK_FULL_CHAPTERS[i];
+    for (var i = 0; i < chapters.length; i++) {
+      var ch = chapters[i];
       printHtml += ''
         + '<div style="margin-bottom:14px; page-break-inside:avoid;">'
         + '<div style="background:#13293D; color:#fff; padding:5px 10px; font-weight:700; font-size:10.5pt; margin-bottom:6px;">'
@@ -22962,6 +23528,329 @@
           }
           renderPppkSwafotoAndSubmitBar(APP_STATE.pppkData);
           Swal.fire({ icon: 'success', title: 'Swafoto Dihapus', confirmButtonColor: '#13293D' });
+        })
+        .catch(showError);
+    });
+  }
+
+  function showAdminForgotPasswordHelp() {
+    Swal.fire({
+      icon: 'info',
+      title: 'Lupa atau Reset Password?',
+      html: ''
+        + '<div class="text-left text-xs text-slate-700 space-y-2 leading-relaxed">'
+        + '<p>Untuk menjaga keamanan akun OPD dan Pengelola, reset password dilakukan melalui salah satu cara berikut:</p>'
+        + '<ol class="list-decimal pl-5 space-y-1">'
+        + '<li><strong>Jika masih bisa login:</strong> masuk ke akun Anda, lalu klik tombol <strong>Profil &amp; Password</strong> di kanan atas untuk mengganti password secara mandiri.</li>'
+        + '<li><strong>Jika lupa password:</strong> hubungi <strong>SuperAdmin BKPSDM</strong> dengan menyebutkan <em>Username OPD</em> dan identitas operator terdaftar. SuperAdmin akan menekan tombol <strong>Reset Pass</strong> pada menu <em>User &amp; Template PK</em> untuk membuatkan password baru yang aman.</li>'
+        + '</ol>'
+        + '</div>',
+      confirmButtonText: 'Mengerti',
+      confirmButtonColor: '#13293D'
+    });
+  }
+
+  function getCurrentAdminSessionProfile_() {
+    var s = (APP_STATE.adminData && APP_STATE.adminData.session) ? APP_STATE.adminData.session : {};
+    return {
+      username: String(s.username || APP_STATE.adminUsername || '').trim(),
+      role: String(s.role || APP_STATE.role || '').trim(),
+      unitKerjaBinaan: String(s.unitKerjaBinaan || 'ALL').trim() || 'ALL',
+      namaOperator: String(s.namaOperator || '').trim(),
+      nipOperator: String(s.nipOperator || '').trim(),
+      jabatanOperator: String(s.jabatanOperator || '').trim(),
+      noHpOperator: String(s.noHpOperator || '').trim(),
+      emailOperator: String(s.emailOperator || '').trim(),
+      updatedProfilAt: String(s.updatedProfilAt || '').trim(),
+      lastPasswordResetAt: String(s.lastPasswordResetAt || '').trim(),
+      operatorProfileComplete: Boolean(s.operatorProfileComplete)
+    };
+  }
+
+  function syncAdminProfileHeaderButton(sessionOrAdmin) {
+    var btn = document.getElementById('btn-admin-akun-profil');
+    if (!btn) return;
+    if (!APP_STATE.token || !APP_STATE.role || APP_STATE.role === 'PPPK') {
+      btn.classList.add('hidden');
+      return;
+    }
+    var src = sessionOrAdmin || getCurrentAdminSessionProfile_();
+    var isVerif = String(APP_STATE.role || '') === 'Verifikator';
+    var isComplete = Boolean(src && src.operatorProfileComplete);
+    btn.classList.remove('hidden');
+    if (isVerif && !isComplete) {
+      btn.className = 'px-3 py-2 text-xs font-bold text-amber-950 bg-amber-100 border border-amber-400 rounded-lg hover:bg-amber-200 transition-colors whitespace-nowrap';
+      btn.textContent = 'Isi Identitas & Password';
+    } else {
+      btn.className = 'px-3 py-2 text-xs font-semibold text-[#13293D] bg-slate-100 border border-slate-300 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap';
+      btn.textContent = 'Profil & Password';
+    }
+  }
+
+  function setOpdProfilAkunFeedback_(type, message) {
+    var el = document.getElementById('opa-feedback');
+    if (!el) return;
+    if (!message) {
+      el.className = 'hidden p-3 rounded-lg border text-xs font-medium';
+      el.textContent = '';
+      return;
+    }
+    var cls = type === 'success'
+      ? 'p-3 rounded-lg border text-xs font-medium bg-emerald-50 border-emerald-200 text-emerald-900'
+      : 'p-3 rounded-lg border text-xs font-medium bg-red-50 border-red-200 text-red-900';
+    el.className = cls;
+    el.textContent = message;
+  }
+
+  function switchOpdProfilAkunTab(tabName) {
+    var isPass = tabName === 'password';
+    var pProf = document.getElementById('opa-panel-profil');
+    var pPass = document.getElementById('opa-panel-password');
+    var tProf = document.getElementById('opa-tab-profil');
+    var tPass = document.getElementById('opa-tab-password');
+    if (pProf) pProf.classList.toggle('hidden', isPass);
+    if (pPass) pPass.classList.toggle('hidden', !isPass);
+    if (tProf) {
+      tProf.className = isPass
+        ? 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200'
+        : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white';
+    }
+    if (tPass) {
+      tPass.className = isPass
+        ? 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white'
+        : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+    }
+    setOpdProfilAkunFeedback_('', '');
+  }
+
+  function toggleOpdPasswordVisibility(show) {
+    var t = show ? 'text' : 'password';
+    ['opa-cur-pass', 'opa-new-pass', 'opa-conf-pass'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.type = t;
+    });
+  }
+
+  function openOpdProfilAkunModal(initialTab, opts) {
+    var modal = document.getElementById('modal-opd-profil-akun');
+    if (!modal || !APP_STATE.token || APP_STATE.role === 'PPPK') return;
+    opts = opts || {};
+    var prof = getCurrentAdminSessionProfile_();
+    var uEl = document.getElementById('opa-meta-username');
+    var rEl = document.getElementById('opa-meta-role');
+    var unEl = document.getElementById('opa-meta-unit');
+    if (uEl) uEl.textContent = prof.username || '-';
+    if (rEl) rEl.textContent = prof.role || '-';
+    if (unEl) unEl.textContent = prof.unitKerjaBinaan || 'ALL';
+
+    var namaEl = document.getElementById('opa-nama');
+    var nipEl = document.getElementById('opa-nip');
+    var jabEl = document.getElementById('opa-jabatan');
+    var hpEl = document.getElementById('opa-hp');
+    var emEl = document.getElementById('opa-email');
+    if (namaEl) namaEl.value = prof.namaOperator;
+    if (nipEl) nipEl.value = prof.nipOperator;
+    if (jabEl) jabEl.value = prof.jabatanOperator;
+    if (hpEl) hpEl.value = prof.noHpOperator;
+    if (emEl) emEl.value = prof.emailOperator;
+
+    var updEl = document.getElementById('opa-profil-updated');
+    if (updEl) updEl.textContent = prof.updatedProfilAt ? ('Diperbarui: ' + prof.updatedProfilAt) : 'Belum pernah diperbarui.';
+    var passUpdEl = document.getElementById('opa-pass-updated');
+    if (passUpdEl) passUpdEl.textContent = prof.lastPasswordResetAt ? ('Diubah: ' + prof.lastPasswordResetAt) : 'Belum ada riwayat ubah/reset password.';
+
+    var banner = document.getElementById('opa-incomplete-banner');
+    if (banner) {
+      if ((opts.autoPrompt || prof.role === 'Verifikator') && !prof.operatorProfileComplete) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    var curEl = document.getElementById('opa-cur-pass');
+    var newEl = document.getElementById('opa-new-pass');
+    var confEl = document.getElementById('opa-conf-pass');
+    var showEl = document.getElementById('opa-show-pass');
+    if (curEl) curEl.value = '';
+    if (newEl) newEl.value = '';
+    if (confEl) confEl.value = '';
+    if (showEl) showEl.checked = false;
+    toggleOpdPasswordVisibility(false);
+
+    switchOpdProfilAkunTab(initialTab || 'profil');
+    modal.classList.remove('hidden');
+  }
+
+  function closeOpdProfilAkunModal() {
+    var modal = document.getElementById('modal-opd-profil-akun');
+    if (modal) modal.classList.add('hidden');
+    setOpdProfilAkunFeedback_('', '');
+  }
+
+  function submitMyOperatorProfileForm(e) {
+    e.preventDefault();
+    var btn = document.getElementById('opa-profil-save-btn');
+    var payload = {
+      namaOperator: (document.getElementById('opa-nama') || {}).value || '',
+      nipOperator: (document.getElementById('opa-nip') || {}).value || '',
+      jabatanOperator: (document.getElementById('opa-jabatan') || {}).value || '',
+      noHpOperator: (document.getElementById('opa-hp') || {}).value || '',
+      emailOperator: (document.getElementById('opa-email') || {}).value || ''
+    };
+    if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+    setOpdProfilAkunFeedback_('', '');
+    gasCall('saveMyOperatorProfile', [APP_STATE.token, payload], { retries: 1 })
+      .then(function (res) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Simpan Identitas Operator'; }
+        var p = res && res.profile ? res.profile : null;
+        if (p && APP_STATE.adminData && APP_STATE.adminData.session) {
+          var s = APP_STATE.adminData.session;
+          s.namaOperator = p.namaOperator;
+          s.nipOperator = p.nipOperator;
+          s.jabatanOperator = p.jabatanOperator;
+          s.noHpOperator = p.noHpOperator;
+          s.emailOperator = p.emailOperator;
+          s.updatedProfilAt = p.updatedProfilAt;
+          s.operatorProfileComplete = true;
+          var updEl = document.getElementById('opa-profil-updated');
+          if (updEl && p.updatedProfilAt) updEl.textContent = 'Diperbarui: ' + p.updatedProfilAt;
+          var banner = document.getElementById('opa-incomplete-banner');
+          if (banner) banner.classList.add('hidden');
+          syncAdminProfileHeaderButton(s);
+          if (Array.isArray(APP_STATE.adminData.admins)) {
+            APP_STATE.adminData.admins.forEach(function (a) {
+              if (String(a.Username || '').toLowerCase() === String(s.username || '').toLowerCase()) {
+                a.Nama_Operator = p.namaOperator;
+                a.NIP_Operator = p.nipOperator;
+                a.Jabatan_Operator = p.jabatanOperator;
+                a.No_HP_Operator = p.noHpOperator;
+                a.Email_Operator = p.emailOperator;
+                a.Updated_Profil_At = p.updatedProfilAt;
+                a.operatorProfileComplete = true;
+              }
+            });
+          }
+        }
+        setOpdProfilAkunFeedback_('success', 'Identitas operator berhasil disimpan.');
+      })
+      .catch(function (err) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Simpan Identitas Operator'; }
+        setOpdProfilAkunFeedback_('error', (err && err.message) ? err.message : 'Gagal menyimpan identitas operator.');
+      });
+  }
+
+  function submitChangeMyAdminPasswordForm(e) {
+    e.preventDefault();
+    var btn = document.getElementById('opa-pass-save-btn');
+    var curPass = (document.getElementById('opa-cur-pass') || {}).value || '';
+    var newPass = (document.getElementById('opa-new-pass') || {}).value || '';
+    var confPass = (document.getElementById('opa-conf-pass') || {}).value || '';
+    if (newPass.length < 8) {
+      setOpdProfilAkunFeedback_('error', 'Password baru minimal harus 8 karakter.');
+      return;
+    }
+    if (newPass !== confPass) {
+      setOpdProfilAkunFeedback_('error', 'Konfirmasi password baru tidak sama.');
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+    setOpdProfilAkunFeedback_('', '');
+    gasCall('changeMyAdminPassword', [APP_STATE.token, {
+      currentPassword: curPass,
+      newPassword: newPass,
+      confirmPassword: confPass
+    }], { retries: 0 })
+      .then(function (res) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Simpan Password Baru'; }
+        var curEl = document.getElementById('opa-cur-pass');
+        var newEl = document.getElementById('opa-new-pass');
+        var confEl = document.getElementById('opa-conf-pass');
+        if (curEl) curEl.value = '';
+        if (newEl) newEl.value = '';
+        if (confEl) confEl.value = '';
+        if (res && res.lastPasswordResetAt) {
+          if (APP_STATE.adminData && APP_STATE.adminData.session) {
+            APP_STATE.adminData.session.lastPasswordResetAt = res.lastPasswordResetAt;
+          }
+          var passUpdEl = document.getElementById('opa-pass-updated');
+          if (passUpdEl) passUpdEl.textContent = 'Diubah: ' + res.lastPasswordResetAt;
+        }
+        setOpdProfilAkunFeedback_('success', 'Password berhasil diperbarui. Gunakan password baru ini saat login berikutnya.');
+      })
+      .catch(function (err) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Simpan Password Baru'; }
+        setOpdProfilAkunFeedback_('error', (err && err.message) ? err.message : 'Gagal mengganti password.');
+      });
+  }
+
+  function handleResetAdminPasswordGas(username, nama) {
+    var safeUser = String(username || '').trim();
+    if (!safeUser) return;
+    Swal.fire({
+      title: 'Reset Password Akun',
+      html: ''
+        + '<div class="text-left text-xs space-y-3">'
+        + '<p class="text-slate-600">Reset password untuk akun <strong class="font-mono text-slate-900">' + escapeHtml(safeUser) + '</strong> (' + escapeHtml(nama || '-') + ').</p>'
+        + '<label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-800">'
+        + '<input id="swal-rst-auto" type="checkbox" checked onchange="var p=document.getElementById(\'swal-rst-pass\'); if(p){ p.disabled=this.checked; if(this.checked) p.value=\'\'; }" />'
+        + '<span>Buat password acak aman otomatis (rekomendasi)</span>'
+        + '</label>'
+        + '<div>'
+        + '<label for="swal-rst-pass" class="block text-[11px] font-semibold text-slate-600 mb-1">Atau isi password baru manual (min. 8 karakter)</label>'
+        + '<input id="swal-rst-pass" type="password" disabled autocomplete="new-password" placeholder="Kosongkan bila otomatis" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs disabled:bg-slate-100" />'
+        + '</div>'
+        + '</div>',
+      showCancelButton: true,
+      confirmButtonText: 'Reset Password',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#13293D',
+      preConfirm: function () {
+        var autoEl = document.getElementById('swal-rst-auto');
+        var passEl = document.getElementById('swal-rst-pass');
+        var autoGen = autoEl ? Boolean(autoEl.checked) : true;
+        var customPass = passEl ? String(passEl.value || '') : '';
+        if (!autoGen && customPass.length < 8) {
+          Swal.showValidationMessage('Password manual minimal harus 8 karakter.');
+          return false;
+        }
+        return { autoGenerate: autoGen, newPassword: customPass };
+      }
+    }).then(function (choice) {
+      if (!choice.isConfirmed || !choice.value) return;
+      showLoading('Mereset password akun...');
+      gasCall('resetAdminUserPassword', [APP_STATE.token, {
+        username: safeUser,
+        autoGenerate: choice.value.autoGenerate,
+        newPassword: choice.value.newPassword
+      }], { retries: 0 })
+        .then(function (res) {
+          if (APP_STATE.adminData && Array.isArray(APP_STATE.adminData.admins)) {
+            APP_STATE.adminData.admins.forEach(function (a) {
+              if (String(a.Username || '').toLowerCase() === safeUser.toLowerCase()) {
+                a.Last_Password_Reset_At = res.lastPasswordResetAt || '';
+              }
+            });
+            if (typeof renderSuperAdminSection === 'function') {
+              renderSuperAdminSection();
+            }
+          }
+          var newPwd = String(res && res.newPassword ? res.newPassword : '');
+          Swal.fire({
+            icon: 'success',
+            title: 'Password Berhasil Direset',
+            html: ''
+              + '<div class="text-left text-xs space-y-2.5">'
+              + '<p>Password baru untuk <strong class="font-mono">' + escapeHtml(safeUser) + '</strong> (hanya ditampilkan sekali ini):</p>'
+              + '<div class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 border border-slate-300">'
+              + '<code id="swal-new-pwd-text" class="font-mono font-bold text-sm text-[#13293D] flex-1 select-all">' + escapeHtml(newPwd) + '</code>'
+              + '<button type="button" onclick="var t=document.getElementById(\'swal-new-pwd-text\'); if(t && navigator.clipboard){ navigator.clipboard.writeText(t.textContent); this.textContent=\'Tersalin\'; }" class="px-2.5 py-1 rounded bg-[#13293D] text-white font-semibold whitespace-nowrap">Salin</button>'
+              + '</div>'
+              + '<p class="text-[11px] text-slate-500">Sampaikan password ini ke operator OPD terkait dan sarankan untuk menggantinya secara mandiri setelah login.</p>'
+              + '</div>',
+            confirmButtonText: 'Selesai',
+            confirmButtonColor: '#13293D'
+          });
         })
         .catch(showError);
     });
