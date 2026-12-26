@@ -13,9 +13,31 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <style>
+  :root {
+    --app-navy: #13293D;
+    --app-navy-hover: #1B3A56;
+    --app-teal: #0F766E;
+    --app-canvas: #F5F7FA;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--app-canvas);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, .app-heading-balance {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(19, 41, 61, 0.35);
+    outline-offset: 2px;
   }
 
   code, pre, .font-mono {
@@ -44,19 +66,100 @@
   }
 
   .app-panel-enter {
-    animation: appPanelEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: appPanelEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .app-card-hover {
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
       border-color 180ms ease;
   }
 
   .app-card-hover:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.2);
     border-color: #cbd5e1;
+  }
+
+  /* Navigasi Sidebar Admin Elegan */
+  #admin-nav-tabs::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  #admin-nav-tabs::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  #admin-nav-tabs::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 999px;
+  }
+
+  #admin-nav-tabs::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+  }
+
+  .admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0.6875rem;
+    border-radius: 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    cursor: pointer;
+  }
+
+  .admin-nav-item-active {
+    background-color: #13293D;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  }
+
+  .admin-nav-item-idle {
+    color: #475569;
+    font-weight: 500;
+  }
+
+  .admin-nav-item-idle:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .admin-nav-item-locked {
+    color: #94a3b8;
+    font-weight: 500;
+    cursor: not-allowed;
+    opacity: 0.78;
+  }
+
+  .admin-nav-item-locked:hover {
+    background-color: #f8fafc;
+  }
+
+  @media (min-width: 1024px) {
+    #view-admin.admin-sidebar-collapsed #admin-sidebar {
+      display: none !important;
+    }
+  }
+
+  /* Baris tabel lebih halus saat disorot */
+  #view-admin tbody tr {
+    transition: background-color 120ms ease;
+  }
+
+  #view-admin tbody tr:hover {
+    background-color: rgba(241, 245, 249, 0.65);
+  }
+
+  /* Tab login aktif halus */
+  .login-tab-btn {
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
   }
 
   @keyframes gasHourglassFlip {
@@ -95,7 +198,9 @@
     .gas-hourglass-icon {
       animation: none !important;
     }
-    .app-card-hover {
+    .app-card-hover,
+    #admin-sidebar,
+    .admin-nav-item {
       transition: none !important;
     }
     .app-card-hover:hover {
@@ -133,6 +238,8 @@
     aside,
     footer,
     button,
+    #admin-sidebar,
+    #admin-sidebar-backdrop,
     .swal2-container,
     #loading-overlay,
     #modal-verify-pk,
@@ -254,50 +361,57 @@
 
 
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-[#F5F7FA] text-slate-900 min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 p-1 flex items-center justify-center shrink-0">
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 p-0.5 flex items-center justify-center shrink-0">
+            <img id="app-pemkab-logo" src="data:image/webp;base64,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" alt="Logo Kabupaten Bangkalan" class="w-full h-full object-contain" />
+          </div>
+          <div class="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 p-1 flex items-center justify-center shrink-0">
           <img id="app-brand-logo" src="data:image/webp;base64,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" alt="Logo BKPSDM" class="w-full h-full object-contain" />
+          </div>
         </div>
-        <span class="font-bold text-[#13293D] tracking-tight truncate">LAYANAN DIGITAL PERPANJANGAN TANPA TATAP MUKA</span>
+        <span class="font-bold text-[#13293D] text-sm sm:text-[15px] tracking-tight truncate">LAYANAN DIGITAL PERPANJANGAN TANPA TATAP MUKA</span>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button
-          type="button"
-          onclick="openBukuPetunjukFullModal()"
-          class="px-3 py-2 text-xs font-semibold text-[#13293D] bg-slate-100 border border-slate-300 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap"
-        >
-          Buku Petunjuk
-        </button>
-        <button
-          type="button"
-          onclick="openVerifyPKModal()"
-          class="px-3.5 py-2 text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg hover:bg-teal-100 transition-colors whitespace-nowrap"
-        >
-          Cek Keaslian PK
-        </button>
-        <div id="header-user-area" class="hidden items-center gap-4 shrink-0">
-          <div class="text-right hidden sm:block">
-            <div id="header-user-name" class="text-sm font-semibold text-slate-900 leading-tight"></div>
-            <div id="header-user-meta" class="text-xs text-slate-500"></div>
+      <div class="flex items-center gap-2 sm:gap-5 shrink-0">
+        <nav aria-label="Menu Cepat" class="flex items-center gap-1 sm:gap-5">
+          <button
+            type="button"
+            onclick="openBukuPetunjukFullModal()"
+            class="px-2.5 sm:px-0 py-1.5 text-xs sm:text-[13px] font-medium text-slate-600 hover:text-[#13293D] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Buku Petunjuk
+          </button>
+          <button
+            type="button"
+            onclick="openVerifyPKModal()"
+            class="px-2.5 sm:px-0 py-1.5 text-xs sm:text-[13px] font-semibold text-teal-700 hover:text-teal-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Cek Keaslian PK
+          </button>
+        </nav>
+        <div id="header-user-area" class="hidden items-center gap-3 sm:pl-4 sm:border-l sm:border-slate-200 shrink-0">
+          <div class="text-right hidden md:block max-w-[200px]">
+            <div id="header-user-name" class="text-xs font-semibold text-slate-900 leading-tight truncate"></div>
+            <div id="header-user-meta" class="text-[11px] text-slate-500 truncate"></div>
           </div>
           <button
             id="btn-admin-akun-profil"
             type="button"
             onclick="openOpdProfilAkunModal('profil')"
-            class="hidden px-3 py-2 text-xs font-semibold text-[#13293D] bg-slate-100 border border-slate-300 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap"
+            class="hidden px-3 py-1.5 text-xs font-semibold text-[#13293D] bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             Profil &amp; Password
           </button>
           <button
             type="button"
             onclick="handleLogout()"
-            class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
+            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 hover:border-slate-400 transition-colors whitespace-nowrap shrink-0"
           >
             Keluar
           </button>
@@ -307,7 +421,7 @@
   </header>
 
   <!-- Main Viewport -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 no-print">
+  <main id="app-main" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 no-print">
 
     <!-- VIEW 1: LOGIN PORTAL -->
     <section id="view-login" class="max-w-5xl mx-auto space-y-8 app-panel-enter">
@@ -315,31 +429,31 @@
       <div
         role="note"
         aria-label="Informasi Layanan Gratis"
-        class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F273D] via-[#133D52] to-[#0D5B4B] text-white px-6 py-5 sm:px-8 sm:py-6 shadow-sm border border-[#1B4958]"
+        class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F273D] via-[#133D52] to-[#0D5B4B] text-white px-6 py-4 sm:px-8 sm:py-5"
       >
-        <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div class="flex items-start gap-4">
-            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
-            <div class="space-y-1">
-              <div class="text-xs font-semibold text-emerald-200 tracking-wide">
+            <div class="space-y-0.5">
+              <div class="text-xs font-medium text-emerald-200 tracking-wide">
                 <span>Jaminan Layanan Publik Resmi</span>
-                <span class="mx-2 text-white/40">&middot;</span>
-                <span class="text-amber-300">Tanpa Pungutan Biaya</span>
+                <span class="mx-2 text-white/35">&middot;</span>
+                <span class="text-amber-300 font-semibold">Tanpa Pungutan Biaya</span>
               </div>
-              <p class="text-sm sm:text-base font-semibold text-white leading-relaxed max-w-3xl">
+              <p class="text-sm sm:text-[15px] font-medium text-white leading-relaxed max-w-3xl">
                 Seluruh layanan administrasi kepegawaian resmi bagi ASN Kabupaten Bangkalan diselenggarakan secara gratis (tanpa biaya apa pun).
               </p>
             </div>
           </div>
-          <div class="md:border-l md:border-white/15 md:pl-6 shrink-0 flex flex-row md:flex-col items-baseline md:items-end justify-between gap-2">
-            <div class="text-lg sm:text-xl font-bold text-amber-300 whitespace-nowrap">
+          <div class="md:pl-6 shrink-0 flex flex-row md:flex-col items-baseline md:items-end justify-between gap-1">
+            <div class="text-lg font-bold text-amber-300 whitespace-nowrap tabular-nums">
               Rp 0 &middot; Gratis
             </div>
-            <div class="text-xs text-emerald-100/90 whitespace-nowrap">
+            <div class="text-[11px] text-emerald-100/85 whitespace-nowrap">
               Transparan &middot; Tanpa Perantara
             </div>
           </div>
@@ -349,8 +463,20 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Info Instansi & Periode Aktif -->
         <div class="lg:col-span-6 space-y-6 pt-2">
-          <div class="text-xs font-semibold text-slate-500 tracking-wide">
-            <span id="public-instansi-name">LAYANAN KEPEGAWAIAN DIGITAL</span>
+          <div class="flex items-center gap-3.5">
+            <div class="flex items-center gap-2.5 shrink-0">
+              <img src="" data-app-logo="bangkalan" alt="Logo Kabupaten Bangkalan" class="w-12 h-14 object-contain shrink-0 drop-shadow-xs" />
+              <div class="h-10 w-px bg-slate-200 shrink-0"></div>
+              <img src="" data-app-logo="bkpsdm" alt="Logo BKPSDM" class="w-11 h-11 object-contain shrink-0" />
+            </div>
+            <div class="min-w-0 leading-snug">
+              <div class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase">
+                Pemerintah Kabupaten Bangkalan
+              </div>
+              <div id="public-instansi-name" class="text-xs font-bold text-[#13293D] tracking-wide">
+                LAYANAN KEPEGAWAIAN DIGITAL
+              </div>
+            </div>
           </div>
           <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
             Perpanjangan Kontrak PPPK Tanpa Tatap Muka
@@ -359,49 +485,67 @@
             Layanan terpadu pemberkasan digital, verifikasi berjenjang per unit kerja, penandatanganan Perjanjian Kerja secara elektronik, hingga pengarsipan dokumen ber-e-Meterai.
           </p>
 
-          <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
             <h2 class="text-sm font-semibold text-slate-900">Periode Usul Aktif Saat Ini</h2>
             <div id="public-active-periodes" class="space-y-2 text-sm text-slate-600">
               Memuat jadwal periode aktif...
             </div>
           </div>
 
-          <!-- Cek Keaslian QR Perjanjian Kerja -->
-          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 app-card-hover">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-lg border border-slate-200 bg-slate-50 p-1.5 flex items-center justify-center shrink-0">
-                <img src="" data-app-logo="bkpsdm" alt="Logo BKPSDM" class="w-full h-full object-contain" />
+          <!-- Layanan Publik Terpadu (Satu kartu rapi bersekat garis halus) -->
+          <div class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+            <button
+              type="button"
+              onclick="openVerifyPKModal()"
+              class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 transition-colors"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-lg border border-slate-200 bg-white p-1.5 flex items-center justify-center shrink-0">
+                  <img src="" data-app-logo="bkpsdm" alt="Logo BKPSDM" class="w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-slate-900">Cek Keaslian QR Perjanjian Kerja (PK)</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Verifikasi keaslian tiap lembar PK melalui kode atau pindai QR Code.</div>
+                </div>
               </div>
-              <div>
-                <h2 class="text-sm font-semibold text-slate-900">Cek Keaslian QR Perjanjian Kerja (PK)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Verifikasi keaslian tiap lembar PK melalui kode atau pindai QR Code berlogo BKPSDM.</p>
-              </div>
-            </div>
-            <button type="button" onclick="openVerifyPKModal()" class="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0">
-              Cek Keaslian PK
+              <span class="text-xs font-semibold text-teal-700 whitespace-nowrap shrink-0 flex items-center gap-1">
+                Periksa
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </span>
             </button>
-          </div>
 
-          <!-- Kotak Masukan & Saran Layanan Publik -->
-          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 app-card-hover">
-            <div>
-              <h2 class="text-sm font-semibold text-slate-900">Kotak Masukan &amp; Saran Layanan</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Sampaikan saran fitur, kendala pemberkasan, atau pertanyaan ke pengelola kepegawaian.</p>
-            </div>
-            <button type="button" onclick="openPublicMasukanModal()" class="px-4 py-2 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg transition-colors whitespace-nowrap shrink-0">
-              Kirim Masukan &amp; Saran
+            <button
+              type="button"
+              onclick="openPublicMasukanModal()"
+              class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 transition-colors"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#13293D] flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-slate-900">Kotak Masukan &amp; Saran Layanan</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Sampaikan saran fitur, kendala pemberkasan, atau pertanyaan ke pengelola.</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-[#13293D] whitespace-nowrap shrink-0 flex items-center gap-1">
+                Kirim
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </span>
             </button>
           </div>
         </div>
 
         <!-- Form Login Switcher -->
-        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs">
-          <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg mb-6">
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl mb-6">
             <button
               type="button"
               id="tab-login-pppk"
               onclick="switchLoginTab('pppk')"
-              class="py-2 px-2 text-xs sm:text-sm font-semibold rounded-md bg-white text-slate-900 shadow-xs transition-colors"
+              class="login-tab-btn py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-colors"
             >
               Masuk PPPK
             </button>
@@ -409,7 +553,7 @@
               type="button"
               id="tab-login-update-nip"
               onclick="switchLoginTab('update-nip')"
-              class="hidden py-2 px-2 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors"
+              class="login-tab-btn hidden py-2.5 px-2 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-colors"
             >
               Update Data NIP
             </button>
@@ -417,7 +561,7 @@
               type="button"
               id="tab-login-admin"
               onclick="switchLoginTab('admin')"
-              class="py-2 px-2 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors"
+              class="login-tab-btn py-2.5 px-2 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-colors"
             >
               Admin &amp; OPD
             </button>
@@ -565,11 +709,11 @@
     </section>
 
     <!-- VIEW 2: PORTAL PENGGUNA PPPK -->
-    <section id="view-pppk" class="hidden space-y-6">
+    <section id="view-pppk" class="hidden max-w-6xl mx-auto space-y-6">
       <!-- Banner Kata-Kata Inovasi & Semangat ASN PPPK -->
       <div
         id="pppk-motivation-banner"
-        class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#13293D] via-[#1B3A56] to-[#0D5B4B] text-white px-5 py-4 sm:px-6 sm:py-5 shadow-sm border border-[#1E4562]"
+        class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#13293D] via-[#1B3A56] to-[#0D5B4B] text-white px-5 py-4 sm:px-6 sm:py-5"
       >
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5 min-w-0">
@@ -738,7 +882,7 @@
       <section id="pppk-timeline-panel" class="hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"></section>
 
       <!-- Panel SK PPPK dari SIASN BKN (Muncul otomatis saat SuperAdmin telah mengunggah SK) -->
-      <div id="pppk-sk-siasn-panel" class="hidden bg-white border-2 border-emerald-400 rounded-xl p-6 space-y-4">
+      <div id="pppk-sk-siasn-panel" class="hidden bg-white border border-emerald-200 rounded-2xl p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-bold text-slate-900">SK PPPK dari SIASN BKN Tersedia</h3>
@@ -764,7 +908,7 @@
       </div>
 
       <!-- Panel Perpanjangan Manual PPPK (Khusus PPPK yang ditetapkan SuperAdmin ke Mode Manual) -->
-      <div id="pppk-manual-panel" class="hidden bg-white border-2 border-[#13293D]/30 rounded-xl p-6 space-y-5">
+      <div id="pppk-manual-panel" class="hidden bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
           <div>
             <h3 class="text-lg font-bold text-slate-900">Perpanjangan Kontrak Manual (Upload SK &amp; PK)</h3>
@@ -1232,28 +1376,111 @@
     </section>
 
     <!-- VIEW 3: PORTAL ADMIN & VERIFIKATOR -->
-    <section id="view-admin" class="hidden space-y-6">
-      <!-- Bar Atas Konsol: Filter Periode & Navigasi Tab RBAC -->
-      <div id="admin-top-bar" class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2" id="admin-nav-tabs"></div>
+    <section id="view-admin" class="hidden">
+      <!-- Backdrop Drawer Sidebar Mobile -->
+      <div id="admin-sidebar-backdrop" onclick="toggleAdminMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[1px] lg:hidden no-print"></div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <label for="admin-filter-periode" class="text-xs font-semibold text-slate-600">Periode Usul:</label>
-          <select
-            id="admin-filter-periode"
-            onchange="loadAdminDashboard(this.value, false, { skipStatic: true })"
-            class="px-3 py-2 text-xs font-medium border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#13293D]"
-          ></select>
-          <button
-            id="btn-bulk-zip"
-            type="button"
-            onclick="handleDownloadBulkZip()"
-            class="px-3.5 py-2 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg whitespace-nowrap"
-          >
-            Unduh ZIP PK e-Meterai
-          </button>
-        </div>
-      </div>
+      <div class="flex items-start gap-6">
+        <!-- Sidebar Navigasi Admin Elegan & Terkelompok -->
+        <aside
+          id="admin-sidebar"
+          aria-label="Sidebar Menu Konsol"
+          class="fixed lg:sticky lg:top-[4.75rem] inset-y-0 left-0 z-50 lg:z-20 w-[268px] shrink-0 bg-white border-r lg:border border-slate-200 lg:rounded-2xl flex flex-col max-h-screen lg:max-h-[calc(100vh-5.75rem)] -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out no-print"
+        >
+          <div class="px-4 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#13293D] tracking-tight truncate">Menu Konsol</div>
+              <div id="admin-sidebar-role-label" class="text-[11px] text-slate-500 truncate">Pengelola Kepegawaian</div>
+            </div>
+            <button
+              type="button"
+              onclick="toggleAdminMobileSidebar(false)"
+              class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+              aria-label="Tutup Menu"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="px-3.5 pt-3 pb-2 shrink-0">
+            <div class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                id="admin-menu-search"
+                type="search"
+                oninput="filterAdminSidebarMenu(this.value)"
+                placeholder="Cari menu..."
+                autocomplete="off"
+                class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13293D]/20 focus:border-[#13293D] transition-colors"
+              />
+            </div>
+          </div>
+          <nav id="admin-nav-tabs" aria-label="Navigasi Menu Admin" class="flex-1 overflow-y-auto px-2.5 pb-4 pt-1 space-y-4"></nav>
+        </aside>
+
+        <!-- Konten Utama Admin -->
+        <div class="flex-1 min-w-0 space-y-5">
+          <!-- Bar Atas Kontekstual: Tombol Menu, Judul Aktif, Filter Periode & Aksi Utama -->
+          <div id="admin-top-bar" class="bg-white border border-slate-200 rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onclick="toggleAdminMobileSidebar(true)"
+                class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#13293D] bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg shrink-0"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                Menu
+              </button>
+              <button
+                id="btn-admin-sidebar-collapse"
+                type="button"
+                onclick="toggleAdminDesktopSidebar()"
+                class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-[#13293D] hover:bg-slate-100 transition-colors shrink-0"
+                title="Sembunyikan / Tampilkan Sidebar Menu"
+                aria-label="Toggle Sidebar Menu"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v16" />
+                </svg>
+              </button>
+              <div class="min-w-0">
+                <div id="admin-active-group-label" class="text-[11px] font-medium text-slate-500 leading-none truncate">
+                  Konsol Pengelola
+                </div>
+                <h2 id="admin-active-tab-title" class="text-sm sm:text-base font-bold text-slate-900 truncate mt-1">
+                  Dashboard &amp; Verifikasi
+                </h2>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+                <label for="admin-filter-periode" class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">Periode Usul</label>
+                <select
+                  id="admin-filter-periode"
+                  onchange="loadAdminDashboard(this.value, false, { skipStatic: true })"
+                  class="py-1 text-xs font-semibold bg-transparent text-slate-900 focus:outline-none max-w-[200px] sm:max-w-[250px]"
+                ></select>
+              </div>
+              <button
+                id="btn-bulk-zip"
+                type="button"
+                onclick="handleDownloadBulkZip()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                Unduh ZIP PK e-Meterai
+              </button>
+            </div>
+          </div>
 
       <!-- Banner Periode Pengecekan Dokumen & Sisa Waktu Pengerjaan Verifikasi OPD -->
       <div id="admin-opd-verif-countdown-banner" class="hidden rounded-xl border px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -4941,6 +5168,8 @@
           </div>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -6055,10 +6284,18 @@
 
   function hydrateSharedAppLogo() {
     var brandEl = document.getElementById('app-brand-logo');
-    if (!brandEl || !brandEl.src) return;
-    var logos = document.querySelectorAll('img[data-app-logo="bkpsdm"]');
-    for (var i = 0; i < logos.length; i++) {
-      logos[i].src = brandEl.src;
+    if (brandEl && brandEl.src) {
+      var logos = document.querySelectorAll('img[data-app-logo="bkpsdm"]');
+      for (var i = 0; i < logos.length; i++) {
+        logos[i].src = brandEl.src;
+      }
+    }
+    var pemkabEl = document.getElementById('app-pemkab-logo');
+    if (pemkabEl && pemkabEl.src) {
+      var pemkabLogos = document.querySelectorAll('img[data-app-logo="bangkalan"]');
+      for (var j = 0; j < pemkabLogos.length; j++) {
+        pemkabLogos[j].src = pemkabEl.src;
+      }
     }
   }
 
@@ -6637,8 +6874,8 @@
     var formUpd = document.getElementById('form-login-update-nip');
     var formAdmin = document.getElementById('form-login-admin');
 
-    var activeCls = 'py-2 px-2 text-xs sm:text-sm font-semibold rounded-md bg-white text-slate-900 shadow-xs transition-colors';
-    var idleCls = 'py-2 px-2 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors';
+    var activeCls = 'login-tab-btn py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-colors';
+    var idleCls = 'login-tab-btn py-2.5 px-2 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-colors';
 
     if (btnPppk) btnPppk.className = tab === 'pppk' ? activeCls : idleCls;
     if (btnUpd) btnUpd.className = 'hidden ' + idleCls;
@@ -6851,6 +7088,9 @@
     APP_STATE.activeAdminTab = 'dashboard';
     document.getElementById('view-pppk').classList.add('hidden');
     document.getElementById('view-admin').classList.add('hidden');
+    toggleAdminMobileSidebar(false);
+    var menuSearchLogout = document.getElementById('admin-menu-search');
+    if (menuSearchLogout) menuSearchLogout.value = '';
     var dkmPanelLogout = document.getElementById('admin-diskominfo-panel');
     if (dkmPanelLogout) dkmPanelLogout.classList.add('hidden');
     document.querySelectorAll('#view-admin [id^="admin-tab-"]').forEach(function (tabEl) {
@@ -9389,19 +9629,27 @@
       APP_STATE.activeAdminTab = 'dashboard';
     }
 
+    var roleLabelMap = {
+      'SuperAdmin': 'SuperAdmin BKPSDM',
+      'Admin_PPI': 'Admin PPI',
+      'Admin_Periode': 'Admin Periode',
+      'Verifikator': 'Verifikator OPD',
+      'Dashboard': 'Dashboard Pimpinan',
+      'Diskominfo': 'Admin Diskominfo'
+    };
+    var sidebarRoleEl = document.getElementById('admin-sidebar-role-label');
+    if (sidebarRoleEl) {
+      sidebarRoleEl.textContent = roleLabelMap[role] || String(role || 'Pengelola Kepegawaian');
+    }
+    applyAdminSidebarCollapsedState();
+
     var navWrap = document.getElementById('admin-nav-tabs');
-    navWrap.innerHTML = tabs.length === 0
-      ? '<span class="px-3 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg">Semua menu portal dinonaktifkan untuk akun ini.</span>'
-      : tabs.map(function (t) {
-          var active = APP_STATE.activeAdminTab === t.id;
-          var cls = active
-            ? 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white'
-            : (t.locked
-              ? 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed opacity-70'
-              : 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-600 hover:bg-slate-100');
-          var labelHtml = escapeHtml(t.label) + (t.locked ? ' &#128274;' : '');
-          return '<button type="button" data-tab-id="' + escapeHtml(t.id) + '" onclick="switchAdminTab(\'' + t.id + '\')" class="' + cls + '">' + labelHtml + '</button>';
-        }).join('');
+    APP_STATE.adminTabsRendered = tabs;
+    navWrap.innerHTML = buildAdminSidebarNavHtml(tabs, APP_STATE.activeAdminTab);
+    var searchMenuEl = document.getElementById('admin-menu-search');
+    if (searchMenuEl && searchMenuEl.value.trim()) {
+      filterAdminSidebarMenu(searchMenuEl.value);
+    }
 
     // Statistik
     document.getElementById('stat-total').textContent = data.stats.totalNominasi;
@@ -9596,6 +9844,254 @@
     renderGasPaginationBar('pag-admin-unit-summary', 'adminUnitSummary', unitMeta, 'renderAdminUnitSummary', false);
   }
 
+  function getAdminMenuGroupsConfig() {
+    return [
+      {
+        title: 'Ringkasan',
+        items: ['dashboard', 'dashboard-lengkap', 'perpanjangan', 'monitoring-pk', 'bup']
+      },
+      {
+        title: 'Verifikasi & Layanan',
+        items: ['usulan-opd', 'siap-verifikasi', 'update-data-nip', 'pk-selesai', 'telaah-staf', 'inbox']
+      },
+      {
+        title: 'Data & Master',
+        items: ['master', 'master-pppk', 'inject', 'manual-perpanjangan', 'sk-siasn', 'tabel-gaji', 'opd']
+      },
+      {
+        title: 'Jadwal & Sistem',
+        items: ['timeline', 'skp-log', 'super']
+      }
+    ];
+  }
+
+  function getAdminMenuIconSvg(tabId) {
+    var base = 'xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 opacity-85" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"';
+    var icons = {
+      'dashboard': '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />',
+      'dashboard-lengkap': '<path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-3a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" />',
+      'perpanjangan': '<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />',
+      'monitoring-pk': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />',
+      'bup': '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />',
+      'usulan-opd': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />',
+      'siap-verifikasi': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />',
+      'update-data-nip': '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />',
+      'pk-selesai': '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />',
+      'telaah-staf': '<path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />',
+      'inbox': '<path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />',
+      'master': '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />',
+      'master-pppk': '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />',
+      'inject': '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />',
+      'manual-perpanjangan': '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />',
+      'sk-siasn': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />',
+      'tabel-gaji': '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />',
+      'opd': '<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />',
+      'timeline': '<path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />',
+      'skp-log': '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />',
+      'super': '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />'
+    };
+    return '<svg ' + base + '>' + (icons[tabId] || '<circle cx="12" cy="12" r="3" />') + '</svg>';
+  }
+
+  function parseAdminTabBadgeLabel(rawLabel) {
+    var txt = String(rawLabel || '').trim();
+    var mNum = txt.match(/^(.*?)\s*\((\d+)\)\s*$/);
+    if (mNum) return { text: mNum[1].trim(), badge: mNum[2].trim() };
+    var mCountLabel = txt.match(/^(.*?)\s*\((\d+\s+[A-Za-z][A-Za-z\s]*)\)\s*$/);
+    if (mCountLabel) return { text: mCountLabel[1].trim(), badge: mCountLabel[2].trim() };
+    return { text: txt, badge: '' };
+  }
+
+  function findAdminTabGroupTitle(tabId) {
+    var groups = getAdminMenuGroupsConfig();
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].items.indexOf(tabId) !== -1) return groups[i].title;
+    }
+    return 'Menu Lainnya';
+  }
+
+  function buildAdminSidebarNavHtml(tabs, activeTabId) {
+    if (!tabs || tabs.length === 0) {
+      return '<div class="px-3 py-2 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg">Semua menu portal dinonaktifkan untuk akun ini.</div>';
+    }
+    var byId = {};
+    var i;
+    for (i = 0; i < tabs.length; i++) {
+      byId[tabs[i].id] = tabs[i];
+    }
+    var used = {};
+    var groups = getAdminMenuGroupsConfig();
+    var html = '';
+    var renderItem = function (t) {
+      var active = activeTabId === t.id;
+      var cls = 'admin-nav-item ' + (active ? 'admin-nav-item-active' : (t.locked ? 'admin-nav-item-locked' : 'admin-nav-item-idle'));
+      var parsed = parseAdminTabBadgeLabel(t.label);
+      var lockSvg = t.locked
+        ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg>'
+        : '';
+      var badgeCls = active
+        ? 'bg-white/20 text-white'
+        : 'bg-slate-100 text-slate-600';
+      var badgeHtml = parsed.badge
+        ? '<span data-tab-badge="1" class="px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums shrink-0 ' + badgeCls + '">' + escapeHtml(parsed.badge) + '</span>'
+        : '<span data-tab-badge="1" class="hidden px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums shrink-0 ' + badgeCls + '"></span>';
+      return (
+        '<button type="button" data-tab-id="' + escapeHtml(t.id) + '" data-tab-search="' + escapeHtml((t.label || '').toLowerCase()) + '" onclick="switchAdminTab(\'' + escapeHtml(t.id) + '\')" class="' + cls + '">' +
+          getAdminMenuIconSvg(t.id) +
+          '<span data-tab-text="1" class="flex-1 min-w-0 truncate">' + escapeHtml(parsed.text) + '</span>' +
+          badgeHtml +
+          lockSvg +
+        '</button>'
+      );
+    };
+
+    for (i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      var gTabs = [];
+      for (var j = 0; j < g.items.length; j++) {
+        var tid = g.items[j];
+        if (byId[tid] && !used[tid]) {
+          gTabs.push(byId[tid]);
+          used[tid] = true;
+        }
+      }
+      if (gTabs.length === 0) continue;
+      html += (
+        '<div class="admin-nav-group space-y-0.5">' +
+          '<div class="px-2.5 pt-1 pb-1 text-[10px] font-semibold text-slate-400 tracking-wider uppercase">' + escapeHtml(g.title) + '</div>' +
+          gTabs.map(renderItem).join('') +
+        '</div>'
+      );
+    }
+
+    var leftover = [];
+    for (i = 0; i < tabs.length; i++) {
+      if (!used[tabs[i].id]) leftover.push(tabs[i]);
+    }
+    if (leftover.length > 0) {
+      html += (
+        '<div class="admin-nav-group space-y-0.5">' +
+          '<div class="px-2.5 pt-1 pb-1 text-[10px] font-semibold text-slate-400 tracking-wider uppercase">Menu Lainnya</div>' +
+          leftover.map(renderItem).join('') +
+        '</div>'
+      );
+    }
+
+    html += '<div id="admin-nav-empty-search" class="hidden px-3 py-4 text-center text-xs text-slate-400">Menu tidak ditemukan.</div>';
+    return html;
+  }
+
+  function syncAdminActiveTabHeader(tabId) {
+    var groupEl = document.getElementById('admin-active-group-label');
+    var titleEl = document.getElementById('admin-active-tab-title');
+    if (groupEl) groupEl.textContent = findAdminTabGroupTitle(tabId);
+    if (!titleEl) return;
+    var activeBtn = document.querySelector('#admin-nav-tabs button[data-tab-id="' + tabId + '"]');
+    if (activeBtn) {
+      var textSpan = activeBtn.querySelector('[data-tab-text="1"]');
+      if (textSpan && textSpan.textContent) {
+        titleEl.textContent = textSpan.textContent.trim();
+        return;
+      }
+    }
+    var fallbackTitles = {
+      'dashboard': 'Dashboard & Verifikasi',
+      'dashboard-lengkap': 'Dashboard Lengkap',
+      'perpanjangan': 'Dashboard Perpanjangan',
+      'monitoring-pk': 'Dashboard PK & e-Meterai',
+      'usulan-opd': 'Usulan Awal OPD',
+      'siap-verifikasi': 'Siap Verifikasi',
+      'update-data-nip': 'Update Data NIP',
+      'pk-selesai': 'Download PK Selesai',
+      'bup': 'Dashboard BUP (60/58 Th)',
+      'tabel-gaji': 'Tabel Gaji PPPK',
+      'telaah-staf': 'Telaah Staf Pimpinan',
+      'inbox': 'Inbox Masukan',
+      'master': 'Periode & Master Dokumen',
+      'master-pppk': 'Master PPPK',
+      'inject': 'Injek Data CSV/Excel',
+      'manual-perpanjangan': 'Perpanjangan Manual',
+      'sk-siasn': 'Upload SK SIASN BKN',
+      'timeline': 'Timeline PPPK',
+      'skp-log': 'Log & Riwayat SKP',
+      'opd': 'Daftar OPD',
+      'super': 'User & Template PK'
+    };
+    titleEl.textContent = fallbackTitles[tabId] || 'Konsol Pengelola';
+  }
+
+  function toggleAdminMobileSidebar(forceOpen) {
+    var sidebar = document.getElementById('admin-sidebar');
+    var backdrop = document.getElementById('admin-sidebar-backdrop');
+    if (!sidebar) return;
+    var shouldOpen = typeof forceOpen === 'boolean'
+      ? forceOpen
+      : sidebar.classList.contains('-translate-x-full');
+    if (shouldOpen) {
+      sidebar.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.classList.remove('hidden');
+    } else {
+      sidebar.classList.add('-translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+  }
+
+  function applyAdminSidebarCollapsedState() {
+    var viewEl = document.getElementById('view-admin');
+    if (!viewEl) return;
+    var collapsed = false;
+    try {
+      collapsed = window.localStorage.getItem('pppk_admin_sidebar_collapsed') === '1';
+    } catch (e) {}
+    if (collapsed) viewEl.classList.add('admin-sidebar-collapsed');
+    else viewEl.classList.remove('admin-sidebar-collapsed');
+  }
+
+  function toggleAdminDesktopSidebar() {
+    var viewEl = document.getElementById('view-admin');
+    if (!viewEl) return;
+    var nextCollapsed = !viewEl.classList.contains('admin-sidebar-collapsed');
+    if (nextCollapsed) viewEl.classList.add('admin-sidebar-collapsed');
+    else viewEl.classList.remove('admin-sidebar-collapsed');
+    try {
+      window.localStorage.setItem('pppk_admin_sidebar_collapsed', nextCollapsed ? '1' : '0');
+    } catch (e) {}
+  }
+
+  function filterAdminSidebarMenu(query) {
+    var q = String(query || '').toLowerCase().trim();
+    var groups = document.querySelectorAll('#admin-nav-tabs .admin-nav-group');
+    var totalVisible = 0;
+    groups.forEach(function (g) {
+      var btns = g.querySelectorAll('button[data-tab-id]');
+      var visibleInGroup = 0;
+      btns.forEach(function (b) {
+        var text = (b.getAttribute('data-tab-search') || b.textContent || '').toLowerCase();
+        var show = !q || text.indexOf(q) !== -1;
+        if (show) {
+          b.classList.remove('hidden');
+          visibleInGroup++;
+          totalVisible++;
+        } else {
+          b.classList.add('hidden');
+        }
+      });
+      if (visibleInGroup > 0) g.classList.remove('hidden');
+      else g.classList.add('hidden');
+    });
+    var emptyEl = document.getElementById('admin-nav-empty-search');
+    if (emptyEl) {
+      if (totalVisible === 0 && q) emptyEl.classList.remove('hidden');
+      else emptyEl.classList.add('hidden');
+    }
+  }
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev && ev.key === 'Escape') {
+      toggleAdminMobileSidebar(false);
+    }
+  });
+
   function switchAdminTab(tabId) {
     if (
       APP_STATE.role === 'Verifikator' &&
@@ -9629,14 +10125,22 @@
     var btns = document.querySelectorAll('#admin-nav-tabs button');
     btns.forEach(function (b) {
       var btnTabId = b.getAttribute('data-tab-id') || '';
-      if (btnTabId === tabId) {
-        b.className = 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white';
-      } else if (isOpdLocked && btnTabId !== 'usulan-opd' && btnTabId !== 'dashboard-lengkap') {
-        b.className = 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed opacity-70';
-      } else {
-        b.className = 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-600 hover:bg-slate-100';
+      var isHiddenBySearch = b.classList.contains('hidden');
+      var isActive = btnTabId === tabId;
+      var isLocked = isOpdLocked && btnTabId !== 'usulan-opd' && btnTabId !== 'dashboard-lengkap';
+      b.className = 'admin-nav-item ' +
+        (isActive ? 'admin-nav-item-active' : (isLocked ? 'admin-nav-item-locked' : 'admin-nav-item-idle')) +
+        (isHiddenBySearch ? ' hidden' : '');
+      var badgeEl = b.querySelector('[data-tab-badge="1"]');
+      if (badgeEl) {
+        var hasVal = Boolean(badgeEl.textContent && badgeEl.textContent.trim());
+        badgeEl.className = (hasVal ? '' : 'hidden ') +
+          'px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums shrink-0 ' +
+          (isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600');
       }
     });
+    syncAdminActiveTabHeader(tabId);
+    toggleAdminMobileSidebar(false);
     renderAdminTabIfNeeded(tabId);
   }
 
@@ -10564,9 +11068,19 @@
     var list = getGasSiapVerifikasiList();
     var btns = document.querySelectorAll('#admin-nav-tabs button');
     btns.forEach(function (b) {
+      var tabId = b.getAttribute('data-tab-id') || '';
       var onClickAttr = b.getAttribute('onclick') || '';
-      if (onClickAttr.indexOf("'siap-verifikasi'") !== -1) {
-        b.textContent = list.length > 0 ? ('Siap Verifikasi (' + list.length + ')') : 'Siap Verifikasi';
+      if (tabId === 'siap-verifikasi' || onClickAttr.indexOf("'siap-verifikasi'") !== -1) {
+        var badgeEl = b.querySelector('[data-tab-badge="1"]');
+        if (badgeEl) {
+          var isActive = APP_STATE.activeAdminTab === 'siap-verifikasi';
+          badgeEl.textContent = list.length > 0 ? String(list.length) : '';
+          badgeEl.className = (list.length > 0 ? '' : 'hidden ') +
+            'px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums shrink-0 ' +
+            (isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600');
+        } else {
+          b.textContent = list.length > 0 ? ('Siap Verifikasi (' + list.length + ')') : 'Siap Verifikasi';
+        }
       }
     });
   }
