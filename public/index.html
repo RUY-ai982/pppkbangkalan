@@ -474,7 +474,7 @@
                 Pemerintah Kabupaten Bangkalan
               </div>
               <div id="public-instansi-name" class="text-xs font-bold text-[#13293D] tracking-wide">
-                LAYANAN KEPEGAWAIAN DIGITAL
+                BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA
               </div>
             </div>
           </div>
@@ -7027,7 +7027,18 @@
   function renderPublicInfoDOM(res) {
     if (!res) return;
     var instEl = document.getElementById('public-instansi-name');
-    if (instEl) instEl.textContent = res.instansi || 'LAYANAN KEPEGAWAIAN DIGITAL';
+    if (instEl) {
+      var rawInst = String(res.instansi || '').replace(/\s+/g, ' ').trim();
+      var lowerInst = rawInst.toLowerCase();
+      var isDuplicateOrPlaceholder = !rawInst ||
+        lowerInst === 'pemerintah kabupaten bangkalan' ||
+        lowerInst === 'instansi pemerintah' ||
+        lowerInst === 'pemerintah kabupaten / instansi daerah' ||
+        lowerInst === 'layanan kepegawaian digital';
+      instEl.textContent = isDuplicateOrPlaceholder
+        ? 'BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA'
+        : rawInst;
+    }
     renderPortalUpdateDataBanner(res.updateDataAvailability || null);
     if (res.opdVerifikasiAvailability) {
       APP_STATE.publicOpdVerifAvail = res.opdVerifikasiAvailability;
