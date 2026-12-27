@@ -7399,6 +7399,7 @@
     APP_STATE.diskominfoBatchMatches = [];
     APP_STATE.dashLengkapFiltered = [];
     APP_STATE.parsedAdminUserRecords = [];
+    APP_STATE._rawDlCache = null;
     APP_STATE.activeBpfChapter = 'ALL';
     APP_STATE.showPppkWelcomeQuote = false;
     if (APP_STATE.opdVerifTickerId && !APP_STATE.publicOpdVerifAvail) {
@@ -8161,6 +8162,115 @@
     });
   }
 
+  function formatFileSizeCompact_(bytes) {
+    var n = Number(bytes) || 0;
+    if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    return Math.max(1, Math.round(n / 1024)) + ' KB';
+  }
+
+  // Kompresi gambar otomatis di browser (JPG/PNG/WebP > 220 KB) agar upload jauh lebih cepat.
+  // PDF tidak pernah diubah agar sertifikat TTE & e-Meterai tetap 100% utuh.
+  function compressImageFileForUpload_(file, allowedExts, maxDim, quality) {
+    return new Promise(function (resolve) {
+      try {
+        if (!file || !file.type || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+          resolve({ file: file, compressed: false, originalSize: file ? file.size : 0 });
+          return;
+        }
+        var minSize = 220 * 1024;
+        if (file.size <= minSize) {
+          resolve({ file: file, compressed: false, originalSize: file.size });
+          return;
+        }
+        var allowJpeg = !allowedExts || allowedExts.length === 0 ||
+          allowedExts.indexOf('jpg') !== -1 || allowedExts.indexOf('jpeg') !== -1;
+        var outMime = /^image\/png$/i.test(file.type)
+          ? (allowJpeg ? 'image/jpeg' : 'image/png')
+          : 'image/jpeg';
+        var outExt = outMime === 'image/png' ? 'png' : 'jpg';
+        if (allowedExts && allowedExts.length > 0 && allowedExts.indexOf(outExt) === -1) {
+          if (outExt === 'jpg' && allowedExts.indexOf('jpeg') !== -1) {
+            outExt = 'jpeg';
+          } else {
+            resolve({ file: file, compressed: false, originalSize: file.size });
+            return;
+          }
+        }
+        var limitDim = maxDim || 1600;
+        var q = quality || 0.82;
+        var imgUrl = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth || img.width || 0;
+            var h = img.naturalHeight || img.height || 0;
+            if (!w || !h) {
+              URL.revokeObjectURL(imgUrl);
+              resolve({ file: file, compressed: false, originalSize: file.size });
+              return;
+            }
+            var scale = Math.min(1, limitDim / Math.max(w, h));
+            var tw = Math.max(1, Math.round(w * scale));
+            var th = Math.max(1, Math.round(h * scale));
+            var canvas = document.createElement('canvas');
+            canvas.width = tw;
+            canvas.height = th;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) {
+              URL.revokeObjectURL(imgUrl);
+              resolve({ file: file, compressed: false, originalSize: file.size });
+              return;
+            }
+            if (outMime === 'image/jpeg') {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, tw, th);
+            }
+            ctx.drawImage(img, 0, 0, tw, th);
+            URL.revokeObjectURL(imgUrl);
+            var finishDataUrl = function (dataUrl) {
+              try {
+                var commaIdx = dataUrl.indexOf(',');
+                var b64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : '';
+                if (!b64) {
+                  resolve({ file: file, compressed: false, originalSize: file.size });
+                  return;
+                }
+                var estBytes = Math.round((b64.length * 3) / 4);
+                if (estBytes >= file.size * 0.95) {
+                  resolve({ file: file, compressed: false, originalSize: file.size });
+                  return;
+                }
+                var baseName = String(file.name || 'dokumen').replace(/\.[^.]+$/, '');
+                resolve({
+                  file: file,
+                  compressed: true,
+                  originalSize: file.size,
+                  finalSize: estBytes,
+                  fileName: baseName + '.' + outExt,
+                  mimeType: outMime,
+                  base64Data: b64
+                });
+              } catch (eFin) {
+                resolve({ file: file, compressed: false, originalSize: file.size });
+              }
+            };
+            finishDataUrl(canvas.toDataURL(outMime, q));
+          } catch (eDraw) {
+            try { URL.revokeObjectURL(imgUrl); } catch (eRev) {}
+            resolve({ file: file, compressed: false, originalSize: file.size });
+          }
+        };
+        img.onerror = function () {
+          try { URL.revokeObjectURL(imgUrl); } catch (eRev2) {}
+          resolve({ file: file, compressed: false, originalSize: file.size });
+        };
+        img.src = imgUrl;
+      } catch (eOuter) {
+        resolve({ file: file, compressed: false, originalSize: file ? file.size : 0 });
+      }
+    });
+  }
+
   function buildGasAcceptAttr(formatFile) {
     var parts = String(formatFile || 'PDF')
       .split(/[\s,;/]+/)
@@ -8232,13 +8342,42 @@
       Swal.fire({ icon: 'warning', title: 'Ukuran Terlalu Besar', text: 'Maksimal ukuran file adalah 15 MB.' });
       return;
     }
-    showLoading('Membaca & mengunggah berkas ke Google Drive...');
-    readFileAsBase64(file).then(function (base64Data) {
+    var allowedExtsForCompress = [];
+    if (APP_STATE.pppkData && APP_STATE.pppkData.checklist) {
+      var docSpecComp = APP_STATE.pppkData.checklist.filter(function (c) { return c.ID_Dokumen === idDokumen; })[0];
+      if (docSpecComp && docSpecComp.Format_File) {
+        allowedExtsForCompress = String(docSpecComp.Format_File)
+          .split(/[\s,;/]+/)
+          .map(function (p) { return p.trim().replace(/^\./, '').toLowerCase(); })
+          .filter(Boolean);
+        if (allowedExtsForCompress.indexOf('jpg') !== -1 && allowedExtsForCompress.indexOf('jpeg') === -1) allowedExtsForCompress.push('jpeg');
+        if (allowedExtsForCompress.indexOf('jpeg') !== -1 && allowedExtsForCompress.indexOf('jpg') === -1) allowedExtsForCompress.push('jpg');
+      }
+    }
+    showLoading('Menyiapkan & mengunggah berkas ke Google Drive...');
+    compressImageFileForUpload_(file, allowedExtsForCompress, 1600, 0.82).then(function (prep) {
+      if (prep && prep.compressed && prep.base64Data) {
+        showLoading('Mengunggah berkas teroptimasi (' + formatFileSizeCompact_(prep.originalSize) + ' → ' + formatFileSizeCompact_(prep.finalSize) + ')...');
+        return {
+          fileName: prep.fileName,
+          mimeType: prep.mimeType,
+          base64Data: prep.base64Data
+        };
+      }
+      showLoading('Mengunggah berkas (' + formatFileSizeCompact_(file.size) + ')...');
+      return readFileAsBase64(file).then(function (b64) {
+        return {
+          fileName: file.name,
+          mimeType: file.type,
+          base64Data: b64
+        };
+      });
+    }).then(function (upPayload) {
       return gasCall('uploadDokumenPPPK', [APP_STATE.token, {
         idDokumen: idDokumen,
-        fileName: file.name,
-        mimeType: file.type,
-        base64Data: base64Data
+        fileName: upPayload.fileName,
+        mimeType: upPayload.mimeType,
+        base64Data: upPayload.base64Data
       }], { retries: 1 });
     }).then(function (res) {
       event.target.value = '';
@@ -17471,10 +17610,32 @@
   }
 
   function downloadRawDriveFile(fileUrlOrId, customName) {
+    var cacheKey = String(fileUrlOrId || '').trim();
+    if (!APP_STATE._rawDlCache) {
+      APP_STATE._rawDlCache = { keys: [], map: {} };
+    }
+    var dlCache = APP_STATE._rawDlCache;
+    if (cacheKey && dlCache.map[cacheKey]) {
+      var hit = dlCache.map[cacheKey];
+      triggerBase64Download(hit.base64, hit.mimeType, customName || hit.fileName);
+      return;
+    }
     showLoading('Mengunduh raw PDF asli dari Drive...');
     gasCall('downloadRawFile', [APP_STATE.token, fileUrlOrId, customName], { dedupeKey: 'dl_' + fileUrlOrId })
       .then(function (res) {
         Swal.close();
+        if (cacheKey && res && res.base64 && res.base64.length <= 4 * 1024 * 1024) {
+          if (!dlCache.map[cacheKey]) dlCache.keys.push(cacheKey);
+          dlCache.map[cacheKey] = {
+            base64: res.base64,
+            mimeType: res.mimeType,
+            fileName: res.fileName
+          };
+          while (dlCache.keys.length > 10) {
+            var oldKey = dlCache.keys.shift();
+            delete dlCache.map[oldKey];
+          }
+        }
         triggerBase64Download(res.base64, res.mimeType, res.fileName);
       })
       .catch(showError);
