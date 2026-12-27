@@ -4748,7 +4748,10 @@
               <p class="text-[11px] text-slate-500 mt-0.5">Kewenangan Verifikator OPD otomatis membawahi seluruh unit &amp; ASN di naungannya.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="handleGenerateOpdVerifiersGas()" class="px-2.5 py-1.5 text-xs font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100">
+              <button type="button" onclick="openManualAddAdminUser()" class="px-2.5 py-1.5 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg transition-colors whitespace-nowrap">
+                + Tambah Manual
+              </button>
+              <button type="button" onclick="handleGenerateOpdVerifiersGas()" class="px-2.5 py-1.5 text-xs font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 whitespace-nowrap">
                 + Generate Verifikator OPD
               </button>
               <button type="button" onclick="exportGasMenuReport('admin_users', 'xlsx')" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100">
@@ -4764,24 +4767,42 @@
             <div>&bull; <strong>Dinas Pendidikan</strong> otomatis membawahi seluruh Sekolah (TK/TKN, PAUD, SD/SDN, SMP/SMPN, PKBM, SKB, SLB, Korwil Pendidikan).</div>
             <div>&bull; <strong>Dinas Kesehatan</strong> otomatis membawahi seluruh Puskesmas, UPTD Puskesmas, PKM, Pustu, Labkesda, &amp; Gudang Farmasi.</div>
           </div>
-          <form onsubmit="handleSaveAdminUser(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pb-4 border-b border-slate-200">
+          <form id="u-manual-form" onsubmit="handleSaveAdminUser(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-4 rounded-xl bg-slate-50/70 border border-slate-200 transition-shadow">
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex items-center gap-2">
+                <span id="u-form-mode-badge" class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold uppercase tracking-wide">Tambah Manual</span>
+                <span id="u-form-title" class="text-xs font-bold text-slate-900">Tambah Akun Admin / Verifikator OPD Secara Manual</span>
+              </div>
+              <button type="button" onclick="resetAdminUserForm()" class="text-[11px] font-semibold text-slate-600 hover:text-[#13293D] hover:underline">
+                Bersihkan Form
+              </button>
+            </div>
             <div id="u-edit-banner" class="hidden sm:col-span-2 flex items-center justify-between gap-2 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">
               <span>Sedang mengedit akun <strong id="u-edit-target" class="font-mono"></strong></span>
               <button type="button" onclick="resetAdminUserForm()" class="font-semibold text-amber-900 hover:underline shrink-0">
                 Batal Edit
               </button>
             </div>
-            <input id="u-username" type="text" required placeholder="Username" class="px-3 py-2 border border-slate-300 rounded-lg" />
-            <input id="u-nama" type="text" required placeholder="Nama Lengkap" class="px-3 py-2 border border-slate-300 rounded-lg" />
-            <select id="u-role" onchange="onGasAdminRoleChange()" class="px-3 py-2 border border-slate-300 rounded-lg bg-white">
-              <option value="Verifikator">Verifikator</option>
-              <option value="Admin_PPI">Admin_PPI (Admin PPI)</option>
-              <option value="Admin_Periode">Admin_Periode</option>
-              <option value="Dashboard">Dashboard (Hanya Dashboard Lengkap)</option>
-              <option value="Diskominfo">Diskominfo (TTE &amp; Upload Dokumen TTE)</option>
-              <option value="SuperAdmin">SuperAdmin</option>
-            </select>
-            <div class="sm:col-span-2 space-y-2 p-3 rounded-lg bg-slate-50/90 border border-slate-200">
+            <div>
+              <label for="u-username" class="block text-[11px] font-semibold text-slate-700 mb-1">Username Login <span class="text-red-500">*</span></label>
+              <input id="u-username" type="text" required placeholder="Contoh: verifikator_dinkes" autocomplete="off" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white" />
+            </div>
+            <div>
+              <label for="u-nama" class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Lengkap / Nama Akun <span class="text-red-500">*</span></label>
+              <input id="u-nama" type="text" required placeholder="Contoh: Verifikator Dinas Kesehatan" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="u-role" class="block text-[11px] font-semibold text-slate-700 mb-1">Role / Hak Akses <span class="text-red-500">*</span></label>
+              <select id="u-role" onchange="onGasAdminRoleChange()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <option value="Verifikator">Verifikator (Verifikator OPD)</option>
+                <option value="Admin_PPI">Admin_PPI (Admin PPI)</option>
+                <option value="Admin_Periode">Admin_Periode</option>
+                <option value="Dashboard">Dashboard (Hanya Dashboard Lengkap)</option>
+                <option value="Diskominfo">Diskominfo (TTE &amp; Upload Dokumen TTE)</option>
+                <option value="SuperAdmin">SuperAdmin</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 space-y-2 p-3 rounded-lg bg-white border border-slate-200">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label for="u-unit-select" class="text-[11px] font-bold text-slate-700">Pilihan OPD / Unit Kerja Binaan</label>
                 <button id="btn-go-opd-menu" type="button" onclick="switchAdminTab('opd')" class="text-[11px] font-semibold text-[#13293D] hover:underline">
@@ -4797,10 +4818,21 @@
                 <datalist id="u-unit-datalist"></datalist>
               </div>
             </div>
-            <div id="u-unit-naungan-hint" class="hidden sm:col-span-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700"></div>
+            <div id="u-unit-naungan-hint" class="hidden sm:col-span-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-700"></div>
             <div>
-              <label for="u-pass" class="block text-[11px] font-semibold text-slate-700 mb-1">Password Akun</label>
-              <input id="u-pass" type="password" placeholder="Password (kosongkan jika tidak diubah)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="u-pass" class="block text-[11px] font-semibold text-slate-700">Password Akun <span id="u-pass-req-mark" class="text-red-500">*</span></label>
+                <button type="button" onclick="generateRandomAdminPassInput()" class="text-[10.5px] font-semibold text-teal-700 hover:text-teal-900 hover:underline">
+                  Buat Acak
+                </button>
+              </div>
+              <div class="relative">
+                <input id="u-pass" type="password" required autocomplete="new-password" placeholder="Wajib diisi (min. 6 karakter)" class="w-full pl-3 pr-14 py-2 border border-slate-300 rounded-lg bg-white" />
+                <button id="u-pass-toggle" type="button" onclick="toggleAdminUserPassVisibility()" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10.5px] font-semibold text-slate-600 hover:text-[#13293D] bg-slate-100 hover:bg-slate-200 rounded">
+                  Lihat
+                </button>
+              </div>
+              <p id="u-pass-hint" class="text-[10.5px] text-slate-500 mt-1">Minimal 6 karakter untuk akun baru.</p>
             </div>
             <div>
               <label for="u-status" class="block text-[11px] font-semibold text-slate-700 mb-1">Status Akun</label>
@@ -4809,7 +4841,17 @@
                 <option value="Tidak">Nonaktif (Login Diblokir)</option>
               </select>
             </div>
-            <div id="u-menus-panel" class="sm:col-span-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <details id="u-operator-details" class="sm:col-span-2 rounded-lg bg-white border border-slate-200 px-3 py-2">
+              <summary class="cursor-pointer text-[11px] font-bold text-slate-700 select-none">Identitas Operator / Verifikator (Opsional)</summary>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 mt-2 border-t border-slate-100">
+                <input id="u-op-nama" type="text" placeholder="Nama Operator / PIC" class="px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+                <input id="u-op-nip" type="text" placeholder="NIP Operator (18 digit)" class="px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-mono" />
+                <input id="u-op-jabatan" type="text" placeholder="Jabatan Operator" class="px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+                <input id="u-op-hp" type="text" placeholder="No. HP / WhatsApp Aktif" class="px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-mono" />
+                <input id="u-op-email" type="email" placeholder="Email Operator (opsional)" class="sm:col-span-2 px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+              </div>
+            </details>
+            <div id="u-menus-panel" class="sm:col-span-2 p-3.5 rounded-xl bg-white border border-slate-200 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="font-bold text-slate-900">Pilihan Semua Menu Portal</div>
@@ -4829,8 +4871,8 @@
                 <div id="u-menus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1"></div>
               </div>
             </div>
-            <button id="u-submit-btn" type="submit" class="sm:col-span-2 py-2 px-4 bg-[#13293D] text-white font-semibold rounded-lg hover:bg-[#1b3a56]">
-              Simpan Akun Pengelola
+            <button id="u-submit-btn" type="submit" class="sm:col-span-2 py-2.5 px-4 bg-[#13293D] text-white font-semibold rounded-lg hover:bg-[#1b3a56] transition-colors">
+              + Simpan Akun Manual
             </button>
           </form>
 
@@ -16077,6 +16119,103 @@
     renderGasAdminMenuCheckboxes();
   }
 
+  function syncAdminUserFormModeUI_(isEditing) {
+    var modeBadge = document.getElementById('u-form-mode-badge');
+    var formTitle = document.getElementById('u-form-title');
+    var passEl = document.getElementById('u-pass');
+    var passReq = document.getElementById('u-pass-req-mark');
+    var passHint = document.getElementById('u-pass-hint');
+    var submitBtn = document.getElementById('u-submit-btn');
+    if (modeBadge) {
+      if (isEditing) {
+        modeBadge.textContent = 'Edit Akun';
+        modeBadge.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wide';
+      } else {
+        modeBadge.textContent = 'Tambah Manual';
+        modeBadge.className = 'px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold uppercase tracking-wide';
+      }
+    }
+    if (formTitle) {
+      formTitle.textContent = isEditing
+        ? 'Perbarui Data Akun Admin / Verifikator OPD'
+        : 'Tambah Akun Admin / Verifikator OPD Secara Manual';
+    }
+    if (passEl) {
+      if (isEditing) {
+        passEl.removeAttribute('required');
+        passEl.placeholder = 'Kosongkan jika tidak diubah';
+      } else {
+        passEl.setAttribute('required', 'required');
+        passEl.placeholder = 'Wajib diisi (min. 6 karakter)';
+      }
+    }
+    if (passReq) {
+      if (isEditing) passReq.classList.add('hidden');
+      else passReq.classList.remove('hidden');
+    }
+    if (passHint) {
+      passHint.textContent = isEditing
+        ? 'Kosongkan jika tidak ingin mengubah password.'
+        : 'Minimal 6 karakter untuk akun baru.';
+    }
+    if (submitBtn) {
+      submitBtn.textContent = isEditing ? 'Perbarui Akun Pengelola' : '+ Simpan Akun Manual';
+    }
+  }
+
+  function openManualAddAdminUser() {
+    resetAdminUserForm();
+    var formEl = document.getElementById('u-manual-form');
+    if (formEl) {
+      if (typeof formEl.scrollIntoView === 'function') {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      formEl.classList.add('ring-2', 'ring-teal-500');
+      setTimeout(function () {
+        formEl.classList.remove('ring-2', 'ring-teal-500');
+      }, 1400);
+    }
+    var userEl = document.getElementById('u-username');
+    if (userEl) {
+      setTimeout(function () { userEl.focus(); }, 120);
+    }
+  }
+
+  function toggleAdminUserPassVisibility() {
+    var passEl = document.getElementById('u-pass');
+    var btnEl = document.getElementById('u-pass-toggle');
+    if (!passEl || !btnEl) return;
+    if (passEl.type === 'password') {
+      passEl.type = 'text';
+      btnEl.textContent = 'Tutup';
+    } else {
+      passEl.type = 'password';
+      btnEl.textContent = 'Lihat';
+    }
+  }
+
+  function generateRandomAdminPassInput() {
+    var passEl = document.getElementById('u-pass');
+    var btnEl = document.getElementById('u-pass-toggle');
+    if (!passEl) return;
+    var charsUpper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    var charsLower = 'abcdefghijkmnopqrstuvwxyz';
+    var charsNum = '23456789';
+    var charsSym = '@#$*!';
+    var all = charsUpper + charsLower + charsNum;
+    var pwd = '';
+    pwd += charsUpper.charAt(Math.floor(Math.random() * charsUpper.length));
+    pwd += charsLower.charAt(Math.floor(Math.random() * charsLower.length));
+    pwd += charsNum.charAt(Math.floor(Math.random() * charsNum.length));
+    pwd += charsSym.charAt(Math.floor(Math.random() * charsSym.length));
+    for (var i = 0; i < 6; i++) {
+      pwd += all.charAt(Math.floor(Math.random() * all.length));
+    }
+    passEl.value = pwd;
+    passEl.type = 'text';
+    if (btnEl) btnEl.textContent = 'Tutup';
+  }
+
   function editAdminUser(username) {
     if (!APP_STATE.adminData) return;
     var item = (APP_STATE.adminData.admins || []).filter(function (a) {
@@ -16089,9 +16228,31 @@
     document.getElementById('u-nama').value = item.Nama || '';
     document.getElementById('u-role').value = item.Role || 'Verifikator';
     syncGasUnitSelectFromValue(item.Unit_Kerja_Binaan || 'ALL');
-    document.getElementById('u-pass').value = '';
+    var passEl = document.getElementById('u-pass');
+    if (passEl) {
+      passEl.value = '';
+      passEl.type = 'password';
+    }
+    var passToggle = document.getElementById('u-pass-toggle');
+    if (passToggle) passToggle.textContent = 'Lihat';
     var stEl = document.getElementById('u-status');
     if (stEl) stEl.value = String(item.Status_Aktif || 'Ya').trim().toLowerCase() === 'tidak' ? 'Tidak' : 'Ya';
+
+    var opNamaEl = document.getElementById('u-op-nama');
+    var opNipEl = document.getElementById('u-op-nip');
+    var opJabEl = document.getElementById('u-op-jabatan');
+    var opHpEl = document.getElementById('u-op-hp');
+    var opMailEl = document.getElementById('u-op-email');
+    if (opNamaEl) opNamaEl.value = item.Nama_Operator || '';
+    if (opNipEl) opNipEl.value = item.NIP_Operator || '';
+    if (opJabEl) opJabEl.value = item.Jabatan_Operator || '';
+    if (opHpEl) opHpEl.value = item.No_HP_Operator || '';
+    if (opMailEl) opMailEl.value = item.Email_Operator || '';
+    var opDetails = document.getElementById('u-operator-details');
+    if (opDetails) {
+      opDetails.open = Boolean(item.Nama_Operator || item.NIP_Operator || item.Jabatan_Operator || item.No_HP_Operator || item.Email_Operator);
+    }
+
     var rawMenus = String(item.Allowed_Menus || '').trim();
     if (!rawMenus || rawMenus.toUpperCase() === 'DEFAULT') {
       APP_STATE.adminMenuMode = 'DEFAULT';
@@ -16105,8 +16266,12 @@
     }
     document.getElementById('u-edit-target').textContent = item.Username;
     document.getElementById('u-edit-banner').classList.remove('hidden');
-    document.getElementById('u-submit-btn').textContent = 'Perbarui Akun Pengelola';
+    syncAdminUserFormModeUI_(true);
     renderSuperAdminSection();
+    var formEl = document.getElementById('u-manual-form');
+    if (formEl && typeof formEl.scrollIntoView === 'function') {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   function resetAdminUserForm() {
@@ -16115,14 +16280,28 @@
     document.getElementById('u-nama').value = '';
     document.getElementById('u-role').value = 'Verifikator';
     syncGasUnitSelectFromValue('ALL');
-    document.getElementById('u-pass').value = '';
+    var passEl = document.getElementById('u-pass');
+    if (passEl) {
+      passEl.value = '';
+      passEl.type = 'password';
+    }
+    var passToggle = document.getElementById('u-pass-toggle');
+    if (passToggle) passToggle.textContent = 'Lihat';
     var stEl = document.getElementById('u-status');
     if (stEl) stEl.value = 'Ya';
+
+    ['u-op-nama', 'u-op-nip', 'u-op-jabatan', 'u-op-hp', 'u-op-email'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    var opDetails = document.getElementById('u-operator-details');
+    if (opDetails) opDetails.open = false;
+
     APP_STATE.adminMenuMode = 'DEFAULT';
     APP_STATE.adminSelectedMenus = getDefaultGasMenusForRole('Verifikator');
     document.getElementById('u-edit-target').textContent = '';
     document.getElementById('u-edit-banner').classList.add('hidden');
-    document.getElementById('u-submit-btn').textContent = 'Simpan Akun Pengelola';
+    syncAdminUserFormModeUI_(false);
     renderSuperAdminSection();
   }
 
@@ -16130,26 +16309,54 @@
     e.preventDefault();
     var isEditing = Boolean(APP_STATE.editingAdminUsername);
     var originalUsername = APP_STATE.editingAdminUsername || '';
+    var newUsername = document.getElementById('u-username').value.trim();
+    var newPassword = document.getElementById('u-pass').value;
+    if (!isEditing && (!newPassword || newPassword.length < 6)) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Password Wajib Diisi',
+        text: 'Untuk menambah akun manual baru, masukkan password minimal 6 karakter.',
+        confirmButtonColor: '#13293D'
+      });
+      var passFocus = document.getElementById('u-pass');
+      if (passFocus) passFocus.focus();
+      return;
+    }
     var statusAktif = (document.getElementById('u-status') && document.getElementById('u-status').value) || 'Ya';
     var allowedMenusPayload = APP_STATE.adminMenuMode === 'CUSTOM'
       ? (Array.isArray(APP_STATE.adminSelectedMenus) && APP_STATE.adminSelectedMenus.length > 0
         ? APP_STATE.adminSelectedMenus.join(',')
         : 'NONE')
       : '';
-    showLoading(isEditing ? 'Memperbarui akun pengelola...' : 'Menyimpan akun pengelola...');
+    var opNama = (document.getElementById('u-op-nama') && document.getElementById('u-op-nama').value.trim()) || '';
+    var opNip = (document.getElementById('u-op-nip') && document.getElementById('u-op-nip').value.trim()) || '';
+    var opJab = (document.getElementById('u-op-jabatan') && document.getElementById('u-op-jabatan').value.trim()) || '';
+    var opHp = (document.getElementById('u-op-hp') && document.getElementById('u-op-hp').value.trim()) || '';
+    var opEmail = (document.getElementById('u-op-email') && document.getElementById('u-op-email').value.trim()) || '';
+
+    showLoading(isEditing ? 'Memperbarui akun pengelola...' : 'Menambahkan akun pengelola baru...');
     gasCall('saveAdminUser', [APP_STATE.token, {
+      mode: isEditing ? 'UPDATE' : 'CREATE',
       originalUsername: originalUsername,
-      username: document.getElementById('u-username').value.trim(),
+      username: newUsername,
       nama: document.getElementById('u-nama').value.trim(),
       role: document.getElementById('u-role').value,
       unitKerjaBinaan: document.getElementById('u-unit').value.trim() || 'ALL',
-      password: document.getElementById('u-pass').value,
+      password: newPassword,
       statusAktif: statusAktif,
-      allowedMenus: allowedMenusPayload
+      allowedMenus: allowedMenusPayload,
+      namaOperator: opNama,
+      nipOperator: opNip,
+      jabatanOperator: opJab,
+      noHpOperator: opHp,
+      emailOperator: opEmail
     }]).then(function () {
       Swal.fire({
         icon: 'success',
-        title: isEditing ? 'Akun Diperbarui' : 'Akun Disimpan',
+        title: isEditing ? 'Akun Diperbarui' : 'Akun Berhasil Ditambahkan',
+        text: isEditing
+          ? ('Perubahan pada akun "' + newUsername + '" sudah disimpan.')
+          : ('Akun "' + newUsername + '" sudah aktif dan siap digunakan untuk login.'),
         confirmButtonColor: '#13293D'
       });
       resetAdminUserForm();
