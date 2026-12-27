@@ -4693,6 +4693,51 @@
 
       <!-- Tab Content: SuperAdmin Settings (Users_Admin & Template Docs) -->
       <div id="admin-tab-super" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Download SOP & Juknis Resmi (Khusus SuperAdmin) -->
+        <div id="super-sop-juknis-card" class="hidden lg:col-span-12 bg-gradient-to-r from-[#13293D] via-[#1B3A54] to-[#0F4C5C] text-white border border-[#13293D] rounded-xl p-5 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-teal-400/20 border border-teal-300/40 text-teal-200 text-[10px] font-bold uppercase tracking-wider">Khusus SuperAdmin</span>
+                <span class="text-[11px] text-slate-300">PPPK Penuh Waktu &bull; Lengkap dengan Logo &amp; 5 Diagram Visual</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Download SOP &amp; Juknis Resmi (PDF &amp; Word)</h3>
+              <p class="text-xs text-slate-200 leading-relaxed max-w-3xl">
+                Dokumen Standar Operasional Prosedur &amp; Petunjuk Teknis lengkap dari awal persiapan, Usulan Awal OPD, pemberkasan PPPK, verifikasi AI, e-Meterai, TTE Diskominfo, SK SIASN, hingga Master Reset Usulan OPD.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select
+                id="super-sop-doc-type"
+                aria-label="Pilih cakupan dokumen SOP dan Juknis"
+                class="px-3 py-2 text-xs font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-300"
+              >
+                <option value="ALL">Lengkap: SOP + Juknis + Gambar</option>
+                <option value="SOP">Khusus SOP (Alur &amp; Swimlane)</option>
+                <option value="JUKNIS">Khusus Juknis (Panduan + Ilustrasi)</option>
+              </select>
+              <button
+                id="btn-download-sop-pdf"
+                type="button"
+                onclick="downloadSuperAdminSopJuknis('pdf')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors whitespace-nowrap shadow-sm"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download PDF
+              </button>
+              <button
+                id="btn-download-sop-docx"
+                type="button"
+                onclick="downloadSuperAdminSopJuknis('docx')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors whitespace-nowrap shadow-sm"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Download Word (.docx)
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -5708,7 +5753,23 @@
           <h2 id="bpf-modal-title" class="text-sm sm:text-base font-bold leading-tight truncate">Buku Petunjuk &mdash; PPPK Penuh Waktu</h2>
           <p id="bpf-modal-subtitle" class="text-[11px] text-slate-300 truncate">Layanan Digital Perpanjangan Tanpa Tatap Muka &middot; Sesuai Hak Akses Login Anda</p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="btn-bpf-sop-pdf"
+            type="button"
+            onclick="downloadSuperAdminSopJuknis('pdf', 'ALL')"
+            class="hidden px-3 py-1.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors whitespace-nowrap"
+          >
+            SOP &amp; Juknis PDF
+          </button>
+          <button
+            id="btn-bpf-sop-docx"
+            type="button"
+            onclick="downloadSuperAdminSopJuknis('docx', 'ALL')"
+            class="hidden px-3 py-1.5 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors whitespace-nowrap"
+          >
+            SOP &amp; Juknis Word
+          </button>
           <button
             type="button"
             onclick="printBukuPetunjukFull()"
@@ -7240,6 +7301,10 @@
     document.getElementById('view-admin').classList.add('hidden');
     toggleAdminMobileSidebar(false);
     closeMasterResetUsulanOpdModal();
+    ['super-sop-juknis-card', 'btn-bpf-sop-pdf', 'btn-bpf-sop-docx'].forEach(function (sopElId) {
+      var sopEl = document.getElementById(sopElId);
+      if (sopEl) sopEl.classList.add('hidden');
+    });
     var menuSearchLogout = document.getElementById('admin-menu-search');
     if (menuSearchLogout) menuSearchLogout.value = '';
     var dkmPanelLogout = document.getElementById('admin-diskominfo-panel');
@@ -10759,7 +10824,7 @@
     });
 
     var isSuperAdmin = Boolean(data.session && data.session.role === 'SuperAdmin');
-    ['btn-open-master-reset-opd-master', 'btn-open-master-reset-opd-super'].forEach(function (btnId) {
+    ['btn-open-master-reset-opd-master', 'btn-open-master-reset-opd-super', 'super-sop-juknis-card', 'btn-bpf-sop-pdf', 'btn-bpf-sop-docx'].forEach(function (btnId) {
       var btnEl = document.getElementById(btnId);
       if (!btnEl) return;
       if (isSuperAdmin) btnEl.classList.remove('hidden');
@@ -23657,6 +23722,697 @@
     if (inpEl && meta.placeholder) {
       inpEl.placeholder = meta.placeholder;
     }
+    var isSuper = Boolean(APP_STATE.token && APP_STATE.role === 'SuperAdmin');
+    ['btn-bpf-sop-pdf', 'btn-bpf-sop-docx'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (isSuper) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    });
+  }
+
+  /* =========================================================================
+   * DOWNLOAD SOP & JUKNIS (PDF & WORD .DOCX) — KHUSUS SUPERADMIN (ES5)
+   * Menghasilkan 5 diagram vektor SVG -> PNG resolusi tinggi + konversi logo
+   * ========================================================================= */
+  function sopXmlEsc_(str) {
+    return String(str === undefined || str === null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function sopSvgTextLines_(x, y, lines, lineHeight, fontSize, color, anchor, weight) {
+    var out = '<text x="' + x + '" y="' + y + '" font-family="Arial, Helvetica, sans-serif" font-size="' + (fontSize || 12) + '" font-weight="' + (weight || 'normal') + '" fill="' + (color || '#1E293B') + '" text-anchor="' + (anchor || 'start') + '">';
+    for (var i = 0; i < lines.length; i++) {
+      out += '<tspan x="' + x + '" dy="' + (i === 0 ? 0 : (lineHeight || 15)) + '">' + sopXmlEsc_(lines[i]) + '</tspan>';
+    }
+    out += '</text>';
+    return out;
+  }
+
+  function sopSvgCard_(x, y, w, h, headerBg, numBadge, title, lines) {
+    var s = '';
+    s += '<rect x="' + (x + 2) + '" y="' + (y + 3) + '" width="' + w + '" height="' + h + '" rx="12" fill="#0F172A" opacity="0.06"/>';
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+    s += '<path d="M' + (x + 12) + ' ' + y + ' H' + (x + w - 12) + ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + 12) + ' V' + (y + 44) + ' H' + x + ' V' + (y + 12) + ' Q' + x + ' ' + y + ' ' + (x + 12) + ' ' + y + ' Z" fill="' + headerBg + '"/>';
+    s += '<circle cx="' + (x + 24) + '" cy="' + (y + 22) + '" r="13" fill="#FFFFFF" opacity="0.22"/>';
+    s += '<text x="' + (x + 24) + '" y="' + (y + 27) + '" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">' + sopXmlEsc_(numBadge) + '</text>';
+    s += '<text x="' + (x + 44) + '" y="' + (y + 27) + '" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">' + sopXmlEsc_(title) + '</text>';
+    s += sopSvgTextLines_(x + 14, y + 66, lines, 17, 11.8, '#334155', 'start', 'normal');
+    return s;
+  }
+
+  function sopSvgArrowDefs_() {
+    return '<defs>' +
+      '<marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#13293D"/></marker>' +
+      '<marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0F766E"/></marker>' +
+      '<marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/></marker>' +
+      '<marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/></marker>' +
+      '</defs>';
+  }
+
+  function buildSopFlowchartSvg_() {
+    var w = 1120;
+    var h = 560;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+    s += sopSvgArrowDefs_();
+    s += '<rect width="' + w + '" height="' + h + '" fill="#F8FAFC"/>';
+    s += '<rect x="14" y="14" width="1092" height="532" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>';
+    // Header band
+    s += '<rect x="14" y="14" width="1092" height="56" rx="16" fill="#13293D"/>';
+    s += '<rect x="14" y="48" width="1092" height="22" fill="#13293D"/>';
+    s += '<text x="560" y="38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ALUR END-TO-END PERPANJANGAN KONTRAK PPPK PENUH WAKTU</text>';
+    s += '<text x="560" y="57" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#99F6E4" text-anchor="middle">Pemerintah Kabupaten Bangkalan &#8226; BKPSDM &#8226; Dari Persiapan Awal Hingga Pengarsipan, SK SIASN &amp; Master Reset</text>';
+
+    // Row 1 (Steps 1 -> 4)
+    s += sopSvgCard_(36, 98, 240, 162, '#13293D', '1', 'Persiapan SuperAdmin', [
+      '• Master OPD & Master PPPK',
+      '• Tabel Gaji & Template PK 1,15',
+      '• Rentang Nomor Urut PK',
+      '• Akun Admin / Verifikator OPD',
+      '• Pasang GEMINI_API_KEY'
+    ]);
+    s += sopSvgCard_(308, 98, 240, 162, '#0369A1', '2', 'Usulan Awal OPD', [
+      '• Login tab Admin & OPD',
+      '• Lengkapi identitas operator',
+      '• Unggah Surat Pengantar (PDF)',
+      '• Unggah Dokumen SPTJM',
+      '• Input Daftar NIP diusulkan'
+    ]);
+    s += sopSvgCard_(580, 98, 240, 162, '#0F766E', '3', 'Buka Periode & Syarat', [
+      '• BKPSDM cek berkas OPD',
+      '• Klik Buka Periode (atau Reset)',
+      '• Atur Master Dokumen wajib',
+      '• Kontrol jadwal Update NIP',
+      '• Menu OPD otomatis terbuka'
+    ]);
+    s += sopSvgCard_(852, 98, 232, 162, '#4338CA', '4', 'Pemberkasan PPPK', [
+      '• Login dengan NI PPPK',
+      '• Alamat + Pas Foto 3:4 merah',
+      '• Swafoto Kamera Live / QR',
+      '• Unggah berkas syarat PDF',
+      '• Centang & Kirim Usulan'
+    ]);
+
+    // Row 1 arrows
+    s += '<line x1="276" y1="179" x2="304" y2="179" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+    s += '<line x1="548" y1="179" x2="576" y2="179" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+    s += '<line x1="820" y1="179" x2="848" y2="179" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+
+    // Connector 4 -> 5 (down)
+    s += '<line x1="968" y1="260" x2="968" y2="310" stroke="#0F766E" stroke-width="2.8" marker-end="url(#arrTeal)"/>';
+    s += '<rect x="920" y="273" width="96" height="22" rx="11" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>';
+    s += '<text x="968" y="288" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#0F766E" text-anchor="middle">Siap Verifikasi</text>';
+
+    // Row 2 (Steps 8 <- 7 <- 6 <- 5)
+    s += sopSvgCard_(852, 314, 232, 162, '#B45309', '5', 'Verifikasi OPD & AI', [
+      '• Cek berkas Google Drive',
+      '• Cek AI / Semua PDF (AI)',
+      '• Skor kesesuaian 0–100',
+      '• Status Valid / Tolak (Revisi)',
+      '• Pakai Catatan AI (bantu)'
+    ]);
+    s += sopSvgCard_(580, 314, 240, 162, '#047857', '6', 'Penetapan Kelayakan', [
+      '• Pastikan semua berkas Valid',
+      '• Cek akurasi Update Data NIP',
+      '• Tetapkan LAYAK (1/2/5 Th)',
+      '• Atau status TIDAK LAYAK',
+      '• Tombol TTD PK aktif otomatis'
+    ]);
+    s += sopSvgCard_(308, 314, 240, 162, '#6D28D9', '7', 'PK, e-Meterai & TTE', [
+      '• TTD Digital → draf PK 1,15',
+      '• Nomor Urut PK + QR Keaslian',
+      '• Upload PDF PK ber-e-Meterai',
+      '• Diskominfo unduh ZIP / TTE',
+      '• Upload PDF PK Final TTE'
+    ]);
+    s += sopSvgCard_(36, 314, 240, 162, '#0F172A', '8', 'Arsip, SIASN & Audit', [
+      '• PPPK unduh PK TTE & SK SIASN',
+      '• Jalur Manual & SK Kolektif',
+      '• Monitoring BUP (60/58 Th)',
+      '• Telaah Staf & Log SKP',
+      '• Master Reset OPD (jika perlu)'
+    ]);
+
+    // Row 2 arrows (Right -> Left)
+    s += '<line x1="852" y1="395" x2="824" y2="395" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+    s += '<line x1="580" y1="395" x2="552" y2="395" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+    s += '<line x1="308" y1="395" x2="280" y2="395" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+
+    // Revision feedback loop indicator
+    s += '<path d="M 900 314 V 292 H 835 V 210 H 852" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>';
+    s += '<text x="720" y="290" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#B45309" font-weight="bold" text-anchor="middle">&#8634; Jika Ditolak: PPPK unggah ulang hanya berkas revisi</text>';
+
+    // Legend Footer
+    s += '<rect x="36" y="494" width="1048" height="36" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>';
+    var legends = [
+      { x: 56, c: '#13293D', t: 'Persiapan BKPSDM' },
+      { x: 222, c: '#0369A1', t: 'Usulan Awal OPD' },
+      { x: 378, c: '#4338CA', t: 'Pemberkasan PPPK' },
+      { x: 548, c: '#B45309', t: 'Verifikasi & AI PDF' },
+      { x: 718, c: '#6D28D9', t: 'e-Meterai & TTE' },
+      { x: 874, c: '#0F172A', t: 'Arsip, SIASN & Reset' }
+    ];
+    for (var li = 0; li < legends.length; li++) {
+      var lg = legends[li];
+      s += '<rect x="' + lg.x + '" y="506" width="14" height="14" rx="4" fill="' + lg.c + '"/>';
+      s += '<text x="' + (lg.x + 20) + '" y="517" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#334155">' + sopXmlEsc_(lg.t) + '</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function buildSopSwimlaneSvg_() {
+    var w = 1120;
+    var h = 614;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+    s += sopSvgArrowDefs_();
+    s += '<rect width="' + w + '" height="' + h + '" fill="#F8FAFC"/>';
+    s += '<rect x="14" y="14" width="1092" height="586" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>';
+    s += '<rect x="14" y="14" width="1092" height="54" rx="16" fill="#0F766E"/>';
+    s += '<rect x="14" y="48" width="1092" height="20" fill="#0F766E"/>';
+    s += '<text x="560" y="38" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MATRIKS SWIMLANE TANGGUNG JAWAB PERAN LINTAS UNIT</text>';
+    s += '<text x="560" y="56" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#CCFBF1" text-anchor="middle">Koordinasi BKPSDM (SuperAdmin), Verifikator OPD, Pegawai PPPK, Diskominfo (TTE), serta Pimpinan &amp; Publik</text>';
+
+    // Column headers
+    var colX = [184, 336, 488, 640, 792, 944];
+    var colW = 148;
+    var colTitles = ['1. PRA-PERIODE', '2. USULAN AWAL', '3. PEMBERKASAN', '4. VERIFIKASI & AI', '5. PK, e-M & TTE', '6. FINAL & AUDIT'];
+    for (var ci = 0; ci < 6; ci++) {
+      s += '<rect x="' + colX[ci] + '" y="82" width="' + colW + '" height="30" rx="6" fill="#13293D"/>';
+      s += '<text x="' + (colX[ci] + colW / 2) + '" y="101" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">' + sopXmlEsc_(colTitles[ci]) + '</text>';
+    }
+
+    // 5 Lanes
+    var lanes = [
+      { y: 120, h: 90, c: '#13293D', bg: '#F8FAFC', name: ['SuperAdmin', '(BKPSDM)'] },
+      { y: 214, h: 90, c: '#0369A1', bg: '#FFFFFF', name: ['Verifikator', 'OPD'] },
+      { y: 308, h: 90, c: '#4338CA', bg: '#F8FAFC', name: ['Pegawai', 'PPPK'] },
+      { y: 402, h: 90, c: '#6D28D9', bg: '#FFFFFF', name: ['Diskominfo', '(Konsol TTE)'] },
+      { y: 496, h: 86, c: '#0F766E', bg: '#F8FAFC', name: ['Pimpinan &', 'Publik'] }
+    ];
+    for (var i = 0; i < lanes.length; i++) {
+      var ln = lanes[i];
+      s += '<rect x="30" y="' + ln.y + '" width="1062" height="' + ln.h + '" rx="8" fill="' + ln.bg + '" stroke="#E2E8F0" stroke-width="1"/>';
+      s += '<rect x="30" y="' + ln.y + '" width="144" height="' + ln.h + '" rx="8" fill="' + ln.c + '"/>';
+      s += sopSvgTextLines_(102, ln.y + 39, ln.name, 16, 12.5, '#FFFFFF', 'middle', 'bold');
+      // subtle vertical grid
+      for (var gi = 1; gi < 6; gi++) {
+        s += '<line x1="' + (colX[gi] - 2) + '" y1="' + ln.y + '" x2="' + (colX[gi] - 2) + '" y2="' + (ln.y + ln.h) + '" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>';
+      }
+    }
+
+    function pill(cx, cy, bg, bd, txCol, l1, l2) {
+      var px = cx + 6;
+      var pw = 136;
+      var ph = 52;
+      var py = cy;
+      var p = '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="8" fill="' + bg + '" stroke="' + bd + '" stroke-width="1.4"/>';
+      if (l2) {
+        p += sopSvgTextLines_(px + pw / 2, py + 22, [l1, l2], 14, 10.2, txCol, 'middle', 'bold');
+      } else {
+        p += '<text x="' + (px + pw / 2) + '" y="' + (py + 30) + '" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="' + txCol + '" text-anchor="middle">' + sopXmlEsc_(l1) + '</text>';
+      }
+      return p;
+    }
+
+    // SuperAdmin pills
+    s += pill(colX[0], 139, '#E0F2FE', '#0284C7', '#0C4A6E', 'Setup Master, Gaji', '& Template PK 1,15');
+    s += pill(colX[1], 139, '#CCFBF1', '#0F766E', '#115E59', 'Cek Usulan OPD', '& Buka Periode');
+    s += pill(colX[5], 139, '#FEE2E2', '#DC2626', '#991B1B', 'SK SIASN, Manual', '& Master Reset');
+
+    // OPD pills
+    s += pill(colX[1], 233, '#DBEAFE', '#2563EB', '#1E3A8A', 'Pengantar, SPTJM', '& Daftar NIP');
+    s += pill(colX[3], 233, '#FEF3C7', '#D97706', '#92400E', 'Verifikasi, Cek AI', '& Set Layak');
+
+    // PPPK pills
+    s += pill(colX[2], 327, '#E0E7FF', '#4F46E5', '#312E81', 'Pas Foto, Swafoto', 'Berkas & Kirim');
+    s += pill(colX[4], 327, '#EDE9FE', '#7C3AED', '#4C1D95', 'TTD Digital PK &', 'Upload e-Meterai');
+    s += pill(colX[5], 327, '#DCFCE7', '#16A34A', '#14532D', 'Unduh PK Final', '& SK SIASN BKN');
+
+    // Diskominfo pill
+    s += pill(colX[4], 421, '#F3E8FF', '#7E22CE', '#581C87', 'Unduh ZIP / Tautan', 'Proses & Upload TTE');
+
+    // Pimpinan & Publik pills
+    s += pill(colX[4], 513, '#CCFBF1', '#0F766E', '#134E4A', 'Cek Keaslian PK', 'via QR / NI PPPK');
+    s += pill(colX[5], 513, '#E2E8F0', '#475569', '#0F172A', 'Monitoring BUP &', 'Telaah Staf PDF/XLS');
+
+    // Handoff arrows
+    s += '<line x1="258" y1="191" x2="258" y2="233" stroke="#13293D" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrDark)"/>';
+    s += '<line x1="410" y1="233" x2="410" y2="195" stroke="#0369A1" stroke-width="2" marker-end="url(#arrDark)"/>';
+    s += '<path d="M 484 165 H 562 V 323" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrTeal)"/>';
+    s += '<path d="M 630 353 H 644 V 259 H 646" fill="none" stroke="#4338CA" stroke-width="2" marker-end="url(#arrDark)"/>';
+    s += '<path d="M 782 259 H 866 V 323" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrAmber)"/>';
+    s += '<line x1="866" y1="379" x2="866" y2="417" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrDark)"/>';
+    s += '<path d="M 934 447 H 1018 V 383" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrDark)"/>';
+    s += '<line x1="1018" y1="191" x2="1018" y2="323" stroke="#13293D" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrDark)"/>';
+    s += '<line x1="866" y1="473" x2="866" y2="509" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrTeal)"/>';
+    s += '<line x1="1018" y1="191" x2="1018" y2="509" stroke="#64748B" stroke-width="1.2" opacity="0.35"/>';
+
+    s += '</svg>';
+    return s;
+  }
+
+  function buildSopUiOverviewSvg_() {
+    var w = 1120;
+    var h = 540;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+    s += '<rect width="' + w + '" height="' + h + '" fill="#F8FAFC"/>';
+    s += '<rect x="14" y="14" width="1092" height="512" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>';
+    s += '<rect x="14" y="14" width="1092" height="52" rx="16" fill="#13293D"/>';
+    s += '<rect x="14" y="46" width="1092" height="20" fill="#13293D"/>';
+    s += '<text x="560" y="37" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ILUSTRASI ANTARMUKA PORTAL DEPAN &amp; KONSOL ADMIN SIDEBAR</text>';
+    s += '<text x="560" y="54" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#BAE6FD" text-anchor="middle">Tampilan Elegan Berlogo Ganda (Kab. Bangkalan &amp; BKPSDM) &#8226; Form Login Bersih Tanpa Watermark &#8226; Navigasi Terkelompok</text>';
+
+    // LEFT MOCKUP: LOGIN
+    s += '<rect x="36" y="88" width="460" height="398" rx="12" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>';
+    s += '<rect x="36" y="88" width="460" height="30" rx="12" fill="#E2E8F0"/>';
+    s += '<rect x="36" y="104" width="460" height="14" fill="#E2E8F0"/>';
+    s += '<circle cx="54" cy="103" r="5" fill="#EF4444"/><circle cx="70" cy="103" r="5" fill="#F59E0B"/><circle cx="86" cy="103" r="5" fill="#22C55E"/>';
+    s += '<text x="266" y="107" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">A. HALAMAN DEPAN / PORTAL LOGIN</text>';
+
+    // App top header inside mockup
+    s += '<rect x="48" y="128" width="436" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>';
+    s += '<rect x="60" y="138" width="22" height="24" rx="4" fill="#0F766E" opacity="0.85"/>';
+    s += '<circle cx="96" cy="150" r="11" fill="#13293D"/>';
+    s += '<text x="116" y="148" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#13293D">BKPSDM Kab. Bangkalan</text>';
+    s += '<text x="116" y="160" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#64748B">PPPK Penuh Waktu</text>';
+    s += '<text x="380" y="153" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#475569">Buku Petunjuk</text>';
+    s += '<rect x="444" y="140" width="32" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>';
+    s += '<text x="460" y="153" font-family="Arial, Helvetica, sans-serif" font-size="7.5" font-weight="bold" fill="#13293D" text-anchor="middle">QR</text>';
+
+    // Center login card
+    s += '<rect x="110" y="190" width="312" height="268" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>';
+    s += '<rect x="234" y="206" width="26" height="30" rx="5" fill="#0F766E"/>';
+    s += '<circle cx="282" cy="221" r="14" fill="#13293D"/>';
+    s += '<text x="266" y="252" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#13293D" text-anchor="middle">Pemerintah Kabupaten Bangkalan</text>';
+    s += '<text x="266" y="266" font-family="Arial, Helvetica, sans-serif" font-size="8.8" fill="#64748B" text-anchor="middle">Layanan Perpanjangan Tanpa Tatap Muka</text>';
+    // Tabs
+    s += '<rect x="134" y="280" width="264" height="28" rx="7" fill="#F1F5F9"/>';
+    s += '<rect x="137" y="283" width="128" height="22" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>';
+    s += '<text x="201" y="297" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#13293D" text-anchor="middle">Masuk PPPK</text>';
+    s += '<text x="331" y="297" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#64748B" text-anchor="middle">Admin &amp; OPD</text>';
+    // Clean inputs (no watermark!)
+    s += '<text x="136" y="330" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="bold" fill="#334155">NI PPPK / Username</text>';
+    s += '<rect x="134" y="336" width="264" height="30" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>';
+    s += '<text x="136" y="384" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="bold" fill="#334155">Password (khusus Admin &amp; OPD)</text>';
+    s += '<rect x="134" y="390" width="264" height="30" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>';
+    s += '<rect x="134" y="428" width="264" height="22" rx="6" fill="#13293D"/>';
+    s += '<text x="266" y="443" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Masuk ke Portal</text>';
+    s += '<rect x="120" y="464" width="292" height="16" rx="4" fill="#ECFDF5"/>';
+    s += '<text x="266" y="475" font-family="Arial, Helvetica, sans-serif" font-size="8.2" font-weight="bold" fill="#047857" text-anchor="middle">Input bersih tanpa watermark / placeholder</text>';
+
+    // RIGHT MOCKUP: ADMIN SIDEBAR
+    s += '<rect x="524" y="88" width="560" height="398" rx="12" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>';
+    s += '<rect x="524" y="88" width="560" height="30" rx="12" fill="#E2E8F0"/>';
+    s += '<rect x="524" y="104" width="560" height="14" fill="#E2E8F0"/>';
+    s += '<circle cx="542" cy="103" r="5" fill="#EF4444"/><circle cx="558" cy="103" r="5" fill="#F59E0B"/><circle cx="574" cy="103" r="5" fill="#22C55E"/>';
+    s += '<text x="804" y="107" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">B. KONSOL ADMIN — SIDEBAR KIRI TERKELOMPOK</text>';
+
+    // Sidebar
+    s += '<rect x="536" y="128" width="166" height="346" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>';
+    s += '<text x="550" y="146" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#13293D">MENU SUPERADMIN</text>';
+    s += '<rect x="546" y="154" width="146" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>';
+    s += '<text x="554" y="168" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#94A3B8">Cari menu cepat...</text>';
+    var groups = [
+      { y: 192, g: 'RINGKASAN & MONITORING', item: 'Dashboard Lengkap', active: false, badge: '' },
+      { y: 238, g: 'VERIFIKASI & USULAN', item: 'Siap Verifikasi', active: false, badge: '14' },
+      { y: 284, g: 'DOKUMEN PK & TTE', item: 'Monitoring PK & TTE', active: false, badge: '' },
+      { y: 330, g: 'DATA MASTER & PERIODE', item: 'Periode & Master Dok', active: false, badge: '' },
+      { y: 376, g: 'LAPORAN & AUDIT', item: 'Telaah Staf & SKP', active: false, badge: '' },
+      { y: 422, g: 'PENGATURAN SISTEM', item: 'User & Template PK', active: true, badge: '' }
+    ];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var gr = groups[gi];
+      s += '<text x="548" y="' + gr.y + '" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="bold" fill="#64748B">' + sopXmlEsc_(gr.g) + '</text>';
+      s += '<rect x="546" y="' + (gr.y + 6) + '" width="146" height="24" rx="6" fill="' + (gr.active ? '#13293D' : '#F8FAFC') + '"/>';
+      s += '<text x="556" y="' + (gr.y + 21) + '" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="bold" fill="' + (gr.active ? '#FFFFFF' : '#334155') + '">' + sopXmlEsc_(gr.item) + '</text>';
+      if (gr.badge) {
+        s += '<rect x="664" y="' + (gr.y + 10) + '" width="22" height="16" rx="8" fill="#E0F2FE"/>';
+        s += '<text x="675" y="' + (gr.y + 21) + '" font-family="Arial, Helvetica, sans-serif" font-size="7.5" font-weight="bold" fill="#0369A1" text-anchor="middle">' + gr.badge + '</text>';
+      }
+    }
+
+    // Content area right of sidebar
+    s += '<rect x="714" y="128" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>';
+    s += '<text x="728" y="146" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#64748B">Pengaturan Sistem</text>';
+    s += '<text x="728" y="162" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#13293D">User &amp; Template PK</text>';
+    s += '<rect x="974" y="139" width="88" height="22" rx="6" fill="#0F766E"/>';
+    s += '<text x="1018" y="153" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Unduh ZIP PK</text>';
+
+    // SOP & Juknis banner inside mockup
+    s += '<rect x="714" y="182" width="358" height="72" rx="8" fill="#13293D"/>';
+    s += '<text x="728" y="202" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#5EEAD4">KHUSUS SUPERADMIN</text>';
+    s += '<text x="728" y="220" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">Download SOP &amp; Juknis Resmi</text>';
+    s += '<rect x="728" y="228" width="82" height="19" rx="5" fill="#E11D48"/>';
+    s += '<text x="769" y="241" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Download PDF</text>';
+    s += '<rect x="818" y="228" width="96" height="19" rx="5" fill="#0284C7"/>';
+    s += '<text x="866" y="241" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Download Word</text>';
+
+    // Mock cards below
+    s += '<rect x="714" y="264" width="174" height="100" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>';
+    s += '<text x="728" y="286" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#13293D">Manajemen Akun Admin</text>';
+    s += '<rect x="728" y="298" width="144" height="10" rx="4" fill="#F1F5F9"/><rect x="728" y="316" width="120" height="10" rx="4" fill="#F1F5F9"/><rect x="728" y="334" width="144" height="10" rx="4" fill="#E2E8F0"/>';
+    s += '<rect x="898" y="264" width="174" height="100" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>';
+    s += '<text x="912" y="286" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#13293D">Nomor Urut PK &amp; Template</text>';
+    s += '<rect x="912" y="298" width="144" height="10" rx="4" fill="#F1F5F9"/><rect x="912" y="316" width="110" height="10" rx="4" fill="#FEF3C7"/><rect x="912" y="334" width="144" height="10" rx="4" fill="#E2E8F0"/>';
+
+    s += '<rect x="714" y="374" width="358" height="100" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>';
+    s += '<text x="728" y="396" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#13293D">Monitoring Usulan Awal OPD</text>';
+    s += '<rect x="954" y="382" width="106" height="20" rx="5" fill="#FEF2F2" stroke="#FECACA"/>';
+    s += '<text x="1007" y="395" font-family="Arial, Helvetica, sans-serif" font-size="7.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">Master Reset OPD</text>';
+    s += '<rect x="728" y="410" width="330" height="14" rx="4" fill="#F1F5F9"/><rect x="728" y="432" width="330" height="14" rx="4" fill="#F8FAFC"/><rect x="728" y="452" width="330" height="12" rx="4" fill="#F1F5F9"/>';
+
+    s += '<text x="560" y="508" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Tips: Di layar desktop sidebar dapat diciutkan (collapse) agar ruang tabel lebih lega; di HP otomatis menjadi menu geser (drawer).</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function buildSopPemberkasanQrSvg_() {
+    var w = 1120;
+    var h = 502;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+    s += sopSvgArrowDefs_();
+    s += '<rect width="' + w + '" height="' + h + '" fill="#F8FAFC"/>';
+    s += '<rect x="14" y="14" width="1092" height="474" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>';
+    s += '<rect x="14" y="14" width="1092" height="52" rx="16" fill="#4338CA"/>';
+    s += '<rect x="14" y="46" width="1092" height="20" fill="#4338CA"/>';
+    s += '<text x="560" y="37" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ILUSTRASI PEMBERKASAN PPPK, VERIFIKASI AI PDF, e-METERAI &amp; QR PK</text>';
+    s += '<text x="560" y="54" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#E0E7FF" text-anchor="middle">Empat Tahap Kunci Menjamin Kualitas Berkas, Akurasi Data Master PPPK &amp; Keaslian Dokumen Perjanjian Kerja</text>';
+
+    var panels = [
+      { x: 34, c: '#DC2626', num: 'A', title: 'Foto 3:4 & Swafoto' },
+      { x: 304, c: '#0F766E', num: 'B', title: 'Cek AI PDF Otomatis' },
+      { x: 574, c: '#6D28D9', num: 'C', title: 'PK 1,15 & e-Meterai' },
+      { x: 844, c: '#13293D', num: 'D', title: 'TTE & Cek QR Publik' }
+    ];
+    for (var i = 0; i < panels.length; i++) {
+      var pn = panels[i];
+      s += '<rect x="' + pn.x + '" y="88" width="242" height="360" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+      s += '<path d="M' + (pn.x + 12) + ' 88 H' + (pn.x + 230) + ' Q' + (pn.x + 242) + ' 88 ' + (pn.x + 242) + ' 100 V130 H' + pn.x + ' V100 Q' + pn.x + ' 88 ' + (pn.x + 12) + ' 88 Z" fill="' + pn.c + '"/>';
+      s += '<circle cx="' + (pn.x + 26) + '" cy="109" r="12" fill="#FFFFFF" opacity="0.22"/>';
+      s += '<text x="' + (pn.x + 26) + '" y="114" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">' + pn.num + '</text>';
+      s += '<text x="' + (pn.x + 46) + '" y="114" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">' + sopXmlEsc_(pn.title) + '</text>';
+      if (i < 3) {
+        s += '<line x1="' + (pn.x + 242) + '" y1="268" x2="' + (pn.x + 266) + '" y2="268" stroke="#13293D" stroke-width="2.5" marker-end="url(#arrDark)"/>';
+      }
+    }
+
+    // Panel A visual: Red portrait 3:4 + Swafoto frame
+    s += '<rect x="64" y="156" width="84" height="112" rx="6" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/>';
+    s += '<circle cx="106" cy="196" r="18" fill="#FDE68A"/>';
+    s += '<path d="M76 268 Q76 226 106 226 Q136 226 136 268 Z" fill="#1E293B"/>';
+    s += '<text x="106" y="284" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#991B1B" text-anchor="middle">Rasio 3:4 Merah</text>';
+
+    s += '<rect x="164" y="172" width="86" height="82" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>';
+    s += '<circle cx="207" cy="206" r="16" fill="#CBD5E1"/>';
+    s += '<path d="M180 246 Q180 225 207 225 Q234 225 234 246 Z" fill="#94A3B8"/>';
+    s += '<circle cx="236" cy="186" r="5" fill="#10B981"/>';
+    s += '<text x="207" y="284" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#334155" text-anchor="middle">Swafoto Live</text>';
+
+    s += sopSvgTextLines_(50, 320, [
+      '• Format: JPG / PNG / WEBP',
+      '• Pas foto maks. 10 MB',
+      '• Syarat PDF disarankan <2 MB',
+      '• Isi Alamat Domisili lengkap',
+      '• Centang pernyataan & Kirim'
+    ], 19, 10.6, '#334155', 'start', 'normal');
+
+    // Panel B visual: AI PDF Match card
+    s += '<rect x="330" y="152" width="190" height="122" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>';
+    s += '<text x="344" y="173" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#0F766E">HASIL ANALISIS AI PDF</text>';
+    s += '<rect x="344" y="184" width="162" height="10" rx="5" fill="#CCFBF1"/>';
+    s += '<rect x="344" y="184" width="146" height="10" rx="5" fill="#0F766E"/>';
+    s += '<text x="344" y="211" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#047857">Skor: 92 / 100 &#8226; VALID</text>';
+    s += sopSvgTextLines_(344, 232, [
+      '✓ Nama sesuai Master',
+      '✓ NIP 18 digit cocok',
+      '✓ Jabatan & Unit cocok'
+    ], 15, 9.8, '#1E293B', 'start', 'normal');
+
+    s += sopSvgTextLines_(320, 320, [
+      '• Tombol Cek AI (1 file)',
+      '• Cek Semua PDF (AI) massal',
+      '• Pakai Catatan AI otomatis',
+      '• Rekomendasi bantu saja',
+      '• Keputusan akhir: Verifikator'
+    ], 19, 10.6, '#334155', 'start', 'normal');
+
+    // Panel C visual: Contract PK + e-Meterai + QR
+    s += '<rect x="626" y="148" width="138" height="150" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>';
+    s += '<text x="695" y="168" font-family="Arial, Helvetica, sans-serif" font-size="8.2" font-weight="bold" fill="#13293D" text-anchor="middle">PERJANJIAN KERJA</text>';
+    s += '<line x1="640" y1="175" x2="750" y2="175" stroke="#13293D" stroke-width="1.2"/>';
+    s += '<rect x="640" y="185" width="108" height="6" rx="2" fill="#CBD5E1"/>';
+    s += '<rect x="640" y="198" width="94" height="6" rx="2" fill="#E2E8F0"/>';
+    s += '<rect x="640" y="211" width="108" height="6" rx="2" fill="#CBD5E1"/>';
+    s += '<rect x="640" y="224" width="84" height="6" rx="2" fill="#E2E8F0"/>';
+    // e-Meterai box
+    s += '<rect x="640" y="246" width="44" height="36" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.2"/>';
+    s += '<text x="662" y="263" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="bold" fill="#6D28D9" text-anchor="middle">e-Meterai</text>';
+    s += '<text x="662" y="274" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="bold" fill="#6D28D9" text-anchor="middle">10.000</text>';
+    // QR corner
+    s += '<rect x="716" y="248" width="34" height="34" rx="2" fill="#1E293B"/>';
+    s += '<rect x="720" y="252" width="10" height="10" fill="#FFFFFF"/><rect x="736" y="252" width="10" height="10" fill="#FFFFFF"/><rect x="720" y="268" width="10" height="10" fill="#FFFFFF"/>';
+    s += '<rect x="736" y="268" width="5" height="5" fill="#FFFFFF"/><rect x="742" y="274" width="4" height="4" fill="#FFFFFF"/>';
+
+    s += sopSvgTextLines_(590, 320, [
+      '• Status harus LAYAK dulu',
+      '• Spasi normal 1,15 (TNR 11)',
+      '• Nomor Urut PK bebas ganda',
+      '• Unduh, tempel e-Meterai',
+      '• Unggah PDF PK ber-e-Meterai'
+    ], 19, 10.6, '#334155', 'start', 'normal');
+
+    // Panel D visual: Verified QR card
+    s += '<rect x="866" y="156" width="198" height="118" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>';
+    s += '<circle cx="965" cy="192" r="22" fill="#059669"/>';
+    s += '<path d="M954 192 L962 200 L977 184" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<text x="965" y="234" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#065F46" text-anchor="middle">DOKUMEN PK ASLI</text>';
+    s += '<text x="965" y="252" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#047857" text-anchor="middle">TTE Diskominfo &amp; QR Terverifikasi</text>';
+
+    s += sopSvgTextLines_(860, 320, [
+      '• Diskominfo unduh ZIP / OPD',
+      '• Unggah PDF PK hasil TTE',
+      '• Cek Keaslian PK tanpa login',
+      '• SK SIASN BKN didistribusikan',
+      '• Arsip & Audit otomatis'
+    ], 19, 10.6, '#334155', 'start', 'normal');
+
+    s += '<text x="560" y="472" font-family="Arial, Helvetica, sans-serif" font-size="10.2" fill="#475569" text-anchor="middle">Catatan: Seluruh layanan perpanjangan kontrak PPPK Penuh Waktu diselenggarakan secara resmi dan GRATIS (Rp 0).</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function buildSopMasterResetSvg_() {
+    var w = 1120;
+    var h = 388;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+    s += sopSvgArrowDefs_();
+    s += '<rect width="' + w + '" height="' + h + '" fill="#F8FAFC"/>';
+    s += '<rect x="14" y="14" width="1092" height="360" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>';
+    s += '<rect x="14" y="14" width="1092" height="50" rx="16" fill="#991B1B"/>';
+    s += '<rect x="14" y="44" width="1092" height="20" fill="#991B1B"/>';
+    s += '<text x="560" y="37" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MEKANISME PENGAMANAN MASTER RESET USULAN OPD (KHUSUS SUPERADMIN)</text>';
+    s += '<text x="560" y="53" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#FECACA" text-anchor="middle">Menghapus Seluruh Tahapan pada Periode &amp; OPD Terpilih Tanpa Mengganggu Data OPD atau Periode Lain</text>';
+
+    // Box 1: Input & Confirm
+    s += '<rect x="36" y="88" width="276" height="252" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>';
+    s += '<rect x="36" y="88" width="276" height="36" rx="12" fill="#B91C1C"/>';
+    s += '<rect x="36" y="110" width="276" height="14" fill="#B91C1C"/>';
+    s += '<text x="174" y="111" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1. FILTER &amp; KONFIRMASI KETAT</text>';
+    s += sopSvgTextLines_(54, 152, [
+      '• Pilih ID Periode Usul target',
+      '• Cakupan: Semua OPD / 1 OPD',
+      '• Cek 6 kotak pratinjau dampak',
+      '• Opsi: hapus Update Data NIP',
+      '• Opsi: tutup periode (ALL)',
+      '• Opsi: buang file Drive (≤40)'
+    ], 22, 11, '#7F1D1D', 'start', 'normal');
+    s += '<rect x="54" y="294" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5"/>';
+    s += '<text x="174" y="313" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">Ketik: RESET &lt;ID_PERIODE&gt;</text>';
+
+    s += '<line x1="312" y1="214" x2="352" y2="214" stroke="#B91C1C" stroke-width="3" marker-end="url(#arrRed)"/>';
+
+    // Box 2: Cascade grid
+    s += '<rect x="358" y="88" width="404" height="252" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>';
+    s += '<rect x="358" y="88" width="404" height="36" rx="12" fill="#C2410C"/>';
+    s += '<rect x="358" y="110" width="404" height="14" fill="#C2410C"/>';
+    s += '<text x="560" y="111" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2. DATA PERIODE TARGET DIKEMBALIKAN KE AWAL</text>';
+    var boxes = [
+      { x: 378, y: 144, t: 'Transaksi_Dokumen', d: 'Berkas, AI, TTD, TTE' },
+      { x: 568, y: 144, t: 'Nomor_PK_Terpakai', d: 'Bebaskan Nomor Urut' },
+      { x: 378, y: 204, t: 'Users_PPPK', d: 'Reset daftar nominasi' },
+      { x: 568, y: 204, t: 'Usulan_OPD', d: 'Pengantar & SPTJM' },
+      { x: 378, y: 264, t: 'Inbox_Masukan', d: 'Pesan periode terkait' },
+      { x: 568, y: 264, t: 'Update_Data_PPPK', d: 'Opsional sesuai centang' }
+    ];
+    for (var bi = 0; bi < boxes.length; bi++) {
+      var bx = boxes[bi];
+      s += '<rect x="' + bx.x + '" y="' + bx.y + '" width="174" height="48" rx="8" fill="#FFFFFF" stroke="#FB923C" stroke-width="1.3"/>';
+      s += '<text x="' + (bx.x + 87) + '" y="' + (bx.y + 21) + '" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#9A3412" text-anchor="middle">' + sopXmlEsc_(bx.t) + '</text>';
+      s += '<text x="' + (bx.x + 87) + '" y="' + (bx.y + 37) + '" font-family="Arial, Helvetica, sans-serif" font-size="9.2" fill="#475569" text-anchor="middle">' + sopXmlEsc_(bx.d) + '</text>';
+    }
+
+    s += '<line x1="762" y1="214" x2="802" y2="214" stroke="#0F766E" stroke-width="3" marker-end="url(#arrTeal)"/>';
+
+    // Box 3: Protected data
+    s += '<rect x="808" y="88" width="276" height="252" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>';
+    s += '<rect x="808" y="88" width="276" height="36" rx="12" fill="#047857"/>';
+    s += '<rect x="808" y="110" width="276" height="14" fill="#047857"/>';
+    s += '<text x="946" y="111" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3. DATA TERLINDUNGI &amp; AUDIT</text>';
+    s += sopSvgTextLines_(826, 158, [
+      '✓ Baris Header (Baris 1) aman',
+      '✓ OPD lain tidak ikut terhapus',
+      '✓ Periode lain tetap utuh',
+      '✓ Master_PPPK & Tabel Gaji',
+      '✓ Akun Admin/OPD tetap aktif',
+      '✓ Tercatat di Log_SKP_Harian'
+    ], 24, 11, '#065F46', 'start', 'bold');
+    s += '<rect x="826" y="294" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.3"/>';
+    s += '<text x="946" y="313" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#047857" text-anchor="middle">Status Siap Usul Ulang dari Awal</text>';
+
+    s += '<text x="560" y="360" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Akses dibatasi ketat di backend RPC (requireSession_ khusus SuperAdmin) &amp; pembersihan file Google Drive memakai mekanisme Trash (aman dipulihkan sementara).</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function sopImgElementToPngDataUrl_(imgEl, targetWidth, targetHeight) {
+    return new Promise(function (resolve) {
+      try {
+        if (!imgEl || !imgEl.src) {
+          resolve('');
+          return;
+        }
+        var render = function () {
+          try {
+            var natW = imgEl.naturalWidth || targetWidth || 200;
+            var natH = imgEl.naturalHeight || targetHeight || 200;
+            var w = targetWidth || natW;
+            var h = targetHeight || Math.round((natH / natW) * w);
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) { resolve(''); return; }
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(imgEl, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (eDraw) {
+            resolve('');
+          }
+        };
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          render();
+        } else {
+          var tmp = new Image();
+          tmp.onload = function () {
+            try {
+              var w2 = targetWidth || tmp.naturalWidth || 200;
+              var h2 = targetHeight || Math.round(((tmp.naturalHeight || w2) / (tmp.naturalWidth || w2)) * w2);
+              var c2 = document.createElement('canvas');
+              c2.width = w2;
+              c2.height = h2;
+              var ctx2 = c2.getContext('2d');
+              ctx2.fillStyle = '#FFFFFF';
+              ctx2.fillRect(0, 0, w2, h2);
+              ctx2.drawImage(tmp, 0, 0, w2, h2);
+              resolve(c2.toDataURL('image/png'));
+            } catch (e2) {
+              resolve('');
+            }
+          };
+          tmp.onerror = function () { resolve(''); };
+          tmp.src = imgEl.src;
+        }
+      } catch (eOuter) {
+        resolve('');
+      }
+    });
+  }
+
+  function sopSvgToPngDataUrl_(svgXml, widthPx, heightPx) {
+    return new Promise(function (resolve) {
+      try {
+        var encoded = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgXml);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var canvas = document.createElement('canvas');
+            canvas.width = widthPx;
+            canvas.height = heightPx;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) { resolve(''); return; }
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, widthPx, heightPx);
+            ctx.drawImage(img, 0, 0, widthPx, heightPx);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (eDraw) {
+            resolve('');
+          }
+        };
+        img.onerror = function () { resolve(''); };
+        img.src = encoded;
+      } catch (eSvg) {
+        resolve('');
+      }
+    });
+  }
+
+  function downloadSuperAdminSopJuknis(format, docTypeOverride) {
+    if (!APP_STATE.token || APP_STATE.role !== 'SuperAdmin') {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Khusus SuperAdmin',
+        text: 'Fitur unduh SOP & Juknis (PDF & Word) hanya tersedia untuk akun SuperAdmin BKPSDM.',
+        confirmButtonColor: '#13293D'
+      });
+      return;
+    }
+    var fmt = String(format || 'pdf').toLowerCase() === 'docx' ? 'docx' : 'pdf';
+    var selEl = document.getElementById('super-sop-doc-type');
+    var docType = String(docTypeOverride || (selEl ? selEl.value : 'ALL') || 'ALL').toUpperCase();
+    var labelFmt = fmt === 'docx' ? 'Word (.docx)' : 'PDF';
+    showLoading('Menyiapkan diagram visual & menyusun dokumen ' + labelFmt + '...');
+
+    var logoBangkalanEl = document.getElementById('app-pemkab-logo');
+    var logoBkpsdmEl = document.getElementById('app-brand-logo');
+
+    var jobs = [
+      sopImgElementToPngDataUrl_(logoBangkalanEl, 180, 219),
+      sopImgElementToPngDataUrl_(logoBkpsdmEl, 180, 180),
+      (docType === 'ALL' || docType === 'SOP') ? sopSvgToPngDataUrl_(buildSopFlowchartSvg_(), 1120, 560) : Promise.resolve(''),
+      (docType === 'ALL' || docType === 'SOP') ? sopSvgToPngDataUrl_(buildSopSwimlaneSvg_(), 1120, 614) : Promise.resolve(''),
+      (docType === 'ALL' || docType === 'JUKNIS') ? sopSvgToPngDataUrl_(buildSopUiOverviewSvg_(), 1120, 540) : Promise.resolve(''),
+      (docType === 'ALL' || docType === 'JUKNIS') ? sopSvgToPngDataUrl_(buildSopPemberkasanQrSvg_(), 1120, 502) : Promise.resolve(''),
+      (docType === 'ALL' || docType === 'JUKNIS') ? sopSvgToPngDataUrl_(buildSopMasterResetSvg_(), 1120, 388) : Promise.resolve('')
+    ];
+
+    Promise.all(jobs).then(function (pngs) {
+      var assets = {
+        logoBangkalan: pngs[0] || '',
+        logoBkpsdm: pngs[1] || '',
+        diagramFlow: pngs[2] || '',
+        diagramSwimlane: pngs[3] || '',
+        diagramUi: pngs[4] || '',
+        diagramPemberkasan: pngs[5] || '',
+        diagramMasterReset: pngs[6] || ''
+      };
+      return gasCall('exportSopJuknisDocument', [APP_STATE.token, fmt, docType, assets], { retries: 0 });
+    }).then(function (res) {
+      Swal.close();
+      if (res && res.base64) {
+        triggerBase64Download(res.base64, res.mimeType, res.fileName);
+        Swal.fire({
+          icon: 'success',
+          title: 'Dokumen Siap Diunduh',
+          text: 'File ' + (res.fileName || ('SOP_JUKNIS.' + fmt)) + ' berhasil dibuat lengkap dengan logo & diagram visual.',
+          confirmButtonColor: '#13293D'
+        });
+      }
+    }).catch(showError);
   }
 
   function openBukuPetunjukFullModal() {
