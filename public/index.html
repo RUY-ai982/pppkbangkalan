@@ -1533,7 +1533,7 @@
 
           <div id="opd-usulan-bkpsdm-status" class="hidden rounded-xl border p-3.5 text-xs"></div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div id="opd-step-card-pengantar" class="p-3.5 rounded-lg border border-amber-200 bg-amber-50/70">
               <div class="font-bold text-slate-900">1. Surat Pengantar Usul</div>
               <div id="opd-step-status-pengantar" class="text-[11px] text-amber-800 mt-0.5">Belum dipilih / diunggah (Wajib)</div>
@@ -1543,8 +1543,12 @@
               <div id="opd-step-status-sptjm" class="text-[11px] text-amber-800 mt-0.5">Belum dipilih / diunggah (Wajib)</div>
             </div>
             <div id="opd-step-card-nip" class="p-3.5 rounded-lg border border-amber-200 bg-amber-50/70">
-              <div class="font-bold text-slate-900">3. Input NIP PPPK Diperpanjang</div>
+              <div class="font-bold text-slate-900">3. NIP PPPK Diperpanjang</div>
               <div id="opd-step-status-nip" class="text-[11px] text-amber-800 mt-0.5">Belum ada NIP diinput (Wajib)</div>
+            </div>
+            <div id="opd-step-card-tidak" class="p-3.5 rounded-lg border border-amber-200 bg-amber-50/70">
+              <div class="font-bold text-slate-900">4. Tidak Diperpanjang <span class="text-red-600">*</span></div>
+              <div id="opd-step-status-tidak" class="text-[11px] text-amber-800 mt-0.5">Belum diisi / konfirmasi (Wajib)</div>
             </div>
           </div>
 
@@ -1596,6 +1600,62 @@
                   </div>
                 </div>
                 <div id="opd-master-candidates-list" class="border border-slate-200 rounded-lg bg-white max-h-60 overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+            </div>
+
+            <!-- Bagian Wajib: Daftar PPPK yang Tidak Diperpanjang * -->
+            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50/70 space-y-3">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                  <label class="font-bold text-slate-900 text-xs">
+                    Daftar PPPK yang Tidak Diperpanjang <span class="text-red-600">*</span>
+                  </label>
+                  <p class="text-[11px] text-slate-500 mt-0.5">
+                    Wajib mencatat setiap PPPK naungan yang tidak diusulkan perpanjangan beserta <strong>Alasan</strong> dan <strong>Keterangan</strong> jelasnya. Centang <strong>Nihil</strong> apabila seluruh PPPK diusulkan diperpanjang.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button id="btn-opd-tidak-autofill" type="button" onclick="autoFillOpdTidakFromRemaining()" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300">
+                    Isi Otomatis Sisa ASN Aktif
+                  </button>
+                  <button id="btn-opd-tidak-add" type="button" onclick="addOpdTidakDiperpanjangRow()" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#13293D] hover:bg-[#1b3a56] text-white">
+                    + Tambah Pegawai
+                  </button>
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-300 cursor-pointer hover:bg-slate-50 text-xs font-semibold text-slate-800">
+                <input id="opd-tidak-nihil-cb" type="checkbox" onchange="toggleOpdTidakNihil()" class="rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+                <span>Nihil &mdash; Seluruh PPPK naungan diusulkan diperpanjang (tidak ada yang tidak diperpanjang)</span>
+              </label>
+
+              <div id="opd-tidak-nihil-note" class="hidden rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-900 px-3 py-2 text-[11px]">
+                Dinyatakan <strong>Nihil</strong>: tidak ada PPPK pada OPD ini yang tidak diperpanjang pada periode ini.
+              </div>
+
+              <div id="opd-tidak-overlap-warn" class="hidden rounded-lg border border-red-200 bg-red-50 text-red-800 px-3 py-2 text-[11px] font-semibold"></div>
+
+              <datalist id="opd-tidak-master-datalist"></datalist>
+
+              <div id="opd-tidak-list-wrap" class="overflow-x-auto bg-white border border-slate-200 rounded-lg">
+                <table class="w-full text-left border-collapse text-[11px]">
+                  <thead class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                    <tr>
+                      <th class="py-2 px-2.5 font-bold w-8">#</th>
+                      <th class="py-2 px-2.5 font-bold min-w-[200px]">NI PPPK / Nama Pegawai <span class="text-red-600">*</span></th>
+                      <th class="py-2 px-2.5 font-bold min-w-[190px]">Alasan Tidak Diperpanjang <span class="text-red-600">*</span></th>
+                      <th class="py-2 px-2.5 font-bold min-w-[240px]">Keterangan Lengkap <span class="text-red-600">*</span></th>
+                      <th class="py-2 px-2.5 font-bold text-right w-16">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="opd-tidak-list-body" class="divide-y divide-slate-100">
+                    <tr>
+                      <td colspan="5" class="py-4 px-3 text-center text-slate-500">
+                        Belum ada pegawai ditambahkan. Klik <strong>+ Tambah Pegawai</strong> / <strong>Isi Otomatis Sisa ASN Aktif</strong>, atau centang <strong>Nihil</strong> bila semua diperpanjang.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
 
@@ -10743,13 +10803,26 @@
     }
 
     var textareaEl = document.getElementById('opd-nip-textarea');
+    var loadedKey = session.username + '::' + (data.activePeriodeId || '') + '::' + (cur ? ((cur.Updated_At || '') + '::' + (cur.Status_Onboarding || '')) : 'NONE');
     if (textareaEl) {
       var savedNipText = cur && cur.Daftar_NIP_PPPK ? cur.Daftar_NIP_PPPK : '';
-      var loadedKey = session.username + '::' + (data.activePeriodeId || '') + '::' + (cur ? ((cur.Updated_At || '') + '::' + (cur.Status_Onboarding || '')) : 'NONE');
       if (textareaEl.getAttribute('data-loaded-key') !== loadedKey) {
         textareaEl.value = savedNipText;
         textareaEl.setAttribute('data-loaded-key', loadedKey);
       }
+    }
+
+    if (APP_STATE._opdTidakLoadedKey !== loadedKey) {
+      var isRecordReset = Boolean(cur && cur.Status_Onboarding === 'Belum Lengkap');
+      var savedTidakStatus = (!isRecordReset && cur && cur.Status_Tidak_Diperpanjang)
+        ? String(cur.Status_Tidak_Diperpanjang).trim().toUpperCase()
+        : '';
+      var savedTidakList = (!isRecordReset && cur && cur.Daftar_Tidak_Diperpanjang_JSON)
+        ? parseOpdTidakDiperpanjangList_(cur.Daftar_Tidak_Diperpanjang_JSON)
+        : [];
+      APP_STATE._opdTidakNihil = (savedTidakStatus === 'NIHIL');
+      APP_STATE._opdTidakDiperpanjangRows = (savedTidakStatus === 'NIHIL') ? [] : savedTidakList;
+      APP_STATE._opdTidakLoadedKey = loadedKey;
     }
 
     var pInput = document.getElementById('opd-pengantar-file');
@@ -10770,8 +10843,417 @@
         : 'Kirim Usulan Awal ke Admin BKPSDM & Buka Verifikasi';
     }
 
+    populateOpdTidakMasterDatalist_();
+    renderOpdTidakDiperpanjangList();
     renderOpdMasterCandidatesList();
     onOpdNipTextareaInput();
+  }
+
+  var OPD_TIDAK_ALASAN_OPTIONS = [
+    'Mencapai BUP / Pensiun',
+    'Mengundurkan Diri',
+    'Mutasi / Pindah Instansi',
+    'Evaluasi Kinerja Kurang',
+    'Pelanggaran Disiplin / Sanksi',
+    'Meninggal Dunia',
+    'Formasi Tidak Tersedia / Rasionalisasi',
+    'Tidak Memenuhi Syarat Kesehatan',
+    'Lainnya'
+  ];
+
+  function parseOpdTidakDiperpanjangList_(rawJson) {
+    if (!rawJson) return [];
+    if (Array.isArray(rawJson)) return rawJson;
+    try {
+      var parsed = JSON.parse(String(rawJson));
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(function (it) {
+        return {
+          niPppk: String((it && (it.niPppk || it.NI_PPPK)) || '').trim(),
+          nama: String((it && it.nama) || '').trim(),
+          unitKerja: String((it && it.unitKerja) || '').trim(),
+          alasan: String((it && it.alasan) || '').trim(),
+          keterangan: String((it && it.keterangan) || '').trim()
+        };
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function getOpdMasterLookupMaps_() {
+    var data = APP_STATE.adminData || {};
+    var masterByNi = {};
+    (data.masterPPPK || []).forEach(function (m) {
+      masterByNi[String(m.NI_PPPK || '').trim()] = m;
+    });
+    var userByNi = {};
+    (data.pppkList || []).forEach(function (it) {
+      if (it.user) userByNi[String(it.user.NI_PPPK || '').trim()] = it.user;
+    });
+    return {
+      masterByNi: masterByNi,
+      userByNi: userByNi,
+      unitBinaan: (data.session && data.session.unitKerjaBinaan) || 'ALL'
+    };
+  }
+
+  function populateOpdTidakMasterDatalist_() {
+    var dl = document.getElementById('opd-tidak-master-datalist');
+    if (!dl) return;
+    var list = getActiveOpdMasterCandidates();
+    dl.innerHTML = list.map(function (m) {
+      var ni = String(m.NI_PPPK || '').trim();
+      var nm = String(m.Nama || '-').trim();
+      var uk = String(m.Unit_Kerja || '-').trim();
+      return '<option value="' + escapeHtml(ni) + '">' + escapeHtml(nm + ' — ' + uk) + '</option>';
+    }).join('');
+  }
+
+  function getOpdTidakRowValidation_(row, extendedSet, seenSet, maps) {
+    var ni = String((row && row.niPppk) || '').replace(/\s+/g, '').trim();
+    var alasan = String((row && row.alasan) || '').trim();
+    var ket = String((row && row.keterangan) || '').trim();
+    if (!ni) return { ok: false, note: 'NI PPPK wajib diisi', overlap: false, cls: 'text-amber-700' };
+    if (!/^\d{8,20}$/.test(ni)) return { ok: false, note: 'NI PPPK harus 8–20 digit angka', overlap: false, cls: 'text-red-700' };
+    if (extendedSet && extendedSet[ni]) return { ok: false, note: 'Bentrok: juga masuk daftar Diperpanjang', overlap: true, cls: 'text-red-700 font-semibold' };
+    if (seenSet && seenSet[ni] > 1) return { ok: false, note: 'Duplikat di daftar Tidak Diperpanjang', overlap: false, cls: 'text-red-700 font-semibold' };
+
+    var m = maps.masterByNi[ni];
+    var u = maps.userByNi[ni];
+    var nama = (m && m.Nama) || (u && u.Nama) || (row && row.nama) || '';
+    var unit = (m && m.Unit_Kerja) || (u && u.Unit_Kerja) || (row && row.unitKerja) || '';
+    if (!unit) return { ok: false, note: 'Tidak ditemukan di Master PPPK', overlap: false, cls: 'text-red-700' };
+    if (!doesUnitBelongToBinaanGas(unit, maps.unitBinaan)) {
+      return { ok: false, note: 'Di luar naungan (' + unit + ')', overlap: false, cls: 'text-red-700' };
+    }
+    if (!alasan) return { ok: false, note: nama + ' · Pilih Alasan (Wajib)', overlap: false, cls: 'text-amber-700' };
+    if (!ket) return { ok: false, note: nama + ' · Isi Keterangan (Wajib)', overlap: false, cls: 'text-amber-700' };
+    return { ok: true, note: nama + ' · ' + unit, overlap: false, cls: 'text-emerald-700' };
+  }
+
+  function getOpdTidakSummaryState_(diperpanjangNis) {
+    var isNihil = Boolean(APP_STATE._opdTidakNihil);
+    var rows = Array.isArray(APP_STATE._opdTidakDiperpanjangRows) ? APP_STATE._opdTidakDiperpanjangRows : [];
+    if (isNihil) {
+      return { ok: true, status: 'NIHIL', total: 0, valid: 0, invalid: 0, overlaps: [] };
+    }
+    if (rows.length === 0) {
+      return { ok: false, status: '', total: 0, valid: 0, invalid: 0, overlaps: [] };
+    }
+    var extSet = {};
+    (diperpanjangNis || []).forEach(function (n) { extSet[n] = true; });
+    var seenSet = {};
+    rows.forEach(function (r) {
+      var ni = String((r && r.niPppk) || '').replace(/\s+/g, '').trim();
+      if (ni) seenSet[ni] = (seenSet[ni] || 0) + 1;
+    });
+    var maps = getOpdMasterLookupMaps_();
+    var valid = 0;
+    var invalid = 0;
+    var overlaps = [];
+    rows.forEach(function (r) {
+      var v = getOpdTidakRowValidation_(r, extSet, seenSet, maps);
+      if (v.ok) valid++;
+      else invalid++;
+      if (v.overlap) overlaps.push(String((r && r.niPppk) || '').trim());
+    });
+    return {
+      ok: (valid > 0 && invalid === 0),
+      status: 'ADA',
+      total: rows.length,
+      valid: valid,
+      invalid: invalid,
+      overlaps: overlaps
+    };
+  }
+
+  function updateOpdTidakOverlapBanner_(overlaps) {
+    var warnEl = document.getElementById('opd-tidak-overlap-warn');
+    if (!warnEl) return;
+    if (overlaps && overlaps.length > 0) {
+      warnEl.classList.remove('hidden');
+      warnEl.textContent = 'Peringatan: NI PPPK berikut tercantum di daftar Diperpanjang dan Tidak Diperpanjang sekaligus: ' + overlaps.join(', ') + '. Mohon hapus dari salah satu daftar.';
+    } else {
+      warnEl.classList.add('hidden');
+      warnEl.textContent = '';
+    }
+  }
+
+  function toggleOpdTidakNihil() {
+    var cb = document.getElementById('opd-tidak-nihil-cb');
+    APP_STATE._opdTidakNihil = Boolean(cb && cb.checked);
+    renderOpdTidakDiperpanjangList();
+    refreshOpdUsulanStepCards();
+  }
+
+  function addOpdTidakDiperpanjangRow(prefill) {
+    if (APP_STATE._opdTidakNihil) {
+      APP_STATE._opdTidakNihil = false;
+    }
+    if (!Array.isArray(APP_STATE._opdTidakDiperpanjangRows)) {
+      APP_STATE._opdTidakDiperpanjangRows = [];
+    }
+    var p = prefill || {};
+    APP_STATE._opdTidakDiperpanjangRows.push({
+      niPppk: String(p.niPppk || '').trim(),
+      nama: String(p.nama || '').trim(),
+      unitKerja: String(p.unitKerja || '').trim(),
+      alasan: String(p.alasan || '').trim(),
+      keterangan: String(p.keterangan || '').trim()
+    });
+    renderOpdTidakDiperpanjangList();
+    refreshOpdUsulanStepCards();
+  }
+
+  function removeOpdTidakDiperpanjangRow(idx) {
+    if (!Array.isArray(APP_STATE._opdTidakDiperpanjangRows)) return;
+    APP_STATE._opdTidakDiperpanjangRows.splice(idx, 1);
+    renderOpdTidakDiperpanjangList();
+    refreshOpdUsulanStepCards();
+  }
+
+  function updateOpdTidakDiperpanjangField(idx, field, val) {
+    if (!Array.isArray(APP_STATE._opdTidakDiperpanjangRows) || !APP_STATE._opdTidakDiperpanjangRows[idx]) return;
+    APP_STATE._opdTidakDiperpanjangRows[idx][field] = String(val || '');
+    var maps = getOpdMasterLookupMaps_();
+    if (field === 'niPppk') {
+      var cleanNi = String(val || '').replace(/\s+/g, '').trim();
+      var m = maps.masterByNi[cleanNi];
+      var u = maps.userByNi[cleanNi];
+      APP_STATE._opdTidakDiperpanjangRows[idx].nama = (m && m.Nama) || (u && u.Nama) || '';
+      APP_STATE._opdTidakDiperpanjangRows[idx].unitKerja = (m && m.Unit_Kerja) || (u && u.Unit_Kerja) || '';
+    }
+    refreshOpdTidakRowHints_();
+    refreshOpdUsulanStepCards();
+  }
+
+  function refreshOpdTidakRowHints_() {
+    var rows = Array.isArray(APP_STATE._opdTidakDiperpanjangRows) ? APP_STATE._opdTidakDiperpanjangRows : [];
+    var textareaEl = document.getElementById('opd-nip-textarea');
+    var extNis = parseGasOpdNipList(textareaEl ? textareaEl.value : '');
+    var extSet = {};
+    extNis.forEach(function (n) { extSet[n] = true; });
+    var seenSet = {};
+    rows.forEach(function (r) {
+      var ni = String((r && r.niPppk) || '').replace(/\s+/g, '').trim();
+      if (ni) seenSet[ni] = (seenSet[ni] || 0) + 1;
+    });
+    var maps = getOpdMasterLookupMaps_();
+    var overlaps = [];
+    for (var i = 0; i < rows.length; i++) {
+      var v = getOpdTidakRowValidation_(rows[i], extSet, seenSet, maps);
+      if (v.overlap) overlaps.push(String((rows[i] && rows[i].niPppk) || '').trim());
+      var hintEl = document.getElementById('opd-tidak-row-info-' + i);
+      if (hintEl) {
+        hintEl.className = 'text-[10px] mt-1 ' + v.cls;
+        hintEl.textContent = v.note;
+      }
+    }
+    updateOpdTidakOverlapBanner_(overlaps);
+  }
+
+  function autoFillOpdTidakFromRemaining() {
+    var textareaEl = document.getElementById('opd-nip-textarea');
+    var extNis = parseGasOpdNipList(textareaEl ? textareaEl.value : '');
+    var extSet = {};
+    extNis.forEach(function (n) { extSet[n] = true; });
+
+    var activeList = getActiveOpdMasterCandidates();
+    if (activeList.length === 0) {
+      Swal.fire({ icon: 'info', title: 'Master PPPK Kosong', text: 'Tidak ada data ASN aktif pada naungan OPD ini.' });
+      return;
+    }
+    var remaining = activeList.filter(function (m) {
+      var ni = String(m.NI_PPPK || '').trim();
+      return ni && !extSet[ni];
+    });
+    if (remaining.length === 0) {
+      APP_STATE._opdTidakNihil = true;
+      APP_STATE._opdTidakDiperpanjangRows = [];
+      renderOpdTidakDiperpanjangList();
+      refreshOpdUsulanStepCards();
+      Swal.fire({
+        icon: 'success',
+        title: 'Semua ASN Aktif Diperpanjang',
+        text: 'Seluruh ASN aktif di naungan OPD sudah masuk daftar diperpanjang. Status otomatis ditandai Nihil.'
+      });
+      return;
+    }
+
+    APP_STATE._opdTidakNihil = false;
+    if (!Array.isArray(APP_STATE._opdTidakDiperpanjangRows)) {
+      APP_STATE._opdTidakDiperpanjangRows = [];
+    }
+    var existingMap = {};
+    APP_STATE._opdTidakDiperpanjangRows.forEach(function (r) {
+      var ni = String((r && r.niPppk) || '').replace(/\s+/g, '').trim();
+      if (ni) existingMap[ni] = true;
+    });
+    var added = 0;
+    remaining.forEach(function (m) {
+      var ni = String(m.NI_PPPK || '').trim();
+      if (!existingMap[ni]) {
+        APP_STATE._opdTidakDiperpanjangRows.push({
+          niPppk: ni,
+          nama: String(m.Nama || '').trim(),
+          unitKerja: String(m.Unit_Kerja || '').trim(),
+          alasan: '',
+          keterangan: ''
+        });
+        existingMap[ni] = true;
+        added++;
+      }
+    });
+    renderOpdTidakDiperpanjangList();
+    refreshOpdUsulanStepCards();
+    Swal.fire({
+      icon: 'info',
+      title: added > 0 ? (added + ' ASN Ditambahkan') : 'Tidak Ada Sisa Baru',
+      text: added > 0
+        ? 'Mohon lengkapi Alasan dan Keterangan untuk setiap pegawai yang tidak diperpanjang.'
+        : 'Seluruh sisa ASN aktif sudah ada dalam Daftar Tidak Diperpanjang.'
+    });
+  }
+
+  function renderOpdTidakDiperpanjangList() {
+    var cb = document.getElementById('opd-tidak-nihil-cb');
+    var noteEl = document.getElementById('opd-tidak-nihil-note');
+    var wrapEl = document.getElementById('opd-tidak-list-wrap');
+    var tbody = document.getElementById('opd-tidak-list-body');
+    var addBtn = document.getElementById('btn-opd-tidak-add');
+    var autoBtn = document.getElementById('btn-opd-tidak-autofill');
+    var isNihil = Boolean(APP_STATE._opdTidakNihil);
+
+    if (cb) cb.checked = isNihil;
+    if (noteEl) {
+      if (isNihil) noteEl.classList.remove('hidden');
+      else noteEl.classList.add('hidden');
+    }
+    if (wrapEl) {
+      if (isNihil) wrapEl.classList.add('hidden');
+      else wrapEl.classList.remove('hidden');
+    }
+    if (addBtn) addBtn.disabled = isNihil;
+    if (autoBtn) autoBtn.disabled = isNihil;
+
+    if (isNihil) {
+      updateOpdTidakOverlapBanner_([]);
+      return;
+    }
+    if (!tbody) return;
+
+    var rows = Array.isArray(APP_STATE._opdTidakDiperpanjangRows) ? APP_STATE._opdTidakDiperpanjangRows : [];
+    if (rows.length === 0) {
+      updateOpdTidakOverlapBanner_([]);
+      tbody.innerHTML = '<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500">Belum ada pegawai ditambahkan. Klik <strong>+ Tambah Pegawai</strong> / <strong>Isi Otomatis Sisa ASN Aktif</strong>, atau centang <strong>Nihil</strong> bila semua diperpanjang.</td></tr>';
+      return;
+    }
+
+    var textareaEl = document.getElementById('opd-nip-textarea');
+    var extNis = parseGasOpdNipList(textareaEl ? textareaEl.value : '');
+    var extSet = {};
+    extNis.forEach(function (n) { extSet[n] = true; });
+    var seenSet = {};
+    rows.forEach(function (r) {
+      var ni = String((r && r.niPppk) || '').replace(/\s+/g, '').trim();
+      if (ni) seenSet[ni] = (seenSet[ni] || 0) + 1;
+    });
+    var maps = getOpdMasterLookupMaps_();
+    var overlaps = [];
+
+    tbody.innerHTML = rows.map(function (r, idx) {
+      var v = getOpdTidakRowValidation_(r, extSet, seenSet, maps);
+      if (v.overlap) overlaps.push(String((r && r.niPppk) || '').trim());
+      var alasanVal = String((r && r.alasan) || '').trim();
+      var hasPresetMatch = OPD_TIDAK_ALASAN_OPTIONS.indexOf(alasanVal) !== -1;
+      var selectOpts = '<option value="">-- Pilih Alasan * --</option>' +
+        OPD_TIDAK_ALASAN_OPTIONS.map(function (opt) {
+          return '<option value="' + escapeHtml(opt) + '"' + (alasanVal === opt ? ' selected' : '') + '>' + escapeHtml(opt) + '</option>';
+        }).join('') +
+        (alasanVal && !hasPresetMatch ? ('<option value="' + escapeHtml(alasanVal) + '" selected>' + escapeHtml(alasanVal) + '</option>') : '');
+      return (
+        '<tr class="align-top hover:bg-slate-50/70">' +
+          '<td class="py-2 px-2.5 text-slate-500 font-mono">' + (idx + 1) + '</td>' +
+          '<td class="py-2 px-2.5">' +
+            '<input type="text" list="opd-tidak-master-datalist" value="' + escapeHtml(r.niPppk || '') + '" oninput="updateOpdTidakDiperpanjangField(' + idx + ', \'niPppk\', this.value)" placeholder="18 digit NI PPPK..." class="w-full px-2 py-1.5 border border-slate-300 rounded font-mono text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]" />' +
+            '<div id="opd-tidak-row-info-' + idx + '" class="text-[10px] mt-1 ' + v.cls + '">' + escapeHtml(v.note) + '</div>' +
+          '</td>' +
+          '<td class="py-2 px-2.5">' +
+            '<select onchange="updateOpdTidakDiperpanjangField(' + idx + ', \'alasan\', this.value)" class="w-full px-2 py-1.5 border border-slate-300 rounded text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]">' +
+              selectOpts +
+            '</select>' +
+          '</td>' +
+          '<td class="py-2 px-2.5">' +
+            '<textarea rows="2" oninput="updateOpdTidakDiperpanjangField(' + idx + ', \'keterangan\', this.value)" placeholder="Jelaskan dasar / nomor surat / detail alasan tidak diperpanjang..." class="w-full px-2 py-1.5 border border-slate-300 rounded text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]">' + escapeHtml(r.keterangan || '') + '</textarea>' +
+          '</td>' +
+          '<td class="py-2 px-2.5 text-right">' +
+            '<button type="button" onclick="removeOpdTidakDiperpanjangRow(' + idx + ')" class="px-2 py-1 rounded border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-[11px]">Hapus</button>' +
+          '</td>' +
+        '</tr>'
+      );
+    }).join('');
+    updateOpdTidakOverlapBanner_(overlaps);
+  }
+
+  function showOpdTidakDiperpanjangDetailModal(idUsulanOpd) {
+    var rows = (APP_STATE.adminData && APP_STATE.adminData.usulanOpdList) || [];
+    var target = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i].ID_Usulan_OPD || '').trim() === String(idUsulanOpd || '').trim()) {
+        target = rows[i];
+        break;
+      }
+    }
+    if (!target) return;
+    var list = parseOpdTidakDiperpanjangList_(target.Daftar_Tidak_Diperpanjang_JSON);
+    var status = String(target.Status_Tidak_Diperpanjang || '').trim().toUpperCase();
+    var unitLabel = escapeHtml(target.Unit_Kerja_Binaan || target.Nama_OPD || '-');
+    var periodeLabel = escapeHtml(target.Periode_Usul || '-');
+
+    var bodyHtml = '';
+    if (status === 'NIHIL' || list.length === 0) {
+      bodyHtml = '<div class="text-left text-xs p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">' +
+        (status === 'NIHIL'
+          ? 'OPD menyatakan <strong>Nihil</strong> (seluruh PPPK naungan diusulkan diperpanjang).'
+          : 'Belum ada data Daftar yang Tidak Diperpanjang yang tersimpan pada usulan ini.') +
+      '</div>';
+    } else {
+      bodyHtml = '<div class="text-left overflow-x-auto max-h-80 border border-slate-200 rounded-lg">' +
+        '<table class="w-full text-left border-collapse text-[11px]">' +
+          '<thead class="bg-slate-100 border-b border-slate-200 text-slate-700 sticky top-0">' +
+            '<tr>' +
+              '<th class="py-2 px-2.5 font-bold">#</th>' +
+              '<th class="py-2 px-2.5 font-bold">NI PPPK &amp; Nama</th>' +
+              '<th class="py-2 px-2.5 font-bold">Alasan</th>' +
+              '<th class="py-2 px-2.5 font-bold">Keterangan</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody class="divide-y divide-slate-100">' +
+            list.map(function (it, idx) {
+              return '<tr>' +
+                '<td class="py-2 px-2.5 text-slate-500 font-mono align-top">' + (idx + 1) + '</td>' +
+                '<td class="py-2 px-2.5 align-top">' +
+                  '<div class="font-semibold text-slate-900">' + escapeHtml(it.nama || '-') + '</div>' +
+                  '<div class="font-mono text-[10px] text-slate-500">' + escapeHtml(it.niPppk || '-') + '</div>' +
+                  (it.unitKerja ? '<div class="text-[10px] text-slate-500">' + escapeHtml(it.unitKerja) + '</div>' : '') +
+                '</td>' +
+                '<td class="py-2 px-2.5 align-top font-semibold text-rose-800">' + escapeHtml(it.alasan || '-') + '</td>' +
+                '<td class="py-2 px-2.5 align-top text-slate-700 whitespace-pre-wrap">' + escapeHtml(it.keterangan || '-') + '</td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</div>';
+    }
+
+    Swal.fire({
+      title: 'Daftar Tidak Diperpanjang',
+      html: '<div class="text-left text-xs text-slate-600 mb-3">OPD: <strong>' + unitLabel + '</strong> &middot; Periode: <span class="font-mono font-semibold">' + periodeLabel + '</span></div>' + bodyHtml,
+      width: '760px',
+      confirmButtonText: 'Tutup',
+      confirmButtonColor: '#13293D'
+    });
   }
 
   function downloadSavedOpdUsulanDoc(kind) {
@@ -10938,6 +11420,24 @@
         ? (validCount + ' NIP siap diusulkan' + (invalidCount > 0 ? (' (' + invalidCount + ' bermasalah)') : ''))
         : 'Belum ada NIP diinput (Wajib)';
     }
+
+    var tCard = document.getElementById('opd-step-card-tidak');
+    var tStat = document.getElementById('opd-step-status-tidak');
+    if (tCard && tStat) {
+      var extArr = parseGasOpdNipList((document.getElementById('opd-nip-textarea') || {}).value);
+      var td = getOpdTidakSummaryState_(extArr);
+      tCard.className = td.ok ? 'p-3.5 rounded-lg border border-emerald-200 bg-emerald-50/70' : 'p-3.5 rounded-lg border border-amber-200 bg-amber-50/70';
+      tStat.className = td.ok ? 'text-[11px] text-emerald-800 mt-0.5 font-semibold' : 'text-[11px] text-amber-800 mt-0.5';
+      if (td.status === 'NIHIL') {
+        tStat.textContent = 'Nihil (semua diperpanjang)';
+      } else if (td.total === 0) {
+        tStat.textContent = 'Belum diisi / konfirmasi (Wajib)';
+      } else if (td.ok) {
+        tStat.textContent = td.valid + ' pegawai lengkap';
+      } else {
+        tStat.textContent = td.valid + '/' + td.total + ' lengkap (' + td.invalid + ' belum valid)';
+      }
+    }
   }
 
   function onOpdNipTextareaInput() {
@@ -10988,6 +11488,7 @@
     }
 
     renderOpdMasterCandidatesList();
+    refreshOpdTidakRowHints_();
     refreshOpdUsulanStepCards({ validCount: validCount, invalidCount: invalidCount });
   }
 
@@ -11020,6 +11521,35 @@
       return;
     }
 
+    var tdState = getOpdTidakSummaryState_(nis);
+    if (tdState.status === '') {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Daftar Tidak Diperpanjang Wajib Diisi',
+        text: 'Tambahkan pegawai yang tidak diperpanjang beserta alasan dan keterangannya, atau centang "Nihil" bila seluruh PPPK diperpanjang.'
+      });
+      return;
+    }
+    if (tdState.status === 'ADA' && !tdState.ok) {
+      var errMsg = tdState.overlaps.length > 0
+        ? ('Terdapat NI PPPK yang masuk kedua daftar sekaligus: ' + tdState.overlaps.join(', ') + '.')
+        : 'Pastikan setiap baris Daftar Tidak Diperpanjang memiliki NI PPPK valid (sesuai naungan OPD), Alasan, dan Keterangan lengkap tanpa duplikasi.';
+      Swal.fire({ icon: 'warning', title: 'Daftar Tidak Diperpanjang Belum Lengkap', text: errMsg });
+      return;
+    }
+
+    var payloadTidakList = tdState.status === 'NIHIL'
+      ? []
+      : (APP_STATE._opdTidakDiperpanjangRows || []).map(function (r) {
+          return {
+            niPppk: String((r && r.niPppk) || '').replace(/\s+/g, '').trim(),
+            nama: String((r && r.nama) || '').trim(),
+            unitKerja: String((r && r.unitKerja) || '').trim(),
+            alasan: String((r && r.alasan) || '').trim(),
+            keterangan: String((r && r.keterangan) || '').trim()
+          };
+        });
+
     showLoading('Mengunggah Pengantar, SPTJM & menyinkronkan daftar NIP...');
     var pPromise = pFile
       ? readFileAsBase64(pFile).then(function (b64) { return { fileName: pFile.name, mimeType: pFile.type || 'application/pdf', base64Data: b64 }; })
@@ -11034,15 +11564,21 @@
           periodeId: periodeId,
           pengantarFile: filesRes[0],
           sptjmFile: filesRes[1],
-          daftarNipPppk: nis.join(', ')
+          daftarNipPppk: nis.join(', '),
+          statusTidakDiperpanjang: tdState.status,
+          daftarTidakDiperpanjang: payloadTidakList
         }], { retries: 1 });
       })
       .then(function (res) {
+        APP_STATE._opdTidakLoadedKey = null;
         APP_STATE.activeAdminTab = 'dashboard-lengkap';
+        var tdInfoText = (res.statusTidakDiperpanjang === 'NIHIL')
+          ? 'Daftar tidak diperpanjang: Nihil.'
+          : ('Daftar tidak diperpanjang: ' + (res.tidakDiperpanjangCount || payloadTidakList.length) + ' pegawai.');
         Swal.fire({
           icon: 'success',
           title: 'Usulan Awal OPD Terkirim ke Admin BKPSDM',
-          text: (res.nisCount || nis.length) + ' NIP PPPK disinkronkan. Usulan otomatis masuk ke Admin BKPSDM untuk dibuka periode usul, dan tampilan verifikasi sekarang terbuka.',
+          text: (res.nisCount || nis.length) + ' NIP PPPK diperpanjang disinkronkan. ' + tdInfoText + ' Usulan otomatis masuk ke Admin BKPSDM untuk dibuka periode usul, dan tampilan verifikasi sekarang terbuka.',
           confirmButtonColor: '#13293D'
         });
         loadAdminDashboard(periodeId, true, { skipStatic: true });
@@ -11170,13 +11706,27 @@
           '<button type="button" onclick="handleDeleteOpdUsulanGas(\'' + escapeHtml(row.ID_Usulan_OPD) + '\')" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-[11px]">Hapus</button>'
         );
 
+        var tdStatus = String(row.Status_Tidak_Diperpanjang || '').trim().toUpperCase();
+        var tdList = parseOpdTidakDiperpanjangList_(row.Daftar_Tidak_Diperpanjang_JSON);
+        var tdBadgeHtml = '';
+        if (tdStatus === 'NIHIL') {
+          tdBadgeHtml = '<div class="mt-1"><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-semibold">Tidak Diperpanjang: Nihil</span></div>';
+        } else if (tdList.length > 0) {
+          tdBadgeHtml = '<div class="mt-1 flex flex-wrap items-center gap-1">' +
+            '<span class="inline-block px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-semibold">Tidak Diperpanjang: ' + tdList.length + '</span>' +
+            '<button type="button" onclick="showOpdTidakDiperpanjangDetailModal(\'' + escapeHtml(row.ID_Usulan_OPD) + '\')" class="text-[10px] font-semibold text-[#13293D] hover:underline">Lihat Detail</button>' +
+          '</div>';
+        } else {
+          tdBadgeHtml = '<div class="mt-1 text-[10px] text-slate-400">Tidak Diperpanjang: -</div>';
+        }
+
         return (
           '<tr>' +
             '<td class="py-2.5 px-3"><div class="font-semibold text-slate-900">' + escapeHtml(row.Unit_Kerja_Binaan || row.Nama_OPD || '-') + '</div><div class="text-[11px] text-slate-500 font-mono">' + escapeHtml(row.Username_OPD || '-') + '</div></td>' +
             '<td class="py-2.5 px-3 font-mono font-semibold text-slate-700">' + escapeHtml(row.Periode_Usul || '-') + '</td>' +
             '<td class="py-2.5 px-3">' + pengantarHtml + '</td>' +
             '<td class="py-2.5 px-3">' + sptjmHtml + '</td>' +
-            '<td class="py-2.5 px-3"><div class="font-semibold text-slate-900">' + nis.length + ' NIP</div><div class="text-[10px] font-mono text-slate-500 truncate max-w-[180px]" title="' + escapeHtml(nis.join(', ')) + '">' + escapeHtml(nis.slice(0, 3).join(', ') + (nis.length > 3 ? '...' : '')) + '</div></td>' +
+            '<td class="py-2.5 px-3"><div class="font-semibold text-slate-900">' + nis.length + ' NIP</div><div class="text-[10px] font-mono text-slate-500 truncate max-w-[180px]" title="' + escapeHtml(nis.join(', ')) + '">' + escapeHtml(nis.slice(0, 3).join(', ') + (nis.length > 3 ? '...' : '')) + '</div>' + tdBadgeHtml + '</td>' +
             '<td class="py-2.5 px-3">' + statusBadgeHtml + '<div class="text-[10px] text-slate-500 font-mono mt-0.5">' + escapeHtml(row.Dikirim_BKPSDM_At || row.Updated_At || row.Submitted_At || '-') + '</div></td>' +
             '<td class="py-2.5 px-3 text-right"><div class="inline-flex flex-wrap items-center justify-end gap-1.5">' + actionButtons.join('') + '</div></td>' +
           '</tr>'
