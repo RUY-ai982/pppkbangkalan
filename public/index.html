@@ -2271,6 +2271,14 @@
             <button type="button" onclick="exportGasPkSelesaiReport('pdf')" class="px-3 py-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 whitespace-nowrap">
               PDF PK Selesai
             </button>
+            <div id="pks-superadmin-actions" class="hidden inline-flex flex-wrap items-center gap-2 pl-2 border-l border-slate-200">
+              <button type="button" onclick="handleBulkResetPkSelesaiGas()" class="px-3 py-2 text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-lg hover:bg-amber-100 whitespace-nowrap">
+                Reset PK Terfilter
+              </button>
+              <button type="button" onclick="handleBulkDeletePkSelesaiGas()" class="px-3 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg whitespace-nowrap">
+                Hapus Terfilter
+              </button>
+            </div>
           </div>
         </div>
 
@@ -2323,6 +2331,7 @@
                   <th class="py-3 px-4">Dokumen Ber-e-Meterai (Asli)</th>
                   <th class="py-3 px-4">Cetak Asli Sesuai Template</th>
                   <th class="py-3 px-4 text-right">Berkas PK Jadi (e-Meterai / TTE)</th>
+                  <th id="pks-th-super-actions" class="hidden py-3 px-4 text-right whitespace-nowrap">Aksi SuperAdmin</th>
                 </tr>
               </thead>
               <tbody id="pks-main-tbody" class="divide-y divide-slate-200"></tbody>
@@ -7400,6 +7409,11 @@
     APP_STATE.dashLengkapFiltered = [];
     APP_STATE.parsedAdminUserRecords = [];
     APP_STATE._rawDlCache = null;
+    APP_STATE._pksLastFiltered = [];
+    ['pks-superadmin-actions', 'pks-th-super-actions'].forEach(function (pkElId) {
+      var pkEl = document.getElementById(pkElId);
+      if (pkEl) pkEl.classList.add('hidden');
+    });
     APP_STATE.activeBpfChapter = 'ALL';
     APP_STATE.showPppkWelcomeQuote = false;
     if (APP_STATE.opdVerifTickerId && !APP_STATE.publicOpdVerifAvail) {
@@ -19501,11 +19515,18 @@
     });
 
     var isDashboardOnly = data.session && data.session.role === 'Dashboard';
+    var isSuperAdmin = Boolean(data.session && data.session.role === 'SuperAdmin');
+    var superActionsWrap = document.getElementById('pks-superadmin-actions');
+    var superTh = document.getElementById('pks-th-super-actions');
+    if (superActionsWrap) superActionsWrap.classList.toggle('hidden', !isSuperAdmin);
+    if (superTh) superTh.classList.toggle('hidden', !isSuperAdmin);
+    APP_STATE._pksLastFiltered = filtered;
+
     var tbody = document.getElementById('pks-main-tbody');
     var meta = paginateGasItems('pksMain', filtered);
     if (tbody) {
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">Belum ada dokumen PK selesai pada filter ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="' + (isSuperAdmin ? '8' : '7') + '" class="py-8 text-center text-slate-500">Belum ada dokumen PK selesai pada filter ini.</td></tr>';
       } else {
         tbody.innerHTML = meta.items.map(function (x) {
           var u = x.user;
@@ -19540,6 +19561,23 @@
             finishedButtons.push('<span class="text-teal-700 font-semibold">Dokumen TTE Tersedia</span>');
           }
 
+          var superCell = '';
+          if (isSuperAdmin) {
+            var safeNiAttr = escapeHtml(String(u.NI_PPPK || '')).replace(/'/g, '&#39;');
+            var hasAnyPkFile = Boolean(u.Link_PK_Final || u.Link_Drive_Kontrak_Kerja || u.Link_Dokumen_TTE || u.Nama_File_Kontrak || u.Nama_Dokumen_TTE);
+            superCell =
+              '<td class="py-3 px-4 text-right whitespace-nowrap">' +
+                '<div class="inline-flex flex-wrap justify-end gap-1.5">' +
+                  '<button type="button" onclick="handleResetPkSelesaiItem(\'' + safeNiAttr + '\')" ' +
+                    'class="px-2.5 py-1 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-[11px]' + (hasAnyPkFile ? '' : ' opacity-60') + '" ' +
+                    'title="Hapus file PK e-Meterai &amp; Hasil TTE agar dapat diunggah ulang (data nominasi &amp; dokumen tetap aman)">Reset PK</button>' +
+                  '<button type="button" onclick="handleDeletePkSelesaiItem(\'' + safeNiAttr + '\')" ' +
+                    'class="px-2.5 py-1 rounded border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-[11px]" ' +
+                    'title="Hapus baris nominasi pegawai beserta dokumen transaksi (Master PPPK tetap aman)">Hapus</button>' +
+                '</div>' +
+              '</td>';
+          }
+
           return (
             '<tr class="hover:bg-slate-50/70 align-top">' +
               '<td class="py-3 px-4"><div class="font-semibold text-slate-900">' + escapeHtml(u.Nama) + '</div><div class="font-mono text-[11px] text-slate-500">' + escapeHtml(u.NI_PPPK) + '</div></td>' +
@@ -19549,12 +19587,192 @@
               '<td class="py-3 px-4 whitespace-nowrap">' + kontrakDriveCell + '</td>' +
               '<td class="py-3 px-4">' + templateButtons + '</td>' +
               '<td class="py-3 px-4 text-right whitespace-nowrap"><div class="inline-flex flex-wrap justify-end gap-1.5">' + (finishedButtons.length ? finishedButtons.join('') : '<span class="text-slate-400">Belum diunggah</span>') + '</div></td>' +
+              superCell +
             '</tr>'
           );
         }).join('');
       }
       renderGasPaginationBar('pag-pks-main', 'pksMain', meta, 'renderAdminPkSelesaiSection', false);
     }
+  }
+
+  function findGasPkSelesaiUserByNi_(niPppk) {
+    var cleanNi = String(niPppk || '').replace(/\s+/g, '').trim();
+    var list = APP_STATE._pksLastFiltered || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].user && String(list[i].user.NI_PPPK || '').replace(/\s+/g, '').trim() === cleanNi) {
+        return list[i].user;
+      }
+    }
+    var all = (APP_STATE.adminData && APP_STATE.adminData.pppkList) ? APP_STATE.adminData.pppkList : [];
+    for (var j = 0; j < all.length; j++) {
+      if (all[j] && all[j].user && String(all[j].user.NI_PPPK || '').replace(/\s+/g, '').trim() === cleanNi) {
+        return all[j].user;
+      }
+    }
+    return null;
+  }
+
+  function handleResetPkSelesaiItem(niPppk) {
+    if (!APP_STATE.adminData || !APP_STATE.adminData.session || APP_STATE.adminData.session.role !== 'SuperAdmin') {
+      Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Fitur Reset PK Selesai hanya tersedia untuk SuperAdmin.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    var user = findGasPkSelesaiUserByNi_(niPppk);
+    var labelNama = (user && user.Nama) ? user.Nama : String(niPppk || '');
+    var activePer = (APP_STATE.adminData && APP_STATE.adminData.activePeriodeId) ? APP_STATE.adminData.activePeriodeId : 'ALL';
+    Swal.fire({
+      icon: 'warning',
+      title: 'Reset Berkas PK Selesai?',
+      html: 'Seluruh berkas <strong>PK e-Meterai</strong> dan <strong>Hasil TTE Diskominfo</strong> milik <strong>' + escapeHtml(labelNama) + '</strong> (<span class="font-mono">' + escapeHtml(String(niPppk || '')) + '</span>) akan dikosongkan dan dipindahkan ke Sampah Google Drive.<br><br><span class="text-xs text-slate-600">Data nominasi, dokumen pemberkasan, Nomor PK, dan Status Kelayakan tetap aman.</span>',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, Reset PK',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#b45309'
+    }).then(function (r) {
+      if (!r.isConfirmed) return;
+      showLoading('Mereset berkas PK e-Meterai & Hasil TTE...');
+      gasCall('resetPkSelesaiItem', [APP_STATE.token, niPppk, activePer], { retries: 1 })
+        .then(function (res) {
+          APP_STATE._rawDlCache = null;
+          Swal.fire({
+            icon: 'success',
+            title: 'Berkas PK Berhasil Direset',
+            text: 'Berkas PK milik ' + ((res && res.nama) || labelNama) + ' sudah dibersihkan (' + ((res && res.trashedFilesCount) || 0) + ' file Drive dipindahkan ke Sampah).',
+            confirmButtonColor: '#13293D'
+          });
+          loadAdminDashboard(activePer, true);
+        })
+        .catch(showError);
+    });
+  }
+
+  function handleDeletePkSelesaiItem(niPppk) {
+    if (!APP_STATE.adminData || !APP_STATE.adminData.session || APP_STATE.adminData.session.role !== 'SuperAdmin') {
+      Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Fitur Hapus PK Selesai hanya tersedia untuk SuperAdmin.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    var user = findGasPkSelesaiUserByNi_(niPppk);
+    var labelNama = (user && user.Nama) ? user.Nama : String(niPppk || '');
+    var activePer = (APP_STATE.adminData && APP_STATE.adminData.activePeriodeId) ? APP_STATE.adminData.activePeriodeId : 'ALL';
+    Swal.fire({
+      icon: 'warning',
+      title: 'Hapus Data PK Selesai?',
+      html: 'Data nominasi <strong>' + escapeHtml(labelNama) + '</strong> (<span class="font-mono">' + escapeHtml(String(niPppk || '')) + '</span>) beserta berkas transaksi &amp; file PK/TTE terkait akan <strong>dihapus</strong>.<br><br><span class="text-xs text-slate-600">Data induk pada <strong>Master PPPK</strong> tetap aman tidak terhapus.</span>',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, Hapus',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#dc2626'
+    }).then(function (r) {
+      if (!r.isConfirmed) return;
+      showLoading('Menghapus data nominasi PK Selesai...');
+      gasCall('deletePkSelesaiItem', [APP_STATE.token, niPppk, activePer], { retries: 1 })
+        .then(function (res) {
+          APP_STATE._rawDlCache = null;
+          Swal.fire({
+            icon: 'success',
+            title: 'Data Berhasil Dihapus',
+            text: 'Data ' + ((res && res.nama) || labelNama) + ' dihapus (' + ((res && res.deletedDocsCount) || 0) + ' transaksi dokumen & ' + ((res && res.trashedFilesCount) || 0) + ' file Drive dibersihkan).',
+            confirmButtonColor: '#13293D'
+          });
+          loadAdminDashboard(activePer, true);
+        })
+        .catch(showError);
+    });
+  }
+
+  function handleBulkResetPkSelesaiGas() {
+    if (!APP_STATE.adminData || !APP_STATE.adminData.session || APP_STATE.adminData.session.role !== 'SuperAdmin') {
+      Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Fitur Reset PK Massal hanya tersedia untuk SuperAdmin.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    var list = APP_STATE._pksLastFiltered || [];
+    if (list.length === 0) {
+      Swal.fire({ icon: 'info', title: 'Tidak Ada Data', text: 'Tidak ada pegawai pada filter Download PK Selesai saat ini.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    var niList = list.map(function (x) { return x.user.NI_PPPK; }).filter(Boolean);
+    var activePer = (APP_STATE.adminData && APP_STATE.adminData.activePeriodeId) ? APP_STATE.adminData.activePeriodeId : 'ALL';
+    Swal.fire({
+      icon: 'warning',
+      title: 'Reset Massal ' + niList.length + ' PK Selesai?',
+      html: 'Seluruh berkas <strong>PK e-Meterai</strong> dan <strong>Hasil TTE</strong> pada <strong>' + niList.length + ' pegawai</strong> sesuai filter saat ini akan dikosongkan dan dipindahkan ke Sampah Drive.<br><br>Ketik <strong>RESET PK</strong> untuk konfirmasi:',
+      input: 'text',
+      inputPlaceholder: 'RESET PK',
+      showCancelButton: true,
+      confirmButtonText: 'Jalankan Reset Massal',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#b45309',
+      preConfirm: function (val) {
+        if (String(val || '').trim().toUpperCase() !== 'RESET PK') {
+          Swal.showValidationMessage('Ketik persis: RESET PK');
+          return false;
+        }
+        return true;
+      }
+    }).then(function (r) {
+      if (!r.isConfirmed) return;
+      showLoading('Mereset massal ' + niList.length + ' berkas PK Selesai...');
+      gasCall('bulkResetPkSelesaiItems', [APP_STATE.token, niList, activePer], { retries: 1 })
+        .then(function (res) {
+          APP_STATE._rawDlCache = null;
+          Swal.fire({
+            icon: 'success',
+            title: 'Reset Massal Selesai',
+            text: ((res && res.resetCount) || 0) + ' pegawai berhasil direset (' + ((res && res.trashedFilesCount) || 0) + ' file Drive dipindahkan ke Sampah).',
+            confirmButtonColor: '#13293D'
+          });
+          loadAdminDashboard(activePer, true);
+        })
+        .catch(showError);
+    });
+  }
+
+  function handleBulkDeletePkSelesaiGas() {
+    if (!APP_STATE.adminData || !APP_STATE.adminData.session || APP_STATE.adminData.session.role !== 'SuperAdmin') {
+      Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Fitur Hapus Massal PK Selesai hanya tersedia untuk SuperAdmin.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    var list = APP_STATE._pksLastFiltered || [];
+    if (list.length === 0) {
+      Swal.fire({ icon: 'info', title: 'Tidak Ada Data', text: 'Tidak ada pegawai pada filter Download PK Selesai saat ini.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    var niList = list.map(function (x) { return x.user.NI_PPPK; }).filter(Boolean);
+    var activePer = (APP_STATE.adminData && APP_STATE.adminData.activePeriodeId) ? APP_STATE.adminData.activePeriodeId : 'ALL';
+    Swal.fire({
+      icon: 'warning',
+      title: 'Hapus Massal ' + niList.length + ' Data PK Selesai?',
+      html: 'Sebanyak <strong>' + niList.length + ' baris nominasi</strong> pada filter saat ini beserta transaksi dokumen &amp; file PK/TTE terkait akan <strong>dihapus</strong>. Data induk <strong>Master PPPK</strong> tetap aman.<br><br>Ketik <strong>HAPUS PK</strong> untuk konfirmasi:',
+      input: 'text',
+      inputPlaceholder: 'HAPUS PK',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, Hapus Massal',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#dc2626',
+      preConfirm: function (val) {
+        if (String(val || '').trim().toUpperCase() !== 'HAPUS PK') {
+          Swal.showValidationMessage('Ketik persis: HAPUS PK');
+          return false;
+        }
+        return true;
+      }
+    }).then(function (r) {
+      if (!r.isConfirmed) return;
+      showLoading('Menghapus massal ' + niList.length + ' data PK Selesai...');
+      gasCall('bulkDeletePkSelesaiItems', [APP_STATE.token, niList, activePer], { retries: 1 })
+        .then(function (res) {
+          APP_STATE._rawDlCache = null;
+          Swal.fire({
+            icon: 'success',
+            title: 'Hapus Massal Selesai',
+            text: ((res && res.deletedCount) || 0) + ' pegawai dihapus (' + ((res && res.deletedDocsCount) || 0) + ' transaksi dokumen & ' + ((res && res.trashedFilesCount) || 0) + ' file Drive dibersihkan).',
+            confirmButtonColor: '#13293D'
+          });
+          loadAdminDashboard(activePer, true);
+        })
+        .catch(showError);
+    });
   }
 
   function handleDownloadDiskominfoBulkOpdZipGas() {
