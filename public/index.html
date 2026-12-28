@@ -25249,6 +25249,32 @@
     if (modal) modal.classList.add('hidden');
   }
 
+  function isPermissionDeniedCamError_(err) {
+    var name = (err && err.name) ? String(err.name) : '';
+    return name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError';
+  }
+
+  function acquireSwafotoMediaStream_(facingMode) {
+    var facing = facingMode === 'environment' ? 'environment' : 'user';
+    var attempts = [
+      { audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 960 } } },
+      { audio: false, video: { facingMode: facing } },
+      { audio: false, video: true }
+    ];
+    function tryAt(idx, lastErr) {
+      if (idx >= attempts.length) {
+        return Promise.reject(lastErr || new Error('Kamera live tidak dapat diaktifkan.'));
+      }
+      return navigator.mediaDevices.getUserMedia(attempts[idx]).catch(function (err) {
+        if (isPermissionDeniedCamError_(err)) {
+          return Promise.reject(err);
+        }
+        return tryAt(idx + 1, err);
+      });
+    }
+    return tryAt(0, null);
+  }
+
   function startPppkSwafotoLiveCamera() {
     stopPppkSwafotoStream();
     stopSwafotoExternalPolling();
@@ -25259,26 +25285,26 @@
     var capBtn = document.getElementById('swafoto-capture-btn');
     if (capBtn) capBtn.disabled = true;
 
+    if (typeof window !== 'undefined' && window.isSecureContext === false) {
+      var insecureEl = document.getElementById('swafoto-fallback-reason');
+      if (insecureEl) {
+        insecureEl.textContent = 'Kamera live hanya berjalan pada alamat HTTPS yang aman. Pastikan Anda membuka aplikasi lewat link https:// di Chrome/Safari, atau tekan "Buka Kamera Perangkat".';
+      }
+      setSwafotoModalMode('fallback', 'Alamat belum HTTPS. Gunakan kamera perangkat atau buka lewat HTTPS.', 'error');
+      return;
+    }
+
     var hasMedia = Boolean(navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     if (!hasMedia) {
       var reasonEl = document.getElementById('swafoto-fallback-reason');
       if (reasonEl) {
-        reasonEl.textContent = 'Browser atau iframe Google Apps Script pada perangkat ini tidak menyediakan akses kamera live (getUserMedia). Silakan tekan "Buka Kamera Perangkat" untuk memotret langsung.';
+        reasonEl.textContent = 'Browser, in-app browser (WhatsApp/Telegram), atau iframe saat ini tidak menyediakan akses kamera live (getUserMedia). Buka lewat Chrome/Safari langsung, atau tekan "Buka Kamera Perangkat".';
       }
       setSwafotoModalMode('fallback', 'Kamera live tidak tersedia. Gunakan tombol Buka Kamera Perangkat.', 'error');
       return;
     }
 
-    var constraints = {
-      audio: false,
-      video: {
-        facingMode: { ideal: _SWAFOTO_STATE.facingMode || 'user' },
-        width: { ideal: 1280 },
-        height: { ideal: 960 }
-      }
-    };
-
-    navigator.mediaDevices.getUserMedia(constraints)
+    acquireSwafotoMediaStream_(_SWAFOTO_STATE.facingMode || 'user')
       .then(function (stream) {
         var modal = document.getElementById('modal-swafoto-camera');
         if (!modal || modal.classList.contains('hidden')) {
@@ -25289,6 +25315,12 @@
         }
         _SWAFOTO_STATE.stream = stream;
         if (vid) {
+          vid.muted = true;
+          try {
+            vid.setAttribute('playsinline', '');
+            vid.setAttribute('muted', '');
+            vid.setAttribute('autoplay', '');
+          } catch (eAttr) {}
           vid.srcObject = stream;
           if (_SWAFOTO_STATE.facingMode === 'environment') {
             vid.classList.remove('-scale-x-100');
@@ -25319,13 +25351,20 @@
       })
       .catch(function (err) {
         var errName = (err && err.name) ? String(err.name) : '';
-        var msg = 'Akses kamera live ditolak atau dibatasi oleh browser/iframe Google Apps Script. Gunakan tombol "Buka Kamera Perangkat" untuk mengambil foto langsung dari kamera HP/perangkat.';
+        var msg = 'Akses kamera live dibatasi oleh browser atau perangkat. Gunakan tombol "Buka Kamera Perangkat" untuk mengambil foto langsung.';
         if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
-          msg = 'Tidak ditemukan perangkat kamera/webcam aktif. Anda tetap dapat menekan "Buka Kamera Perangkat" untuk melanjutkan.';
+          msg = 'Tidak ditemukan perangkat kamera/webcam aktif. Pastikan kamera terpasang atau gunakan tombol "Buka Kamera Perangkat".';
         } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
-          msg = 'Kamera sedang digunakan aplikasi lain. Tutup aplikasi kamera lain lalu coba ulang, atau gunakan tombol "Buka Kamera Perangkat".';
+          msg = 'Kamera sedang digunakan aplikasi lain (mis. Zoom/Meet/WhatsApp). Tutup aplikasi tersebut lalu coba ulang, atau gunakan "Buka Kamera Perangkat".';
+        } else if (errName === 'OverconstrainedError' || errName === 'ConstraintNotSatisfiedError') {
+          msg = 'Setelan kamera perangkat tidak sesuai. Gunakan tombol "Buka Kamera Perangkat" untuk memotret langsung.';
+        } else if (errName === 'SecurityError') {
+          msg = 'Akses kamera diblokir oleh kebijakan keamanan browser/iframe. Buka aplikasi langsung di tab Chrome/Safari (HTTPS) atau gunakan "Buka Kamera Perangkat".';
         } else if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
-          msg = 'Izin kamera belum diberikan atau dibatasi iframe (sering terjadi di iPhone/Safari). Klik "Buka Kamera Perangkat" di bawah untuk langsung memotret.';
+          msg = 'Izin kamera belum diberikan atau diblokir iframe (sering terjadi di iPhone/Safari & browser dalam WhatsApp). Aktifkan izin kamera pada ikon gembok address bar, atau klik "Buka Kamera Perangkat".';
+        }
+        if (errName) {
+          msg += ' (' + errName + ')';
         }
         var reasonEl2 = document.getElementById('swafoto-fallback-reason');
         if (reasonEl2) reasonEl2.textContent = msg;
