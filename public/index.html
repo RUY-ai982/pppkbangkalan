@@ -2888,10 +2888,20 @@
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1.5">
+                <label for="master-usulan-opd-periode-filter" class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">Periode Usul:</label>
+                <select
+                  id="master-usulan-opd-periode-filter"
+                  onchange="onChangeUsulanOpdPeriodeFilter('master-usulan-opd-periode-filter')"
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#13293D]/20 focus:border-[#13293D] max-w-[260px]"
+                >
+                  <option value="ALL">Semua Periode Usul</option>
+                </select>
+              </div>
               <button
                 id="btn-open-master-reset-opd-master"
                 type="button"
-                onclick="openMasterResetUsulanOpdModal()"
+                onclick="openMasterResetUsulanOpdModal(APP_STATE._usulanOpdPeriodeFilter || '')"
                 class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors whitespace-nowrap"
               >
                 Master Reset Usulan OPD
@@ -5255,10 +5265,20 @@
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1.5">
+                <label for="super-usulan-opd-periode-filter" class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">Periode Usul:</label>
+                <select
+                  id="super-usulan-opd-periode-filter"
+                  onchange="onChangeUsulanOpdPeriodeFilter('super-usulan-opd-periode-filter')"
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#13293D]/20 focus:border-[#13293D] max-w-[260px]"
+                >
+                  <option value="ALL">Semua Periode Usul</option>
+                </select>
+              </div>
               <button
                 id="btn-open-master-reset-opd-super"
                 type="button"
-                onclick="openMasterResetUsulanOpdModal()"
+                onclick="openMasterResetUsulanOpdModal(APP_STATE._usulanOpdPeriodeFilter || '')"
                 class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors whitespace-nowrap"
               >
                 Master Reset Usulan OPD
@@ -7410,6 +7430,7 @@
     APP_STATE.parsedAdminUserRecords = [];
     APP_STATE._rawDlCache = null;
     APP_STATE._pksLastFiltered = [];
+    APP_STATE._usulanOpdPeriodeFilter = 'ALL';
     ['pks-superadmin-actions', 'pks-th-super-actions'].forEach(function (pkElId) {
       var pkEl = document.getElementById(pkElId);
       if (pkEl) pkEl.classList.add('hidden');
@@ -11029,11 +11050,90 @@
       .catch(showError);
   }
 
+  function collectUsulanOpdPeriodeOptions_(data) {
+    var periodes = (data && Array.isArray(data.periodes)) ? data.periodes : [];
+    var list = (data && Array.isArray(data.usulanOpdList)) ? data.usulanOpdList : [];
+    var seen = {};
+    var opts = [];
+    for (var i = 0; i < periodes.length; i++) {
+      var p = periodes[i];
+      var pid = String((p && p.ID_Periode) || '').trim();
+      if (!pid || seen[pid]) continue;
+      seen[pid] = true;
+      var pNama = String((p && p.Nama_Periode) || '').trim();
+      var pAktif = String((p && p.Status_Aktif) || '').toLowerCase() === 'ya';
+      opts.push({
+        id: pid,
+        label: pNama ? (pNama + ' (' + pid + ')' + (pAktif ? ' • Aktif' : '')) : (pid + (pAktif ? ' • Aktif' : '')),
+        active: pAktif
+      });
+    }
+    for (var j = 0; j < list.length; j++) {
+      var rowPid = String((list[j] && list[j].Periode_Usul) || '').trim();
+      if (!rowPid || seen[rowPid]) continue;
+      seen[rowPid] = true;
+      opts.push({ id: rowPid, label: rowPid, active: false });
+    }
+    return opts;
+  }
+
+  function onChangeUsulanOpdPeriodeFilter(sourceId) {
+    var srcEl = document.getElementById(sourceId);
+    var val = srcEl ? String(srcEl.value || 'ALL').trim() : 'ALL';
+    APP_STATE._usulanOpdPeriodeFilter = val || 'ALL';
+    ['master-usulan-opd-periode-filter', 'super-usulan-opd-periode-filter'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.value !== APP_STATE._usulanOpdPeriodeFilter) {
+        el.value = APP_STATE._usulanOpdPeriodeFilter;
+      }
+    });
+    if (APP_STATE.adminData) {
+      renderSuperUsulanOpdSection(APP_STATE.adminData);
+    }
+  }
+
   function renderSuperUsulanOpdSection(data) {
     if (!data) return;
-    var list = data.usulanOpdList || [];
+    var allList = data.usulanOpdList || [];
+    var periodeOpts = collectUsulanOpdPeriodeOptions_(data);
+    var validOptMap = { ALL: true };
+    periodeOpts.forEach(function (o) { validOptMap[o.id] = true; });
+
+    var selectedPeriode = String(APP_STATE._usulanOpdPeriodeFilter || 'ALL').trim() || 'ALL';
+    if (!validOptMap[selectedPeriode]) selectedPeriode = 'ALL';
+    APP_STATE._usulanOpdPeriodeFilter = selectedPeriode;
+
+    var optsHtml = '<option value="ALL">Semua Periode Usul (' + allList.length + ')</option>' +
+      periodeOpts.map(function (o) {
+        var cnt = 0;
+        for (var ci = 0; ci < allList.length; ci++) {
+          if (String((allList[ci] && allList[ci].Periode_Usul) || '').trim() === o.id) cnt++;
+        }
+        return '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.label + ' [' + cnt + ']') + '</option>';
+      }).join('');
+
+    ['master-usulan-opd-periode-filter', 'super-usulan-opd-periode-filter'].forEach(function (selId) {
+      var selEl = document.getElementById(selId);
+      if (!selEl) return;
+      if (selEl._lastOptsHtml !== optsHtml) {
+        selEl.innerHTML = optsHtml;
+        selEl._lastOptsHtml = optsHtml;
+      }
+      selEl.value = selectedPeriode;
+    });
+
+    var list = selectedPeriode === 'ALL'
+      ? allList
+      : allList.filter(function (row) {
+          return String((row && row.Periode_Usul) || '').trim() === selectedPeriode;
+        });
+
+    var emptyMsg = selectedPeriode === 'ALL'
+      ? 'Belum ada Verifikator OPD yang mengirimkan Surat Pengantar Usul, SPTJM & daftar NIP.'
+      : ('Belum ada Usulan Awal OPD untuk Periode Usul "' + escapeHtml(selectedPeriode) + '".');
+
     var rowsHtml = list.length === 0
-      ? '<tr><td colspan="7" class="py-6 text-center text-slate-500">Belum ada Verifikator OPD yang mengirimkan Surat Pengantar Usul, SPTJM & daftar NIP.</td></tr>'
+      ? '<tr><td colspan="7" class="py-6 text-center text-slate-500">' + emptyMsg + '</td></tr>'
       : list.map(function (row) {
         var nis = parseGasOpdNipList(row.Daftar_NIP_PPPK || '');
         var isReset = row.Status_Onboarding === 'Belum Lengkap' || row.Status_Periode_BKPSDM === 'Direset BKPSDM';
@@ -11083,13 +11183,16 @@
         );
       }).join('');
 
+    var countLabel = selectedPeriode === 'ALL'
+      ? (allList.length + ' OPD')
+      : (list.length + ' / ' + allList.length + ' OPD');
     [
       { tbodyId: 'super-usulan-opd-tbody', countId: 'super-usulan-opd-count' },
       { tbodyId: 'master-usulan-opd-tbody', countId: 'master-usulan-opd-count' }
     ].forEach(function (target) {
       var tbody = document.getElementById(target.tbodyId);
       var cntEl = document.getElementById(target.countId);
-      if (cntEl) cntEl.textContent = list.length + ' OPD';
+      if (cntEl) cntEl.textContent = countLabel;
       if (tbody) tbody.innerHTML = rowsHtml;
     });
 
@@ -11103,23 +11206,62 @@
   }
 
   function handleOpenPeriodeFromOpdUsulanGas(idUsulanOpd) {
+    var data = APP_STATE.adminData || {};
+    var rows = data.usulanOpdList || [];
+    var targetRow = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i].ID_Usulan_OPD || '').trim() === String(idUsulanOpd || '').trim()) {
+        targetRow = rows[i];
+        break;
+      }
+    }
+    var defaultPid = (targetRow && targetRow.Periode_Usul) ? String(targetRow.Periode_Usul).trim() : '';
+    var opdLabel = (targetRow && (targetRow.Unit_Kerja_Binaan || targetRow.Nama_OPD)) ? (targetRow.Unit_Kerja_Binaan || targetRow.Nama_OPD) : 'OPD ini';
+    var periodeOpts = collectUsulanOpdPeriodeOptions_(data);
+    var selectOptionsHtml = periodeOpts.map(function (o) {
+      var selAttr = (o.id === defaultPid) ? ' selected="selected"' : '';
+      return '<option value="' + escapeHtml(o.id) + '"' + selAttr + '>' + escapeHtml(o.label) + '</option>';
+    }).join('');
+    var modalHtml =
+      '<div class="text-left text-xs text-slate-700 space-y-3">' +
+        '<p>Periode usul akan diaktifkan dan seluruh daftar NIP PPPK dari usulan <strong>' + escapeHtml(opdLabel) + '</strong> akan dimasukkan ke whitelist &amp; nominasi aktif.</p>' +
+        (periodeOpts.length > 0
+          ? '<div>' +
+              '<label for="swal-open-opd-periode-select" class="block font-semibold text-slate-800 mb-1">Pilih Periode Usul Tujuan</label>' +
+              '<select id="swal-open-opd-periode-select" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs font-semibold text-slate-900">' +
+                selectOptionsHtml +
+              '</select>' +
+            '</div>'
+          : '') +
+      '</div>';
+
     Swal.fire({
       icon: 'question',
       title: 'Buka Periode Usul untuk OPD Ini?',
-      text: 'Periode usul akan diaktifkan dan seluruh daftar NIP PPPK dari usulan OPD ini dipastikan masuk ke nominasi aktif.',
+      html: modalHtml,
       showCancelButton: true,
       confirmButtonText: 'Ya, Buka Periode',
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#059669'
+      confirmButtonColor: '#059669',
+      preConfirm: function () {
+        var selEl = document.getElementById('swal-open-opd-periode-select');
+        var chosen = selEl ? String(selEl.value || '').trim() : defaultPid;
+        if (!chosen) {
+          Swal.showValidationMessage('Pilih Periode Usul terlebih dahulu.');
+          return false;
+        }
+        return chosen;
+      }
     }).then(function (r) {
       if (!r.isConfirmed) return;
-      showLoading('Membuka periode usul untuk OPD...');
-      gasCall('openPeriodeFromOpdUsulan', [APP_STATE.token, idUsulanOpd], { retries: 1 })
+      var targetPeriodeId = r.value || defaultPid;
+      showLoading('Membuka periode usul ' + (targetPeriodeId || '') + ' untuk OPD...');
+      gasCall('openPeriodeFromOpdUsulan', [APP_STATE.token, idUsulanOpd, targetPeriodeId], { retries: 1 })
         .then(function (res) {
           Swal.fire({
             icon: 'success',
             title: 'Periode Usul Dibuka',
-            text: 'Periode ' + (res.periodeId || '') + ' aktif dan usulan OPD berstatus Periode Dibuka.',
+            text: 'Periode ' + (res.periodeId || targetPeriodeId || '') + ' aktif dan usulan OPD berstatus Periode Dibuka.',
             confirmButtonColor: '#13293D'
           });
           loadAdminDashboard((res && res.periodeId) || APP_STATE.adminData.activePeriodeId, true, { skipStatic: true });
