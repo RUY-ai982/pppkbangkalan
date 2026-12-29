@@ -5043,12 +5043,31 @@
               </label>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-semibold text-slate-600">Pratinjau Tampilan Banner:</div>
-              <div id="pt-live-preview" class="rounded-xl overflow-hidden border border-slate-200"></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-slate-800">Pratinjau Tampilan Portal</div>
+                  <div id="pt-sim-caption" class="text-[11px] text-slate-500">Menampilkan hasil sesuai pengaturan formulir saat ini.</div>
+                </div>
+                <div id="pt-sim-buttons" class="flex flex-wrap items-center gap-1">
+                  <button type="button" data-pt-sim="actual" onclick="setPortalThemePreviewSim('actual')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-[#13293D] text-white border-[#13293D]">Sesuai Pengaturan</button>
+                  <button type="button" data-pt-sim="menjelang_tahun_baru" onclick="setPortalThemePreviewSim('menjelang_tahun_baru')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">H-3 Tahun Baru</button>
+                  <button type="button" data-pt-sim="tahun_baru" onclick="setPortalThemePreviewSim('tahun_baru')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">Tahun Baru</button>
+                  <button type="button" data-pt-sim="ramadhan" onclick="setPortalThemePreviewSim('ramadhan')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">Ramadhan</button>
+                  <button type="button" data-pt-sim="idul_fitri" onclick="setPortalThemePreviewSim('idul_fitri')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">Idul Fitri</button>
+                  <button type="button" data-pt-sim="idul_adha" onclick="setPortalThemePreviewSim('idul_adha')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">Idul Adha</button>
+                  <button type="button" data-pt-sim="hut_ri" onclick="setPortalThemePreviewSim('hut_ri')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">HUT RI</button>
+                  <button type="button" data-pt-sim="hut_korpri" onclick="setPortalThemePreviewSim('hut_korpri')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">HUT Korpri</button>
+                  <button type="button" data-pt-sim="natal" onclick="setPortalThemePreviewSim('natal')" class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100">Natal</button>
+                </div>
+              </div>
+              <div id="pt-live-preview" class="rounded-xl overflow-hidden border border-slate-300/80 shadow-xs"></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-200">
+              <button id="btn-clear-portal-theme-preview" type="button" onclick="clearPortalThemeLivePreview()" class="hidden px-3.5 py-2 font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100">
+                Tutup Pratinjau Atas
+              </button>
               <button type="button" onclick="resetPortalThemeToDefault()" class="px-3.5 py-2 font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
                 Reset Default
               </button>
@@ -8069,6 +8088,7 @@
     var key = presetEl ? presetEl.value : 'default';
     var presets = getPortalThemePresetsMap();
     var p = presets[key] || presets.default;
+    APP_STATE.portalThemeSimId = 'actual';
 
     if (key === 'default') {
       if (modeEl) modeEl.value = 'off';
@@ -8082,47 +8102,171 @@
         if (pesanEl) pesanEl.value = p.pesan || '';
       }
     }
+    syncPortalThemeSimButtons('actual');
     renderPortalThemeAdminPreview();
+  }
+
+  function getPortalThemeSimMap(animasiVal) {
+    var now = new Date();
+    var y = now.getFullYear();
+    var ny = now.getMonth() === 0 ? y : y + 1;
+    var hutKe = Math.max(1, y - 1945);
+    var anim = animasiVal === 'Tidak' ? 'Tidak' : 'Ya';
+    return {
+      menjelang_tahun_baru: { dateLabel: 'Simulasi 29 Des ' + (ny - 1), preset: 'tahun_baru', palette: 'navy', badge: '3 Hari Lagi', judul: 'Menjelang Tahun Baru ' + ny, pesan: 'Terima kasih atas dedikasi dan pengabdian sepanjang ' + (ny - 1) + '. Mari sambut ' + ny + ' dengan semangat baru.', animasi: anim },
+      tahun_baru: { dateLabel: 'Simulasi 1 Jan ' + ny, preset: 'tahun_baru', palette: 'navy', badge: 'Tahun Baru ' + ny, judul: 'Selamat Tahun Baru ' + ny, pesan: 'Semoga tahun ini membawa semangat baru, kesehatan, dan keberkahan dalam pengabdian.', animasi: anim },
+      ramadhan: { dateLabel: 'Simulasi 1 Ramadhan', preset: 'ramadhan', palette: 'indigo', badge: 'Ramadhan Mubarak', judul: 'Marhaban ya Ramadhan', pesan: 'Selamat menunaikan ibadah puasa. Semoga penuh berkah, kelancaran, dan kedamaian.', animasi: anim },
+      idul_fitri: { dateLabel: 'Simulasi 1 Syawal', preset: 'idul_fitri', palette: 'emerald', badge: 'Idul Fitri', judul: 'Selamat Hari Raya Idul Fitri', pesan: 'Taqabbalallahu minna wa minkum. Mohon maaf lahir dan batin.', animasi: anim },
+      idul_adha: { dateLabel: 'Simulasi 10 Dzulhijjah', preset: 'idul_adha', palette: 'emerald', badge: 'Idul Adha', judul: 'Selamat Hari Raya Idul Adha', pesan: 'Semoga semangat keikhlasan, kebersamaan, dan kepedulian senantiasa menyertai kita semua.', animasi: anim },
+      hut_ri: { dateLabel: 'Simulasi 10 Agu ' + y, preset: 'kemerdekaan', palette: 'crimson', badge: '7 Hari Lagi', judul: 'Menjelang HUT ke-' + hutKe + ' Kemerdekaan RI', pesan: 'Semangat kemerdekaan, bersatu melayani masyarakat dengan sepenuh hati.', animasi: anim },
+      hut_korpri: { dateLabel: 'Simulasi 29 Nov ' + y, preset: 'hari_korpri', palette: 'navy', badge: 'HUT Korpri', judul: 'Selamat Hari Ulang Tahun Korpri', pesan: 'ASN BerAKHLAK, menjaga integritas, dan bangga melayani bangsa.', animasi: anim },
+      natal: { dateLabel: 'Simulasi 20 Des ' + y, preset: 'natal', palette: 'festive', badge: '5 Hari Lagi', judul: 'Menjelang Hari Natal ' + y, pesan: 'Semoga damai, sukacita, dan kehangatan menyertai seluruh pegawai dan keluarga.', animasi: anim }
+    };
+  }
+
+  function syncPortalThemeSimButtons(activeId) {
+    var wrap = document.getElementById('pt-sim-buttons');
+    if (!wrap || !wrap.querySelectorAll) return;
+    var btns = wrap.querySelectorAll('button[data-pt-sim]');
+    for (var i = 0; i < btns.length; i++) {
+      var idVal = btns[i].getAttribute('data-pt-sim');
+      if (idVal === activeId) {
+        btns[i].className = 'px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-[#13293D] text-white border-[#13293D]';
+      } else {
+        btns[i].className = 'px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+      }
+    }
+  }
+
+  function setPortalThemePreviewSim(simId) {
+    APP_STATE.portalThemeSimId = simId || 'actual';
+    syncPortalThemeSimButtons(APP_STATE.portalThemeSimId);
+    renderPortalThemeAdminPreview();
+  }
+
+  function resolvePortalThemePreviewEffective(cfg) {
+    var simId = APP_STATE.portalThemeSimId || 'actual';
+    if (simId !== 'actual') {
+      var simMap = getPortalThemeSimMap(cfg.animasi);
+      if (simMap[simId]) {
+        return { eff: simMap[simId], simDateLabel: simMap[simId].dateLabel };
+      }
+    }
+    return { eff: resolveEffectivePortalTheme(cfg, true), simDateLabel: '' };
   }
 
   function renderPortalThemeAdminPreview() {
     var box = document.getElementById('pt-live-preview');
     if (!box) return;
     var cfg = readPortalThemeFormValues();
-    var eff = resolveEffectivePortalTheme(cfg, true);
+    var resolved = resolvePortalThemePreviewEffective(cfg);
+    var eff = resolved.eff;
+    var captionEl = document.getElementById('pt-sim-caption');
+    if (captionEl) {
+      captionEl.textContent = resolved.simDateLabel
+        ? (resolved.simDateLabel + ' — tidak mengubah pengaturan tersimpan.')
+        : 'Menampilkan hasil sesuai pengaturan formulir saat ini.';
+    }
+    var surfaces = {
+      navy: { bg: '#f4f7fb', hb: '#bfdbfe' },
+      emerald: { bg: '#f2f9f6', hb: '#a7f3d0' },
+      crimson: { bg: '#fdf6f6', hb: '#fecaca' },
+      indigo: { bg: '#f4f5fb', hb: '#c7d2fe' },
+      amber: { bg: '#fcf9f2', hb: '#fde68a' },
+      festive: { bg: '#f3f8f5', hb: '#bbf7d0' }
+    };
+    var palette = eff && ['navy', 'emerald', 'crimson', 'indigo', 'amber', 'festive'].indexOf(eff.palette) !== -1 ? eff.palette : 'navy';
+    var surf = eff ? surfaces[palette] : { bg: '#f8fafc', hb: '#e2e8f0' };
+    var headerHtml =
+      '<div class="bg-white/95 px-4 py-2 flex items-center justify-between border-b" style="border-bottom-color:' + surf.hb + '">' +
+        '<div class="flex items-center gap-2 min-w-0">' +
+          '<span class="w-5 h-5 rounded bg-[#13293D] text-white text-[9px] font-bold flex items-center justify-center shrink-0">PK</span>' +
+          '<span class="text-[11px] font-bold text-[#13293D] truncate">Layanan Digital Perpanjangan Tanpa Tatap Muka</span>' +
+        '</div>' +
+        '<span class="text-[10px] font-semibold text-slate-500 shrink-0">' + (eff ? 'Nuansa Aktif' : 'Default Resmi') + '</span>' +
+      '</div>';
+    var footerHtml =
+      '<div class="px-4 py-3 flex items-center justify-between gap-3">' +
+        '<div class="flex items-center gap-2.5 min-w-0">' +
+          '<div class="h-2.5 w-24 rounded bg-slate-300/80"></div>' +
+          '<div class="h-2.5 w-36 rounded bg-slate-200/90 hidden sm:block"></div>' +
+        '</div>' +
+        '<div class="text-[10px] text-slate-500 whitespace-nowrap">Cetak dokumen resmi PK (F4) tetap putih bersih</div>' +
+      '</div>';
+
     if (!eff) {
       var msgEmpty = cfg.mode === 'auto'
-        ? 'Mode <strong>Otomatis Menjelang Momen</strong> aktif — saat ini sedang tidak memasuki jadwal momen khusus sehingga tampil sebagai Default Resmi.'
-        : 'Mode <strong>Default Resmi</strong> — banner ucapan tidak ditampilkan. Pilih <strong>Otomatis Menjelang Momen</strong> atau pilih nuansa manual untuk melihat pratinjau.';
-      box.innerHTML = '<div class="px-4 py-3 bg-slate-50 text-slate-500 text-xs">' + msgEmpty + '</div>';
+        ? 'Mode <strong>Otomatis Menjelang Momen</strong> aktif — saat ini sedang tidak memasuki jadwal momen khusus sehingga tampil sebagai Default Resmi. Klik tombol simulasi di atas untuk melihat tampilan tiap momen.'
+        : 'Mode <strong>Default Resmi</strong> — banner ucapan tidak ditampilkan. Klik tombol simulasi di atas untuk melihat contoh tampilan tiap momen.';
+      box.style.backgroundColor = surf.bg;
+      box.innerHTML = headerHtml + '<div class="px-4 py-3 bg-white/70 border-b border-slate-200 text-slate-500 text-xs">' + msgEmpty + '</div>' + footerHtml;
       return;
     }
-    var palette = ['navy', 'emerald', 'crimson', 'indigo', 'amber', 'festive'].indexOf(eff.palette) !== -1 ? eff.palette : 'navy';
+
     var animCls = eff.animasi === 'Tidak' ? '' : ' seasonal-animated';
+    box.style.backgroundColor = surf.bg;
     box.innerHTML =
+      headerHtml +
       '<div class="seasonal-banner-wrap seasonal-palette-' + escapeHtml(palette) + animCls + '">' +
         '<span class="seasonal-deco-dot w-1.5 h-1.5 top-2 left-[8%]"></span>' +
         '<span class="seasonal-deco-dot d2 w-2 h-2 bottom-2 left-[26%]"></span>' +
         '<span class="seasonal-deco-dot d3 w-1.5 h-1.5 top-2.5 right-[16%]"></span>' +
-        '<div class="relative z-10 px-4 py-2.5 flex items-center gap-3">' +
-          '<div class="w-9 h-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200 shrink-0">' + getPortalThemeIconSvg(eff.preset) + '</div>' +
-          '<div class="min-w-0">' +
-            '<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">' +
-              (eff.badge ? '<span class="text-[10px] font-semibold tracking-wide uppercase text-amber-200 bg-white/10 border border-white/20 px-1.5 py-0.5 rounded">' + escapeHtml(eff.badge) + '</span>' : '') +
-              '<span class="text-sm font-bold text-white leading-snug">' + escapeHtml(eff.judul || 'Ucapan Portal') + '</span>' +
+        '<span class="seasonal-deco-dot d4 w-2 h-2 bottom-2 right-[7%]"></span>' +
+        '<div class="relative z-10 px-4 py-2.5 flex items-center justify-between gap-3">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<div class="w-9 h-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200 shrink-0">' + getPortalThemeIconSvg(eff.preset) + '</div>' +
+            '<div class="min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">' +
+                (eff.badge ? '<span class="text-[10px] font-semibold tracking-wide uppercase text-amber-200 bg-white/10 border border-white/20 px-1.5 py-0.5 rounded">' + escapeHtml(eff.badge) + '</span>' : '') +
+                '<span class="text-sm font-bold text-white leading-snug">' + escapeHtml(eff.judul || 'Ucapan Portal') + '</span>' +
+              '</div>' +
+              (eff.pesan ? '<p class="text-xs text-white/90 leading-snug mt-0.5">' + escapeHtml(eff.pesan) + '</p>' : '') +
             '</div>' +
-            (eff.pesan ? '<p class="text-xs text-white/90 leading-snug mt-0.5">' + escapeHtml(eff.pesan) + '</p>' : '') +
           '</div>' +
+          '<span class="hidden sm:inline-block shrink-0 px-2 py-0.5 text-[10px] font-semibold text-white/80 bg-white/10 rounded">Tutup</span>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      footerHtml;
   }
 
   function previewPortalThemeLive() {
     var cfg = readPortalThemeFormValues();
-    applyPortalSeasonalTheme(cfg, true);
-    if (resolveEffectivePortalTheme(cfg, true)) {
+    var simId = APP_STATE.portalThemeSimId || 'actual';
+    var targetCfg = cfg;
+    if (simId !== 'actual') {
+      var simMap = getPortalThemeSimMap(cfg.animasi);
+      if (simMap[simId]) {
+        targetCfg = {
+          mode: 'manual',
+          aktif: 'Ya',
+          preset: simMap[simId].preset,
+          palette: simMap[simId].palette,
+          badge: simMap[simId].badge,
+          judul: simMap[simId].judul,
+          pesan: simMap[simId].pesan,
+          tanggalMulai: '',
+          tanggalSelesai: '',
+          animasi: simMap[simId].animasi
+        };
+      }
+    }
+    var savedRef = APP_STATE.portalTheme;
+    applyPortalSeasonalTheme(targetCfg, true);
+    APP_STATE.portalTheme = savedRef;
+    var clearBtn = document.getElementById('btn-clear-portal-theme-preview');
+    if (clearBtn) clearBtn.classList.remove('hidden');
+    if (resolveEffectivePortalTheme(targetCfg, true)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  }
+
+  function clearPortalThemeLivePreview() {
+    APP_STATE.portalThemeSimId = 'actual';
+    syncPortalThemeSimButtons('actual');
+    var clearBtn = document.getElementById('btn-clear-portal-theme-preview');
+    if (clearBtn) clearBtn.classList.add('hidden');
+    applyPortalSeasonalTheme(APP_STATE.portalTheme, false);
+    renderPortalThemeAdminPreview();
   }
 
   function resetPortalThemeToDefault() {
@@ -8144,6 +8288,10 @@
     if (mulaiEl) mulaiEl.value = '';
     if (selesaiEl) selesaiEl.value = '';
     if (animEl) animEl.checked = true;
+    APP_STATE.portalThemeSimId = 'actual';
+    syncPortalThemeSimButtons('actual');
+    var clearBtn = document.getElementById('btn-clear-portal-theme-preview');
+    if (clearBtn) clearBtn.classList.add('hidden');
     renderPortalThemeAdminPreview();
     applyPortalSeasonalTheme(readPortalThemeFormValues(), true);
   }
