@@ -7086,21 +7086,45 @@
     des: 11, desember: 11, dec: 11, december: 11
   };
 
+  function normalizeGasTmtPartsDay01(yy, mm1, dd) {
+    if (mm1 === 1 && dd >= 2 && dd <= 12) {
+      return { yy: yy, mm1: dd, dd: 1 };
+    }
+    return { yy: yy, mm1: mm1, dd: dd };
+  }
+
+  function normalizeGasTmtDateDay01(dt) {
+    if (!dt || !(dt instanceof Date || Object.prototype.toString.call(dt) === '[object Date]') || isNaN(dt.getTime())) {
+      return dt;
+    }
+    var yy = dt.getFullYear();
+    var mm1 = dt.getMonth() + 1;
+    var dd = dt.getDate();
+    var fixed = normalizeGasTmtPartsDay01(yy, mm1, dd);
+    if (fixed.mm1 === mm1 && fixed.dd === dd) return dt;
+    return new Date(fixed.yy, fixed.mm1 - 1, fixed.dd);
+  }
+
   function formatGasTmtDmy(raw) {
     if (raw === null || raw === undefined) return '-';
     var pad2 = function (n) { return n < 10 ? ('0' + n) : String(n); };
     if (raw instanceof Date || Object.prototype.toString.call(raw) === '[object Date]') {
       if (isNaN(raw.getTime())) return '-';
-      return pad2(raw.getDate()) + '-' + pad2(raw.getMonth() + 1) + '-' + String(raw.getFullYear());
+      var fpD = normalizeGasTmtPartsDay01(raw.getFullYear(), raw.getMonth() + 1, raw.getDate());
+      return pad2(fpD.dd) + '-' + pad2(fpD.mm1) + '-' + String(fpD.yy);
     }
     var s = String(raw).trim();
     if (!s || s === '-') return '-';
 
     var makeDmy = function (yy, mm0, dd) {
-      if (yy < 1950 || yy > 2100 || mm0 < 0 || mm0 > 11 || dd < 1 || dd > 31) return '';
-      var dt = new Date(yy, mm0, dd);
-      if (dt.getFullYear() !== yy || dt.getMonth() !== mm0 || dt.getDate() !== dd) return '';
-      return pad2(dd) + '-' + pad2(mm0 + 1) + '-' + String(yy);
+      var fixed = normalizeGasTmtPartsDay01(yy, mm0 + 1, dd);
+      var fyy = fixed.yy;
+      var fmm0 = fixed.mm1 - 1;
+      var fdd = fixed.dd;
+      if (fyy < 1950 || fyy > 2100 || fmm0 < 0 || fmm0 > 11 || fdd < 1 || fdd > 31) return '';
+      var dt = new Date(fyy, fmm0, fdd);
+      if (dt.getFullYear() !== fyy || dt.getMonth() !== fmm0 || dt.getDate() !== fdd) return '';
+      return pad2(fdd) + '-' + pad2(fmm0 + 1) + '-' + String(fyy);
     };
 
     var isoM = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[ T].*)?$/);
@@ -7128,7 +7152,8 @@
       var parsed = new Date(s);
       if (!isNaN(parsed.getTime())) {
         var wib = new Date(parsed.getTime() + 25200000);
-        return pad2(wib.getUTCDate()) + '-' + pad2(wib.getUTCMonth() + 1) + '-' + String(wib.getUTCFullYear());
+        var fpW = normalizeGasTmtPartsDay01(wib.getUTCFullYear(), wib.getUTCMonth() + 1, wib.getUTCDate());
+        return pad2(fpW.dd) + '-' + pad2(fpW.mm1) + '-' + String(fpW.yy);
       }
     }
 
@@ -14076,7 +14101,7 @@
     var tmtClean = (tmtRaw && tmtRaw !== '-') ? tmtRaw : '-';
 
     if (rangeParts.length >= 2) {
-      var r1 = parseGasIndoDatePK(rangeParts[0]);
+      var r1 = normalizeGasTmtDateDay01(parseGasIndoDatePK(rangeParts[0]));
       var r2 = parseGasIndoDatePK(rangeParts[1]);
       if (r1 && r2) {
         prevStart = r1;
@@ -14087,7 +14112,7 @@
       }
     }
     if (!prevStart) {
-      var pTmt = parseGasIndoDatePK(tmtRaw);
+      var pTmt = normalizeGasTmtDateDay01(parseGasIndoDatePK(tmtRaw));
       prevStart = pTmt || parseGasIndoDatePK(periodeObj && periodeObj.Tanggal_Buka);
       tmtClean = pTmt ? formatGasTmtDmy(pTmt) : ((tmtRaw && tmtRaw !== '-') ? formatGasTmtDmy(tmtRaw) : '-');
       prevMulai = prevStart ? formatGasIndoDatePK(prevStart) : ((tmtRaw && tmtRaw !== '-') ? tmtRaw : '-');
