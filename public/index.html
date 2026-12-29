@@ -463,15 +463,60 @@
     border-bottom-color: rgba(253, 224, 71, 0.5);
   }
 
+  @keyframes birthdaySparklePulse {
+    0%, 100% {
+      opacity: 0.25;
+      transform: translateY(0) scale(0.85);
+    }
+    50% {
+      opacity: 0.9;
+      transform: translateY(-4px) scale(1.15);
+    }
+  }
+
+  .birthday-banner-wrap {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(108deg, #1b2845 0%, #274060 46%, #0f5c4d 84%, #1e4b3e 100%);
+  }
+
+  .birthday-banner-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 28%, rgba(253, 224, 71, 0.14) 50%, transparent 72%);
+    background-size: 200% 100%;
+    animation: seasonalShimmerMove 8.5s ease-in-out infinite;
+  }
+
+  .birthday-sparkle {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: rgba(254, 240, 138, 0.85);
+    animation: birthdaySparklePulse 3.6s ease-in-out infinite;
+  }
+
+  .birthday-sparkle.s1 { width: 6px; height: 6px; top: 18%; left: 6%; animation-delay: 0s; }
+  .birthday-sparkle.s2 { width: 8px; height: 8px; bottom: 16%; left: 22%; animation-delay: 0.9s; }
+  .birthday-sparkle.s3 { width: 6px; height: 6px; top: 22%; right: 16%; animation-delay: 1.7s; }
+  .birthday-sparkle.s4 { width: 8px; height: 8px; bottom: 20%; right: 5%; animation-delay: 2.3s; }
+
   @media (prefers-reduced-motion: reduce) {
     .seasonal-banner-wrap.seasonal-animated::after,
-    .seasonal-banner-wrap.seasonal-animated .seasonal-deco-dot {
+    .seasonal-banner-wrap.seasonal-animated .seasonal-deco-dot,
+    .birthday-banner-wrap::after,
+    .birthday-sparkle {
       animation: none !important;
     }
   }
 
   @media print {
-    #portal-seasonal-banner {
+    #portal-seasonal-banner,
+    #pppk-birthday-banner,
+    #admin-birthday-banner,
+    .birthday-banner-wrap {
       display: none !important;
     }
     body[data-portal-palette] {
@@ -479,6 +524,7 @@
     }
   }
 </style>
+
 
 
 
@@ -855,6 +901,9 @@
 
     <!-- VIEW 2: PORTAL PENGGUNA PPPK -->
     <section id="view-pppk" class="hidden max-w-6xl mx-auto space-y-6">
+      <!-- Banner Ucapan Selamat Ulang Tahun & Kata-Kata Mutiara (Otomatis saat tanggal & bulan lahir cocok) -->
+      <div id="pppk-birthday-banner" class="hidden birthday-banner-wrap rounded-2xl text-white px-5 py-4 sm:px-6 sm:py-5 shadow-md border border-amber-300/45 no-print" role="region" aria-label="Ucapan Selamat Ulang Tahun"></div>
+
       <!-- Banner Kata-Kata Inovasi & Semangat ASN PPPK -->
       <div
         id="pppk-motivation-banner"
@@ -1524,6 +1573,9 @@
     <section id="view-admin" class="hidden">
       <!-- Backdrop Drawer Sidebar Mobile -->
       <div id="admin-sidebar-backdrop" onclick="toggleAdminMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[1px] lg:hidden no-print"></div>
+
+      <!-- Banner Ucapan Selamat Ulang Tahun Admin (bila login menggunakan NIP 18 digit) -->
+      <div id="admin-birthday-banner" class="hidden birthday-banner-wrap rounded-2xl text-white px-5 py-4 sm:px-6 sm:py-5 shadow-md border border-amber-300/45 mb-5 no-print" role="region" aria-label="Ucapan Selamat Ulang Tahun"></div>
 
       <div class="flex items-start gap-6">
         <!-- Sidebar Navigasi Admin Elegan & Terkelompok -->
@@ -6857,6 +6909,226 @@
     updateGasPppkMotivationBanner((APP_STATE.pppkMotivationIdx || 0) + 1);
   }
 
+  /* ==========================================================================
+   * UCAPAN SELAMAT ULANG TAHUN & KATA-KATA MUTIARA (WIB, Otomatis)
+   * ========================================================================== */
+  var GAS_BIRTHDAY_QUOTES_ID = [
+    {
+      theme: 'Rasa Syukur & Pengabdian',
+      quote: 'Setiap bertambahnya usia adalah anugerah waktu untuk menebar lebih banyak manfaat, memperkuat ketulusan, dan meninggalkan jejak pengabdian yang bermakna.',
+      sub: 'Semoga senantiasa dikaruniai kesehatan, kelapangan rezeki, dan keberkahan dalam setiap langkah.'
+    },
+    {
+      theme: 'Kebijaksanaan & Integritas',
+      quote: 'Usia bukan sekadar angka yang bertambah, melainkan kematangan sikap dalam menjaga amanah, menebar kebaikan, dan melayani dengan sepenuh hati.',
+      sub: 'Teruslah menjadi pribadi yang rendah hati, bijaksana, dan menginspirasi rekan kerja.'
+    },
+    {
+      theme: 'Harapan & Langkah Baru',
+      quote: 'Lembar tahun baru dalam hidup Anda telah terbuka. Semoga setiap doa yang dipanjatkan menjadi kenyataan indah dan setiap ikhtiar berbuah keberhasilan.',
+      sub: 'Tetap bersemangat berkarya dan bertumbuh dengan penuh optimisme.'
+    },
+    {
+      theme: 'Keikhlasan & Ketekunan',
+      quote: 'Di balik setiap pelayanan yang tulus, ada kebaikan yang akan kembali pada waktunya. Bertambah usia berarti bertambah pula kesempatan untuk berbuat baik.',
+      sub: 'Selamat merayakan hari istimewa bersama keluarga dan orang-orang tercinta.'
+    },
+    {
+      theme: 'Ketenangan & Ketangguhan',
+      quote: 'Jadilah seperti pohon yang semakin tua semakin kokoh akarnya, teduh daunnya, dan manis buahnya bagi siapa pun yang bernaung di sekitarnya.',
+      sub: 'Semoga panjang umur dalam kebaikan, ketenangan jiwa, dan kesehatan paripurna.'
+    },
+    {
+      theme: 'Cahaya & Semangat ASN',
+      quote: 'Tidak ada usia yang terlalu muda untuk berinovasi dan tidak ada usia yang terlalu tua untuk terus belajar memberi dampak terbaik bagi negeri.',
+      sub: 'Bangga melayani bangsa dengan akhlak mulia, disiplin, dan hati yang gembira.'
+    },
+    {
+      theme: 'Doa & Keberkahan',
+      quote: 'Semoga di usia yang baru ini, setiap beban terasa lebih ringan, setiap urusan dimudahkan, dan setiap hari dipenuhi rasa syukur serta kebahagiaan.',
+      sub: 'Terus melangkah dengan penuh keyakinan dan cinta pada tugas yang diemban.'
+    },
+    {
+      theme: 'Makna Hidup & Dedikasi',
+      quote: 'Hidup yang indah bukan diukur dari berapa lama kita menjalaninya, melainkan seberapa dalam arti yang kita berikan untuk sesama di setiap harinya.',
+      sub: 'Selamat ulang tahun — semoga hidup Anda selalu dinaungi kesehatan dan kemuliaan.'
+    }
+  ];
+
+  var GAS_BIRTHDAY_MONTH_NAMES_ID = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  function getGasTodayWibParts(nowInput) {
+    var now = (nowInput && Object.prototype.toString.call(nowInput) === '[object Date]' && !isNaN(nowInput.getTime()))
+      ? nowInput
+      : new Date();
+    var wib = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+    var year = wib.getUTCFullYear();
+    var month = wib.getUTCMonth();
+    var day = wib.getUTCDate();
+    var mmStr = (month + 1 < 10 ? '0' : '') + (month + 1);
+    var ddStr = (day < 10 ? '0' : '') + day;
+    return {
+      year: year,
+      month: month,
+      day: day,
+      iso: year + '-' + mmStr + '-' + ddStr,
+      formatted: day + ' ' + GAS_BIRTHDAY_MONTH_NAMES_ID[month] + ' ' + year
+    };
+  }
+
+  function hashGasBirthdaySeed(seed) {
+    var s = String(seed || '');
+    var h = 0;
+    for (var i = 0; i < s.length; i++) {
+      h = (h * 31 + s.charCodeAt(i)) | 0;
+    }
+    return Math.abs(h);
+  }
+
+  function resolveGasBirthdayInfo(ttlRaw, nipOrNi, strictNipOnly, nowInput) {
+    var cleanId = String(nipOrNi || '').replace(/\D/g, '');
+    var birthDate = null;
+    if (strictNipOnly) {
+      if (cleanId.length === 18) {
+        birthDate = parseGasBirthDate('', cleanId);
+      }
+    } else {
+      birthDate = parseGasBirthDate(ttlRaw || '', nipOrNi || '');
+    }
+    if (!birthDate) return null;
+
+    var today = getGasTodayWibParts(nowInput);
+    if (birthDate.getMonth() !== today.month || birthDate.getDate() !== today.day) {
+      return null;
+    }
+
+    var rawAge = today.year - birthDate.getFullYear();
+    var age = (rawAge >= 17 && rawAge <= 75) ? rawAge : null;
+    var quoteIdx = hashGasBirthdaySeed((cleanId || ttlRaw || 'asn') + '-' + today.year) % GAS_BIRTHDAY_QUOTES_ID.length;
+
+    return {
+      isBirthday: true,
+      todayDay: today.day,
+      todayMonth: today.month,
+      todayYear: today.year,
+      todayFormatted: today.formatted,
+      todayIso: today.iso,
+      birthDate: birthDate,
+      age: age,
+      quoteIndex: quoteIdx
+    };
+  }
+
+  function getGasBirthdayDismissKey(identityKey, isoDate) {
+    return 'ptm_bday_dismissed_pk_' + String(identityKey || '').replace(/\s+/g, '') + '_' + String(isoDate || '');
+  }
+
+  function buildGasBirthdayBannerHtml(targetPrefix, name, bdayInfo, quoteItem) {
+    var badgeLabel = bdayInfo.age ? ('Ulang Tahun ke-' + bdayInfo.age) : 'Hari Istimewa';
+    return (
+      '<span class="birthday-sparkle s1"></span>' +
+      '<span class="birthday-sparkle s2"></span>' +
+      '<span class="birthday-sparkle s3"></span>' +
+      '<span class="birthday-sparkle s4"></span>' +
+      '<div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">' +
+        '<div class="flex items-start gap-3.5 min-w-0">' +
+          '<div class="w-11 h-11 rounded-xl bg-amber-300/20 border border-amber-200/45 flex items-center justify-center text-amber-200 shrink-0 mt-0.5">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-8a2 2 0 00-2-2H6a2 2 0 00-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3m5-3v3m5-3v3M7 4h.01M12 4h.01M17 4h.01" />' +
+            '</svg>' +
+          '</div>' +
+          '<div class="space-y-1.5 min-w-0">' +
+            '<div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">' +
+              '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-300/20 border border-amber-200/40 text-amber-200 uppercase tracking-wide">' +
+                escapeHtml(badgeLabel) +
+              '</span>' +
+              '<span class="text-amber-100/90">' + escapeHtml(bdayInfo.todayFormatted) + '</span>' +
+              '<span class="text-white/35">&middot;</span>' +
+              '<span class="text-emerald-200">' + escapeHtml(quoteItem.theme) + '</span>' +
+            '</div>' +
+            '<h2 class="text-base sm:text-lg font-bold text-white leading-snug">' +
+              'Selamat Ulang Tahun, ' + escapeHtml(name || 'ASN PPPK') +
+            '</h2>' +
+            '<p class="text-sm sm:text-[15px] font-medium text-amber-50 italic leading-relaxed max-w-3xl">' +
+              '&ldquo;' + escapeHtml(quoteItem.quote) + '&rdquo;' +
+            '</p>' +
+            '<p class="text-xs text-emerald-100/90 leading-relaxed">' + escapeHtml(quoteItem.sub) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-2 self-start sm:self-center shrink-0">' +
+          '<button type="button" onclick="cycleGasBirthdayQuote(\'' + escapeHtml(targetPrefix) + '\')" class="px-3 py-1.5 text-xs font-semibold text-amber-100 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors whitespace-nowrap">' +
+            'Kata Mutiara Lainnya' +
+          '</button>' +
+          '<button type="button" onclick="dismissGasBirthdayBanner(\'' + escapeHtml(targetPrefix) + '\')" title="Sembunyikan ucapan di sesi ini" aria-label="Tutup ucapan ulang tahun" class="px-2 py-1.5 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/15 rounded-lg transition-colors">' +
+            'Tutup' +
+          '</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderGasBirthdayBanner(targetPrefix, name, identityKey, bdayInfo) {
+    var el = document.getElementById(targetPrefix + '-birthday-banner');
+    if (!el) return null;
+    if (!bdayInfo || !bdayInfo.isBirthday) {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return null;
+    }
+
+    var dismissKey = getGasBirthdayDismissKey(identityKey, bdayInfo.todayIso);
+    el.setAttribute('data-bday-dismiss-key', dismissKey);
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem(dismissKey) === '1'; } catch (eBd) {}
+    if (dismissed) {
+      el.classList.add('hidden');
+      return GAS_BIRTHDAY_QUOTES_ID[bdayInfo.quoteIndex % GAS_BIRTHDAY_QUOTES_ID.length];
+    }
+
+    if (!APP_STATE._birthdayState) APP_STATE._birthdayState = {};
+    var prevState = APP_STATE._birthdayState[targetPrefix];
+    var quoteIdx = (prevState && prevState.dismissKey === dismissKey && typeof prevState.quoteIndex === 'number')
+      ? prevState.quoteIndex
+      : bdayInfo.quoteIndex;
+    var safeIdx = ((quoteIdx % GAS_BIRTHDAY_QUOTES_ID.length) + GAS_BIRTHDAY_QUOTES_ID.length) % GAS_BIRTHDAY_QUOTES_ID.length;
+    var quoteItem = GAS_BIRTHDAY_QUOTES_ID[safeIdx];
+
+    APP_STATE._birthdayState[targetPrefix] = {
+      name: name,
+      identityKey: identityKey,
+      dismissKey: dismissKey,
+      info: bdayInfo,
+      quoteIndex: safeIdx
+    };
+
+    el.innerHTML = buildGasBirthdayBannerHtml(targetPrefix, name, bdayInfo, quoteItem);
+    el.classList.remove('hidden');
+    return quoteItem;
+  }
+
+  function cycleGasBirthdayQuote(targetPrefix) {
+    if (!APP_STATE._birthdayState || !APP_STATE._birthdayState[targetPrefix]) return;
+    var st = APP_STATE._birthdayState[targetPrefix];
+    st.quoteIndex = (st.quoteIndex + 1) % GAS_BIRTHDAY_QUOTES_ID.length;
+    var el = document.getElementById(targetPrefix + '-birthday-banner');
+    if (el) {
+      el.innerHTML = buildGasBirthdayBannerHtml(targetPrefix, st.name, st.info, GAS_BIRTHDAY_QUOTES_ID[st.quoteIndex]);
+    }
+  }
+
+  function dismissGasBirthdayBanner(targetPrefix) {
+    var el = document.getElementById(targetPrefix + '-birthday-banner');
+    if (!el) return;
+    var key = el.getAttribute('data-bday-dismiss-key') || '';
+    try {
+      if (key) sessionStorage.setItem(key, '1');
+    } catch (eBd2) {}
+    el.classList.add('hidden');
+  }
+
   function getPaginationState(key) {
     if (!APP_STATE.pagination[key]) {
       APP_STATE.pagination[key] = { page: 1, pageSize: 10 };
@@ -8576,9 +8848,34 @@
           loadAdminDashboard('', false);
         }
         syncAdminProfileHeaderButton((res.dashboard && res.dashboard.session) || res.admin);
+        var adminBdayName = (res.admin && res.admin.Nama) || user;
+        var adminBdayInfo = resolveGasBirthdayInfo('', (res.admin && res.admin.Username) || user, true);
+        var adminBdayQuote = renderGasBirthdayBanner('admin', adminBdayName, (res.admin && res.admin.Username) || user, adminBdayInfo);
         if (res.role === 'Verifikator' && res.admin && !res.admin.operatorProfileComplete) {
           setTimeout(function () {
             openOpdProfilAkunModal('profil', { autoPrompt: true });
+          }, 260);
+        } else if (adminBdayInfo && adminBdayQuote) {
+          setTimeout(function () {
+            var ageBadge = adminBdayInfo.age ? ('Ulang Tahun ke-' + adminBdayInfo.age) : 'Hari Istimewa';
+            Swal.fire({
+              icon: 'success',
+              title: 'Selamat Ulang Tahun, ' + String(adminBdayName || 'Bapak/Ibu'),
+              html:
+                '<div class="text-left space-y-2.5 pt-1">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="inline-block px-2.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-[11px] font-bold text-amber-800">' + escapeHtml(ageBadge) + '</span>' +
+                    '<span class="text-[11px] font-semibold text-slate-500">' + escapeHtml(adminBdayInfo.todayFormatted) + '</span>' +
+                  '</div>' +
+                  '<div class="text-[11px] font-bold text-emerald-700">' + escapeHtml(adminBdayQuote.theme) + '</div>' +
+                  '<p class="text-sm font-semibold text-slate-800 italic leading-relaxed">&ldquo;' + escapeHtml(adminBdayQuote.quote) + '&rdquo;</p>' +
+                  '<p class="text-xs text-slate-600">' + escapeHtml(adminBdayQuote.sub) + '</p>' +
+                '</div>',
+              confirmButtonText: 'Terima Kasih',
+              confirmButtonColor: '#047857',
+              timer: 10000,
+              timerProgressBar: true
+            });
           }, 260);
         }
       })
@@ -8628,6 +8925,11 @@
       gasCall('logoutSession', [tok], { retries: 0 }).catch(function () {});
     }
     APP_STATE.activeAdminTab = 'dashboard';
+    APP_STATE._birthdayState = {};
+    var pppkBdayEl = document.getElementById('pppk-birthday-banner');
+    if (pppkBdayEl) { pppkBdayEl.classList.add('hidden'); pppkBdayEl.innerHTML = ''; }
+    var adminBdayEl = document.getElementById('admin-birthday-banner');
+    if (adminBdayEl) { adminBdayEl.classList.add('hidden'); adminBdayEl.innerHTML = ''; }
     document.getElementById('view-pppk').classList.add('hidden');
     document.getElementById('view-admin').classList.add('hidden');
     toggleAdminMobileSidebar(false);
@@ -8686,6 +8988,9 @@
     var isLayakWelcome = String(u.Status_Kelayakan || '').trim() === 'Layak';
     var promptSignOnWelcome = isLayakWelcome && !hasUploadedKontrak;
     var quoteItem = updateGasPppkMotivationBanner(APP_STATE.pppkMotivationIdx || 0);
+    var bdayTtlRaw = (data.pkPrintMeta && data.pkPrintMeta.ttl) ? data.pkPrintMeta.ttl : '';
+    var bdayInfo = resolveGasBirthdayInfo(bdayTtlRaw, u.NI_PPPK, false);
+    var bdayQuote = renderGasBirthdayBanner('pppk', u.Nama, u.NI_PPPK, bdayInfo);
     if (APP_STATE.showPppkWelcomeQuote) {
       APP_STATE.showPppkWelcomeQuote = false;
       var layakWelcomeBlock = isLayakWelcome
@@ -8697,27 +9002,56 @@
                 'Status Kelayakan: LAYAK &mdash; Silakan lanjut ke menu Penandatanganan PK (PDF) / Unduh PK Asli di bawah.' +
               '</div>')
         : '';
-      Swal.fire({
-        icon: 'success',
-        title: 'Selamat Datang, ' + String(u.Nama || 'ASN PPPK'),
-        html:
-          '<div class="text-left space-y-2.5 pt-1">' +
-            '<div class="inline-block px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">' +
-              escapeHtml(quoteItem.theme) +
-            '</div>' +
-            '<p class="text-sm font-semibold text-slate-800 italic leading-relaxed">&ldquo;' + escapeHtml(quoteItem.quote) + '&rdquo;</p>' +
-            '<p class="text-xs text-slate-600">' + escapeHtml(quoteItem.sub) + '</p>' +
-            layakWelcomeBlock +
-          '</div>',
-        confirmButtonText: promptSignOnWelcome ? 'Lanjut ke Penandatanganan PK' : 'Siap Berkarya & Berinovasi',
-        confirmButtonColor: isLayakWelcome ? '#047857' : '#13293D',
-        timer: promptSignOnWelcome ? undefined : 8000,
-        timerProgressBar: !promptSignOnWelcome
-      }).then(function (r) {
-        if (promptSignOnWelcome && r && r.isConfirmed) {
-          setTimeout(scrollToGasPppkPkPanel, 150);
-        }
-      });
+      if (bdayInfo && bdayQuote) {
+        var bdayBadgeTxt = bdayInfo.age ? ('Ulang Tahun ke-' + bdayInfo.age) : 'Hari Istimewa';
+        Swal.fire({
+          icon: 'success',
+          title: 'Selamat Ulang Tahun, ' + String(u.Nama || 'ASN PPPK'),
+          html:
+            '<div class="text-left space-y-2.5 pt-1">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="inline-block px-2.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-[11px] font-bold text-amber-800">' + escapeHtml(bdayBadgeTxt) + '</span>' +
+                '<span class="text-[11px] font-semibold text-slate-500">' + escapeHtml(bdayInfo.todayFormatted) + '</span>' +
+              '</div>' +
+              '<div class="inline-block px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">' +
+                escapeHtml(bdayQuote.theme) +
+              '</div>' +
+              '<p class="text-sm font-semibold text-slate-800 italic leading-relaxed">&ldquo;' + escapeHtml(bdayQuote.quote) + '&rdquo;</p>' +
+              '<p class="text-xs text-slate-600">' + escapeHtml(bdayQuote.sub) + '</p>' +
+              layakWelcomeBlock +
+            '</div>',
+          confirmButtonText: promptSignOnWelcome ? 'Terima Kasih & Lanjut ke PK' : 'Terima Kasih, Siap Berkarya',
+          confirmButtonColor: isLayakWelcome ? '#047857' : '#13293D',
+          timer: promptSignOnWelcome ? undefined : 11000,
+          timerProgressBar: !promptSignOnWelcome
+        }).then(function (r) {
+          if (promptSignOnWelcome && r && r.isConfirmed) {
+            setTimeout(scrollToGasPppkPkPanel, 150);
+          }
+        });
+      } else {
+        Swal.fire({
+          icon: 'success',
+          title: 'Selamat Datang, ' + String(u.Nama || 'ASN PPPK'),
+          html:
+            '<div class="text-left space-y-2.5 pt-1">' +
+              '<div class="inline-block px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">' +
+                escapeHtml(quoteItem.theme) +
+              '</div>' +
+              '<p class="text-sm font-semibold text-slate-800 italic leading-relaxed">&ldquo;' + escapeHtml(quoteItem.quote) + '&rdquo;</p>' +
+              '<p class="text-xs text-slate-600">' + escapeHtml(quoteItem.sub) + '</p>' +
+              layakWelcomeBlock +
+            '</div>',
+          confirmButtonText: promptSignOnWelcome ? 'Lanjut ke Penandatanganan PK' : 'Siap Berkarya & Berinovasi',
+          confirmButtonColor: isLayakWelcome ? '#047857' : '#13293D',
+          timer: promptSignOnWelcome ? undefined : 8000,
+          timerProgressBar: !promptSignOnWelcome
+        }).then(function (r) {
+          if (promptSignOnWelcome && r && r.isConfirmed) {
+            setTimeout(scrollToGasPppkPkPanel, 150);
+          }
+        });
+      }
     }
     document.getElementById('pppk-ni').textContent = u.NI_PPPK;
     document.getElementById('pppk-periode').textContent = data.periode ? data.periode.Nama_Periode : u.Periode_Usul;
