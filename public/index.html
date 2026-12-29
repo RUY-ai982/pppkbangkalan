@@ -356,6 +356,128 @@
       text-decoration: underline !important;
     }
   }
+
+  /* ===================== TEMA & UCAPAN NUANSA MOMEN PORTAL ===================== */
+  @keyframes seasonalSparkleFloat {
+    0%, 100% {
+      opacity: 0.25;
+      transform: translateY(0px) scale(0.92);
+    }
+    50% {
+      opacity: 0.9;
+      transform: translateY(-4px) scale(1.08);
+    }
+  }
+
+  @keyframes seasonalShimmerMove {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .seasonal-banner-wrap {
+    position: relative;
+    overflow: hidden;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+  }
+
+  .seasonal-banner-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+    background-size: 200% 100%;
+    opacity: 0;
+  }
+
+  .seasonal-banner-wrap.seasonal-animated::after {
+    opacity: 1;
+    animation: seasonalShimmerMove 9s ease-in-out infinite;
+  }
+
+  .seasonal-deco-dot {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: rgba(255, 241, 184, 0.7);
+  }
+
+  .seasonal-banner-wrap.seasonal-animated .seasonal-deco-dot {
+    animation: seasonalSparkleFloat 4.2s ease-in-out infinite;
+  }
+
+  .seasonal-deco-dot.d2 { animation-delay: 1.1s; animation-duration: 5s; }
+  .seasonal-deco-dot.d3 { animation-delay: 2.2s; animation-duration: 3.8s; }
+  .seasonal-deco-dot.d4 { animation-delay: 0.6s; animation-duration: 4.8s; }
+
+  body[data-portal-palette="navy"] { background-color: #f4f7fb; }
+  body[data-portal-palette="navy"] header { border-bottom-color: #bfdbfe; box-shadow: 0 2px 12px -6px rgba(15, 23, 66, 0.25); }
+  .seasonal-palette-navy {
+    background: linear-gradient(95deg, #0b1633 0%, #162a5b 52%, #1d3c78 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(251, 191, 36, 0.45);
+  }
+
+  body[data-portal-palette="emerald"] { background-color: #f2f9f6; }
+  body[data-portal-palette="emerald"] header { border-bottom-color: #a7f3d0; box-shadow: 0 2px 12px -6px rgba(6, 78, 59, 0.22); }
+  .seasonal-palette-emerald {
+    background: linear-gradient(95deg, #064e3b 0%, #047857 52%, #0f766e 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(253, 224, 71, 0.45);
+  }
+
+  body[data-portal-palette="crimson"] { background-color: #fdf6f6; }
+  body[data-portal-palette="crimson"] header { border-bottom-color: #fecaca; box-shadow: 0 2px 12px -6px rgba(127, 29, 29, 0.22); }
+  .seasonal-palette-crimson {
+    background: linear-gradient(95deg, #7f1d1d 0%, #b91c1c 55%, #991b1b 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(254, 243, 199, 0.55);
+  }
+
+  body[data-portal-palette="indigo"] { background-color: #f4f5fb; }
+  body[data-portal-palette="indigo"] header { border-bottom-color: #c7d2fe; box-shadow: 0 2px 12px -6px rgba(49, 46, 129, 0.24); }
+  .seasonal-palette-indigo {
+    background: linear-gradient(95deg, #1e1b4b 0%, #312e81 52%, #3730a3 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(253, 224, 71, 0.42);
+  }
+
+  body[data-portal-palette="amber"] { background-color: #fcf9f2; }
+  body[data-portal-palette="amber"] header { border-bottom-color: #fde68a; box-shadow: 0 2px 12px -6px rgba(120, 53, 15, 0.2); }
+  .seasonal-palette-amber {
+    background: linear-gradient(95deg, #451a03 0%, #92400e 55%, #b45309 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(254, 243, 199, 0.5);
+  }
+
+  body[data-portal-palette="festive"] { background-color: #f3f8f5; }
+  body[data-portal-palette="festive"] header { border-bottom-color: #bbf7d0; box-shadow: 0 2px 12px -6px rgba(20, 83, 45, 0.24); }
+  .seasonal-palette-festive {
+    background: linear-gradient(95deg, #14532d 0%, #166534 45%, #7f1d1d 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(253, 224, 71, 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-banner-wrap.seasonal-animated::after,
+    .seasonal-banner-wrap.seasonal-animated .seasonal-deco-dot {
+      animation: none !important;
+    }
+  }
+
+  @media print {
+    #portal-seasonal-banner {
+      display: none !important;
+    }
+    body[data-portal-palette] {
+      background: #ffffff !important;
+    }
+  }
 </style>
 
 
@@ -419,6 +541,29 @@
       </div>
     </div>
   </header>
+
+  <!-- Banner Nuansa & Ucapan Momen Portal (Aktif sesuai pengaturan SuperAdmin) -->
+  <div id="portal-seasonal-banner" class="hidden seasonal-banner-wrap seasonal-palette-navy no-print" role="region" aria-label="Ucapan Nuansa Momen">
+    <span class="seasonal-deco-dot w-1.5 h-1.5 top-2.5 left-[8%]"></span>
+    <span class="seasonal-deco-dot d2 w-2 h-2 bottom-2 left-[24%]"></span>
+    <span class="seasonal-deco-dot d3 w-1.5 h-1.5 top-3 right-[18%]"></span>
+    <span class="seasonal-deco-dot d4 w-2 h-2 bottom-2.5 right-[7%]"></span>
+    <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="psb-icon" class="w-9 h-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200 shrink-0"></div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span id="psb-badge" class="hidden text-[10px] font-semibold tracking-wide uppercase text-amber-200 bg-white/10 border border-white/20 px-1.5 py-0.5 rounded"></span>
+            <span id="psb-title" class="text-sm font-bold text-white leading-snug"></span>
+          </div>
+          <p id="psb-message" class="hidden text-xs text-white/90 leading-snug mt-0.5"></p>
+        </div>
+      </div>
+      <button type="button" onclick="dismissPortalSeasonalBanner()" title="Sembunyikan ucapan di sesi ini" class="shrink-0 px-2 py-1 text-[11px] font-semibold text-white/80 hover:text-white hover:bg-white/10 rounded-md transition-colors">
+        Tutup
+      </button>
+    </div>
+  </div>
 
   <!-- Main Viewport -->
   <main id="app-main" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 no-print">
@@ -935,7 +1080,7 @@
             </div>
             <div>
               <label for="pppk-manual-tmt" class="block font-bold text-slate-800 mb-1.5">TMT Pengangkatan</label>
-              <input id="pppk-manual-tmt" type="text" placeholder="Contoh: 01 Maret 2024" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
+              <input id="pppk-manual-tmt" type="text" placeholder="Contoh: 01-03-2024" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#13293D]" />
               <div class="mt-2">
                 <label class="block text-[10px] text-slate-500 mb-0.5">Bantu Isi Tgl TMT (Kalender)</label>
                 <input id="pppk-manual-tmt-date" type="date" onchange="syncGasManualTmtFromDate()" class="w-full px-2 py-1 border border-slate-200 rounded bg-slate-50 text-[11px]" />
@@ -1615,10 +1760,10 @@
                   </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button id="btn-opd-tidak-autofill" type="button" onclick="autoFillOpdTidakFromRemaining()" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300">
+                  <button id="btn-opd-tidak-autofill" type="button" onclick="autoFillOpdTidakFromRemaining()" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 disabled:opacity-45 disabled:cursor-not-allowed">
                     Isi Otomatis Sisa ASN Aktif
                   </button>
-                  <button id="btn-opd-tidak-add" type="button" onclick="addOpdTidakDiperpanjangRow()" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#13293D] hover:bg-[#1b3a56] text-white">
+                  <button id="btn-opd-tidak-add" type="button" onclick="addOpdTidakDiperpanjangRow()" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#13293D] hover:bg-[#1b3a56] text-white disabled:opacity-45 disabled:cursor-not-allowed">
                     + Tambah Pegawai
                   </button>
                 </div>
@@ -1630,10 +1775,19 @@
               </label>
 
               <div id="opd-tidak-nihil-note" class="hidden rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-900 px-3 py-2 text-[11px]">
-                Dinyatakan <strong>Nihil</strong>: tidak ada PPPK pada OPD ini yang tidak diperpanjang pada periode ini.
+                Dinyatakan <strong>Nihil</strong>: tidak ada PPPK pada OPD ini yang tidak diperpanjang pada periode ini. Hapus centang <strong>Nihil</strong> atau langsung klik <strong>+ Tambah Pegawai</strong> jika ada pegawai yang perlu ditambahkan.
               </div>
 
               <div id="opd-tidak-overlap-warn" class="hidden rounded-lg border border-red-200 bg-red-50 text-red-800 px-3 py-2 text-[11px] font-semibold"></div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <select id="opd-tidak-quick-select" class="flex-1 min-w-0 px-2.5 py-2 border border-slate-300 rounded-lg bg-white text-[11px] text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#13293D]">
+                  <option value="">-- Pilih cepat ASN dari Master PPPK untuk ditambahkan --</option>
+                </select>
+                <button id="btn-opd-tidak-quick-add" type="button" onclick="addOpdTidakFromQuickSelect()" class="px-3 py-2 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 text-[#13293D] border border-slate-300 whitespace-nowrap shrink-0">
+                  Tambahkan Pilihan
+                </button>
+              </div>
 
               <datalist id="opd-tidak-master-datalist"></datalist>
 
@@ -3334,8 +3488,8 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-semibold text-slate-700 mb-1">TMT (Terhitung Mulai Tanggal)</label>
-                  <input id="mp-tmt" type="text" required placeholder="01 Maret 2022" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+                  <label class="block font-semibold text-slate-700 mb-1">TMT (Terhitung Mulai Tanggal &mdash; DD-MM-YYYY)</label>
+                  <input id="mp-tmt" type="text" required placeholder="01-03-2022" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono" />
                 </div>
                 <div>
                   <label class="block font-semibold text-slate-700 mb-1">Unit Kerja</label>
@@ -3978,23 +4132,26 @@
 
       <!-- Tab Content: Upload Massal SK dari SIASN BKN (Khusus SuperAdmin) -->
       <div id="admin-tab-sk-siasn" class="hidden space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button id="siasn-card-all" type="button" onclick="setGasSiasnStatusFilter('ALL')" class="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 transition">
             <div class="text-xs text-slate-500">Total Pegawai Terdaftar</div>
             <div id="siasn-stat-total" class="text-2xl font-bold text-slate-900 mt-1 tabular-nums">0</div>
-          </div>
-          <div class="bg-white border border-emerald-200 rounded-xl p-4">
-            <div class="text-xs text-emerald-800 font-medium">SK SIASN BKN Sudah Diunggah</div>
+            <div id="siasn-stat-scope" class="text-[11px] text-slate-400 mt-1">Semua Periode &amp; OPD</div>
+          </button>
+          <button id="siasn-card-uploaded" type="button" onclick="setGasSiasnStatusFilter('UPLOADED')" class="text-left bg-white border border-emerald-200 hover:border-emerald-400 rounded-xl p-4 transition">
+            <div class="text-xs text-emerald-800 font-medium">SK SIASN BKN Sudah Terupload</div>
             <div id="siasn-stat-uploaded" class="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">0</div>
-          </div>
-          <div class="bg-white border border-amber-200 rounded-xl p-4">
-            <div class="text-xs text-amber-800 font-medium">Belum Ada SK SIASN BKN</div>
+            <div class="text-[11px] text-emerald-700/80 mt-1">Klik untuk filter sudah terupload</div>
+          </button>
+          <button id="siasn-card-pending" type="button" onclick="setGasSiasnStatusFilter('PENDING')" class="text-left bg-white border border-amber-200 hover:border-amber-400 rounded-xl p-4 transition">
+            <div class="text-xs text-amber-800 font-medium">SK SIASN BKN Belum Terupload</div>
             <div id="siasn-stat-pending" class="text-2xl font-bold text-amber-600 mt-1 tabular-nums">0</div>
-          </div>
+            <div class="text-[11px] text-amber-700/80 mt-1">Klik untuk filter belum terupload</div>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <form onsubmit="handleQuickGasSkSiasnUpload(event)" class="bg-white border border-slate-200 rounded-xl p-5 space-y-3 text-xs">
+          <form id="siasn-quick-form" onsubmit="handleQuickGasSkSiasnUpload(event)" class="bg-white border border-slate-200 rounded-xl p-5 space-y-3 text-xs">
             <div>
               <h3 class="text-sm font-bold text-slate-900">Upload Satuan SK SIASN BKN (PDF)</h3>
               <p class="text-slate-500 mt-0.5">Pilih NI PPPK tujuan dan unggah file PDF SK dari SIASN BKN. Tombol unduh SK otomatis muncul saat pegawai login.</p>
@@ -4027,16 +4184,40 @@
         </div>
 
         <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div>
-              <h4 id="siasn-table-title" class="text-base font-bold text-slate-900">Daftar SK SIASN BKN Terunggah (0)</h4>
-              <p class="text-xs text-slate-500 mt-0.5">Pegawai yang tercantum di sini otomatis melihat tombol Download SK SIASN BKN di halaman login PPPK.</p>
+          <div class="px-6 py-4 border-b border-slate-200 space-y-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+              <div>
+                <h4 id="siasn-table-title" class="text-base font-bold text-slate-900">Daftar SK SIASN BKN (0)</h4>
+                <p id="siasn-table-subtitle" class="text-xs text-slate-500 mt-0.5">Pantau status SK SIASN BKN yang sudah terupload dan belum terupload berdasarkan periode usul maupun OPD.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <div class="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50/70 p-1">
+                  <span class="px-1.5 text-[11px] font-semibold text-emerald-900 tabular-nums">Sudah: <span id="siasn-pill-uploaded">0</span></span>
+                  <button type="button" onclick="exportGasSkSiasnReport('xlsx', 'UPLOADED')" class="px-2 py-1 text-[11px] font-semibold text-emerald-800 bg-white hover:bg-emerald-100 border border-emerald-200 rounded-md whitespace-nowrap">Excel</button>
+                  <button type="button" onclick="exportGasSkSiasnReport('pdf', 'UPLOADED')" class="px-2 py-1 text-[11px] font-semibold text-red-700 bg-white hover:bg-red-50 border border-red-200 rounded-md whitespace-nowrap">PDF</button>
+                </div>
+                <div class="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50/70 p-1">
+                  <span class="px-1.5 text-[11px] font-semibold text-amber-900 tabular-nums">Belum: <span id="siasn-pill-pending">0</span></span>
+                  <button type="button" onclick="exportGasSkSiasnReport('xlsx', 'PENDING')" class="px-2 py-1 text-[11px] font-semibold text-emerald-800 bg-white hover:bg-emerald-100 border border-emerald-200 rounded-md whitespace-nowrap">Excel</button>
+                  <button type="button" onclick="exportGasSkSiasnReport('pdf', 'PENDING')" class="px-2 py-1 text-[11px] font-semibold text-red-700 bg-white hover:bg-red-50 border border-red-200 rounded-md whitespace-nowrap">PDF</button>
+                </div>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
-              <input id="siasn-filter-search" type="text" oninput="debouncedGas('siasnTable', renderAdminSkSiasnSection, 180)" placeholder="Cari NI PPPK, nama, unit..." class="w-56 px-3 py-2 border border-slate-300 rounded-lg" />
-              <select id="siasn-filter-opd" onchange="renderAdminSkSiasnSection()" class="px-3 py-2 border border-slate-300 rounded-lg bg-white max-w-[220px]">
+              <input id="siasn-filter-search" type="text" oninput="debouncedGas('siasnTable', resetAndRenderAdminSkSiasnSection, 180)" placeholder="Cari NI PPPK, nama, unit, file..." class="flex-1 min-w-[200px] max-w-[280px] px-3 py-2 border border-slate-300 rounded-lg" />
+              <select id="siasn-filter-periode" onchange="resetAndRenderAdminSkSiasnSection()" class="px-3 py-2 border border-slate-300 rounded-lg bg-white max-w-[240px]">
+                <option value="ALL">Semua Periode</option>
+              </select>
+              <select id="siasn-filter-status" onchange="resetAndRenderAdminSkSiasnSection()" class="px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                <option value="ALL">Semua Status SK</option>
+                <option value="UPLOADED">SK Sudah Terupload</option>
+                <option value="PENDING">SK Belum Terupload</option>
+              </select>
+              <select id="siasn-filter-opd" onchange="resetAndRenderAdminSkSiasnSection()" class="px-3 py-2 border border-slate-300 rounded-lg bg-white max-w-[220px]">
                 <option value="ALL">Semua OPD</option>
               </select>
+              <button type="button" onclick="exportGasSkSiasnReport('xlsx')" class="px-3 py-2 font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg whitespace-nowrap">Download Excel</button>
+              <button type="button" onclick="exportGasSkSiasnReport('pdf')" class="px-3 py-2 font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg whitespace-nowrap">Download PDF</button>
             </div>
           </div>
           <div class="overflow-x-auto">
@@ -4044,8 +4225,9 @@
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 font-semibold text-slate-600 whitespace-nowrap">
                   <th class="py-3 px-4">NI PPPK &amp; Nama</th>
+                  <th class="py-3 px-4">Periode</th>
                   <th class="py-3 px-4">Unit Kerja</th>
-                  <th class="py-3 px-4">Nama File SK SIASN</th>
+                  <th class="py-3 px-4">Status &amp; File SK SIASN</th>
                   <th class="py-3 px-4">Waktu &amp; Pengunggah</th>
                   <th class="py-3 px-4 text-right">Aksi</th>
                 </tr>
@@ -4175,9 +4357,18 @@
           </div>
 
           <div class="lg:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200">
-              <h4 id="tl-list-heading" class="text-sm font-bold text-slate-900">Daftar Tahapan Timeline</h4>
-              <p class="text-[11px] text-slate-500 mt-0.5">Atur urutan tahapan, ubah jadwal tanggal, aktifkan/nonaktifkan, atau atur status manual.</p>
+            <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 id="tl-list-heading" class="text-sm font-bold text-slate-900">Daftar Tahapan Timeline</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Atur urutan tahapan, ubah jadwal tanggal, aktifkan/nonaktifkan, atau klik Preview untuk melihat tampilan saat PPPK login.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span id="tl-active-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">0 Aktif</span>
+                <button type="button" onclick="openGasTimelinePreviewModal(null)" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>Preview Timeline</span>
+                </button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
@@ -4775,6 +4966,102 @@
 
       <!-- Tab Content: SuperAdmin Settings (Users_Admin & Template Docs) -->
       <div id="admin-tab-super" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Tema & Ucapan Nuansa Momen Portal -->
+        <div class="lg:col-span-12 bg-white border border-slate-200 rounded-xl p-6 space-y-4 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Tema &amp; Ucapan Nuansa Momen Portal</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">Defaultnya <strong>Otomatis Menjelang Momen</strong> (Tahun Baru, Natal, HUT RI, HUT Korpri, Ramadhan, Idul Fitri, Idul Adha) lengkap dengan hitung mundur. SuperAdmin juga dapat memilih ucapan manual atau menonaktifkannya. Tidak memengaruhi cetak dokumen resmi PK (F4).</p>
+            </div>
+            <span id="pt-saved-status" class="px-2.5 py-1 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800 font-semibold whitespace-nowrap shrink-0">Mode: Otomatis</span>
+          </div>
+
+          <form onsubmit="handleSavePortalThemeConfig(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Mode Tampilan</label>
+                <select id="pt-aktif" onchange="renderPortalThemeAdminPreview()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold">
+                  <option value="auto">Otomatis Menjelang Momen</option>
+                  <option value="manual">Manual (Pilih Sendiri)</option>
+                  <option value="off">Nonaktif (Default Resmi)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Pilihan Nuansa / Momen</label>
+                <select id="pt-preset" onchange="onPortalThemePresetChange()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold">
+                  <option value="default">Default Resmi (Tanpa Ucapan)</option>
+                  <option value="tahun_baru">Tahun Baru</option>
+                  <option value="idul_fitri">Idul Fitri</option>
+                  <option value="idul_adha">Idul Adha</option>
+                  <option value="ramadhan">Bulan Ramadhan</option>
+                  <option value="kemerdekaan">HUT RI / 17 Agustus</option>
+                  <option value="hari_korpri">HUT Korpri / ASN</option>
+                  <option value="natal">Natal</option>
+                  <option value="custom">Kustom (Bebas)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Palet Warna</label>
+                <select id="pt-palette" onchange="renderPortalThemeAdminPreview()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                  <option value="navy">Biru Malam &amp; Emas</option>
+                  <option value="emerald">Hijau Zamrud &amp; Emas</option>
+                  <option value="crimson">Merah Putih Elegan</option>
+                  <option value="indigo">Indigo Senja &amp; Emas</option>
+                  <option value="amber">Cokelat Emas Hangat</option>
+                  <option value="festive">Hijau Pinus &amp; Marun</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Label Kecil (Opsional)</label>
+                <input id="pt-badge" type="text" maxlength="60" oninput="renderPortalThemeAdminPreview()" placeholder="Mis. Edisi Tahun Baru" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+              <div class="lg:col-span-5">
+                <label class="block font-semibold text-slate-700 mb-1">Judul Ucapan Utama</label>
+                <input id="pt-judul" type="text" maxlength="140" oninput="renderPortalThemeAdminPreview()" placeholder="Contoh: Selamat Tahun Baru 2027" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white" />
+              </div>
+              <div class="lg:col-span-7">
+                <label class="block font-semibold text-slate-700 mb-1">Pesan Ucapan</label>
+                <input id="pt-pesan" type="text" maxlength="280" oninput="renderPortalThemeAdminPreview()" placeholder="Contoh: Semoga tahun ini membawa semangat baru, kesehatan, dan keberkahan dalam pengabdian." class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Mulai Tampil (WIB, opsional)</label>
+                <input id="pt-mulai" type="date" onchange="renderPortalThemeAdminPreview()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Selesai Tampil (WIB, opsional)</label>
+                <input id="pt-selesai" type="date" onchange="renderPortalThemeAdminPreview()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono" />
+              </div>
+              <label class="flex items-center gap-2 px-3 py-2 border border-slate-200 bg-slate-50 rounded-lg cursor-pointer select-none">
+                <input id="pt-animasi" type="checkbox" checked onchange="renderPortalThemeAdminPreview()" class="rounded border-slate-300 text-[#13293D]" />
+                <span class="font-medium text-slate-700">Aktifkan kilau halus pada banner</span>
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-slate-600">Pratinjau Tampilan Banner:</div>
+              <div id="pt-live-preview" class="rounded-xl overflow-hidden border border-slate-200"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-200">
+              <button type="button" onclick="resetPortalThemeToDefault()" class="px-3.5 py-2 font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
+                Reset Default
+              </button>
+              <button type="button" onclick="previewPortalThemeLive()" class="px-3.5 py-2 font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100">
+                Pratinjau di Portal
+              </button>
+              <button id="btn-save-portal-theme" type="submit" class="px-4 py-2 font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg">
+                Simpan Nuansa &amp; Ucapan
+              </button>
+            </div>
+          </form>
+        </div>
+
         <!-- Download SOP & Juknis Resmi (Khusus SuperAdmin) -->
         <div id="super-sop-juknis-card" class="hidden lg:col-span-12 bg-gradient-to-r from-[#13293D] via-[#1B3A54] to-[#0F4C5C] text-white border border-[#13293D] rounded-xl p-5 shadow-sm">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -6359,6 +6646,73 @@
     </div>
   </div>
 
+  <!-- Modal Preview Daftar Tahapan Timeline (SuperAdmin PPPK Penuh Waktu) -->
+  <div id="tl-preview-modal" onclick="if (event.target === this) closeGasTimelinePreviewModal();" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Preview Tampilan Timeline PPPK</h3>
+            <span id="tl-modal-periode-badge" class="inline-flex items-center px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-semibold">Default / Global</span>
+            <span id="tl-modal-dirty-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-semibold">Draft belum disimpan</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">Pratinjau langsung tampilan tahapan timeline yang dilihat PPPK Penuh Waktu saat login.</p>
+        </div>
+        <button type="button" onclick="closeGasTimelinePreviewModal()" class="self-end sm:self-center px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 whitespace-nowrap">
+          Tutup
+        </button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-slate-600">Simulasi:</span>
+          <div id="tl-modal-sim-group" class="inline-flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg">
+            <button type="button" data-sim="actual" onclick="setGasTimelinePreviewSim('actual')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold">Sesuai Pengaturan</button>
+            <button type="button" data-sim="start" onclick="setGasTimelinePreviewSim('start')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold">Awal</button>
+            <button type="button" data-sim="mid" onclick="setGasTimelinePreviewSim('mid')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold">Berlangsung</button>
+            <button type="button" data-sim="done" onclick="setGasTimelinePreviewSim('done')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold">Selesai 100%</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer select-none">
+            <input id="tl-modal-show-inactive" type="checkbox" onchange="toggleGasTimelinePreviewInactive(this.checked)" class="rounded border-slate-300 text-[#13293D] focus:ring-[#13293D]" />
+            <span>Tampilkan Nonaktif</span>
+          </label>
+          <div id="tl-modal-vp-group" class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+            <button type="button" data-vp="desktop" onclick="setGasTimelinePreviewViewport('desktop')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold">Desktop</button>
+            <button type="button" data-vp="mobile" onclick="setGasTimelinePreviewViewport('mobile')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold">Mobile</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-100/70 space-y-4">
+        <div id="tl-modal-global-alert" class="hidden px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+          Perhatian: Status &ldquo;Tampilkan di Login PPPK&rdquo; saat ini diset ke <strong>Tidak (Disembunyikan)</strong>. PPPK belum melihat timeline ini sampai diubah ke <strong>Ya</strong> lalu disimpan.
+        </div>
+
+        <div id="tl-modal-stage-detail" class="hidden bg-white border border-[#13293D]/25 rounded-xl p-4 shadow-xs"></div>
+
+        <div id="tl-modal-viewport-wrap" class="mx-auto w-full transition-all duration-200">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs space-y-4">
+            <div id="tl-modal-preview-body" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span id="tl-modal-footer-meta">Menampilkan 0 tahap aktif.</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="saveGasTimelineConfig(true)" class="px-3 py-1.5 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg">
+            Simpan Pengaturan
+          </button>
+          <button type="button" onclick="closeGasTimelinePreviewModal()" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="pk-print-only-sheet" class="print-only-pk-sheet" aria-hidden="true"></div>
 
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 no-print">
@@ -6646,6 +7000,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     hydrateSharedAppLogo();
+    applyPortalSeasonalTheme(undefined);
     loadPublicInfo();
     initSignatureCanvas();
     initVerifyPKFromUrl();
@@ -6695,6 +7050,85 @@
       return s.replace('T', ' ').substring(0, 16) + ' WIB';
     }
     return s;
+  }
+
+  var GAS_TMT_MONTH_MAP = {
+    jan: 0, januari: 0, january: 0,
+    feb: 1, februari: 1, pebruari: 1, february: 1,
+    mar: 2, maret: 2, march: 2,
+    apr: 3, april: 3,
+    mei: 4, may: 4,
+    jun: 5, juni: 5, june: 5,
+    jul: 6, juli: 6, july: 6,
+    agu: 7, ags: 7, agt: 7, agustus: 7, aug: 7, august: 7,
+    sep: 8, sept: 8, september: 8,
+    okt: 9, oktober: 9, oct: 9, october: 9,
+    nov: 10, nop: 10, november: 10, nopember: 10,
+    des: 11, desember: 11, dec: 11, december: 11
+  };
+
+  function formatGasTmtDmy(raw) {
+    if (raw === null || raw === undefined) return '-';
+    var pad2 = function (n) { return n < 10 ? ('0' + n) : String(n); };
+    if (raw instanceof Date || Object.prototype.toString.call(raw) === '[object Date]') {
+      if (isNaN(raw.getTime())) return '-';
+      return pad2(raw.getDate()) + '-' + pad2(raw.getMonth() + 1) + '-' + String(raw.getFullYear());
+    }
+    var s = String(raw).trim();
+    if (!s || s === '-') return '-';
+
+    var makeDmy = function (yy, mm0, dd) {
+      if (yy < 1950 || yy > 2100 || mm0 < 0 || mm0 > 11 || dd < 1 || dd > 31) return '';
+      var dt = new Date(yy, mm0, dd);
+      if (dt.getFullYear() !== yy || dt.getMonth() !== mm0 || dt.getDate() !== dd) return '';
+      return pad2(dd) + '-' + pad2(mm0 + 1) + '-' + String(yy);
+    };
+
+    var isoM = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[ T].*)?$/);
+    if (isoM) {
+      var rIso = makeDmy(Number(isoM[1]), Number(isoM[2]) - 1, Number(isoM[3]));
+      if (rIso) return rIso;
+    }
+
+    var dmyM = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+    if (dmyM) {
+      var rDmy = makeDmy(Number(dmyM[3]), Number(dmyM[2]) - 1, Number(dmyM[1]));
+      if (rDmy) return rDmy;
+    }
+
+    var textM = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+    if (textM) {
+      var mIdx = GAS_TMT_MONTH_MAP[textM[2].toLowerCase()];
+      if (mIdx !== undefined) {
+        var rTxt = makeDmy(Number(textM[3]), mIdx, Number(textM[1]));
+        if (rTxt) return rTxt;
+      }
+    }
+
+    if (/\bGMT\b|\bUTC\b|^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+/i.test(s)) {
+      var parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        var wib = new Date(parsed.getTime() + 25200000);
+        return pad2(wib.getUTCDate()) + '-' + pad2(wib.getUTCMonth() + 1) + '-' + String(wib.getUTCFullYear());
+      }
+    }
+
+    return s;
+  }
+
+  function getGasTmtSortKey(raw) {
+    var dmy = formatGasTmtDmy(raw);
+    var m = String(dmy || '').match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    if (m) return m[3] + '-' + m[2] + '-' + m[1];
+    return '9999-99-99-' + String(dmy || '');
+  }
+
+  function compareGasTmtAsc(a, b) {
+    var ka = getGasTmtSortKey(a);
+    var kb = getGasTmtSortKey(b);
+    if (ka < kb) return -1;
+    if (ka > kb) return 1;
+    return 0;
   }
 
   function parseGasNiList(raw) {
@@ -7171,6 +7605,7 @@
         : rawInst;
     }
     renderPortalUpdateDataBanner(res.updateDataAvailability || null);
+    applyPortalSeasonalTheme(res.portalTheme);
     if (res.opdVerifikasiAvailability) {
       APP_STATE.publicOpdVerifAvail = res.opdVerifikasiAvailability;
       if (typeof res.opdVerifikasiAvailability.serverNowMs === 'number') {
@@ -7258,6 +7693,516 @@
       '</div>';
   }
 
+  /* ===================== TEMA & UCAPAN NUANSA MOMEN PORTAL ===================== */
+  function getPortalThemePresetsMap() {
+    var nextYear = new Date().getFullYear() + 1;
+    var thisMonth = new Date().getMonth();
+    var nyYear = thisMonth === 0 ? new Date().getFullYear() : nextYear;
+    return {
+      default: {
+        label: 'Default Resmi',
+        palette: 'navy',
+        badge: '',
+        judul: '',
+        pesan: ''
+      },
+      tahun_baru: {
+        label: 'Tahun Baru',
+        palette: 'navy',
+        badge: 'Selamat Tahun Baru',
+        judul: 'Selamat Tahun Baru ' + nyYear,
+        pesan: 'Semoga tahun ini membawa semangat baru, kesehatan, dan keberkahan dalam pengabdian.'
+      },
+      idul_fitri: {
+        label: 'Idul Fitri',
+        palette: 'emerald',
+        badge: 'Idul Fitri',
+        judul: 'Selamat Hari Raya Idul Fitri',
+        pesan: 'Taqabbalallahu minna wa minkum. Mohon maaf lahir dan batin.'
+      },
+      idul_adha: {
+        label: 'Idul Adha',
+        palette: 'emerald',
+        badge: 'Idul Adha',
+        judul: 'Selamat Hari Raya Idul Adha',
+        pesan: 'Semoga semangat keikhlasan, kebersamaan, dan kepedulian senantiasa menyertai kita semua.'
+      },
+      ramadhan: {
+        label: 'Bulan Ramadhan',
+        palette: 'indigo',
+        badge: 'Ramadhan Mubarak',
+        judul: 'Marhaban ya Ramadhan',
+        pesan: 'Selamat menunaikan ibadah puasa. Semoga penuh berkah, kelancaran, dan kedamaian.'
+      },
+      kemerdekaan: {
+        label: 'HUT RI / 17 Agustus',
+        palette: 'crimson',
+        badge: 'Dirgahayu RI',
+        judul: 'Dirgahayu Republik Indonesia',
+        pesan: 'Bersatu dalam pengabdian, terus melaju melayani masyarakat dengan sepenuh hati.'
+      },
+      hari_korpri: {
+        label: 'HUT Korpri / ASN',
+        palette: 'navy',
+        badge: 'HUT Korpri',
+        judul: 'Selamat Hari Ulang Tahun Korpri',
+        pesan: 'ASN BerAKHLAK, menjaga integritas, dan bangga melayani bangsa.'
+      },
+      natal: {
+        label: 'Natal',
+        palette: 'festive',
+        badge: 'Selamat Natal',
+        judul: 'Selamat Hari Natal',
+        pesan: 'Semoga damai, sukacita, dan harapan baik senantiasa menyertai kita semua.'
+      },
+      custom: {
+        label: 'Kustom',
+        palette: 'amber',
+        badge: 'Informasi Momen',
+        judul: '',
+        pesan: ''
+      }
+    };
+  }
+
+  function getPortalThemeIconSvg(preset) {
+    if (preset === 'idul_fitri' || preset === 'idul_adha' || preset === 'ramadhan') {
+      return '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" /></svg>';
+    }
+    if (preset === 'kemerdekaan') {
+      return '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 1h12l-2 4 2 4H4" /></svg>';
+    }
+    if (preset === 'hari_korpri') {
+      return '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" /></svg>';
+    }
+    if (preset === 'natal') {
+      return '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l4 6h-2.5l3.5 5h-3l3 5H7l3-5H7l3.5-5H8l4-6zM12 19v2" /></svg>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19 4v3m1.5-1.5h-3" /></svg>';
+  }
+
+  function buildPortalThemeSignature(cfg) {
+    return [cfg.preset || '', cfg.palette || '', cfg.badge || '', cfg.judul || '', cfg.pesan || ''].join('|');
+  }
+
+  function isPortalThemeInDateRange(cfg) {
+    if (!cfg) return false;
+    var today = String(cfg.todayWib || '').trim();
+    if (!today) {
+      var now = new Date();
+      var y = now.getFullYear();
+      var m = ('0' + (now.getMonth() + 1)).slice(-2);
+      var d = ('0' + now.getDate()).slice(-2);
+      today = y + '-' + m + '-' + d;
+    }
+    if (cfg.tanggalMulai && today < cfg.tanggalMulai) return false;
+    if (cfg.tanggalSelesai && today > cfg.tanggalSelesai) return false;
+    return true;
+  }
+
+  function resolveEffectivePortalTheme(cfg, forceShow) {
+    if (!cfg || typeof cfg !== 'object') return null;
+    var mode = String(cfg.mode || '').toLowerCase();
+    if (mode !== 'auto' && mode !== 'manual' && mode !== 'off') {
+      mode = (cfg.aktif === 'Ya' && cfg.preset && cfg.preset !== 'default') ? 'manual' : 'off';
+    }
+    if (mode === 'off') return null;
+    if (mode === 'auto') {
+      var autoObj = cfg.autoDetected || (cfg.activePreset && cfg.activePreset !== 'default'
+        ? { preset: cfg.activePreset, palette: cfg.activePalette, badge: cfg.activeBadge, judul: cfg.activeJudul, pesan: cfg.activePesan }
+        : null);
+      if (!autoObj || !autoObj.preset || autoObj.preset === 'default') return null;
+      return {
+        mode: 'auto',
+        preset: autoObj.preset,
+        palette: autoObj.palette || 'navy',
+        badge: autoObj.badge || '',
+        judul: autoObj.judul || '',
+        pesan: autoObj.pesan || '',
+        animasi: cfg.animasi === 'Tidak' ? 'Tidak' : 'Ya'
+      };
+    }
+    if (!cfg.preset || cfg.preset === 'default') return null;
+    if (!forceShow && !isPortalThemeInDateRange(cfg)) return null;
+    if (!cfg.judul && !cfg.pesan) return null;
+    return {
+      mode: 'manual',
+      preset: cfg.preset,
+      palette: cfg.palette || 'navy',
+      badge: cfg.badge || '',
+      judul: cfg.judul || '',
+      pesan: cfg.pesan || '',
+      animasi: cfg.animasi === 'Tidak' ? 'Tidak' : 'Ya'
+    };
+  }
+
+  function detectClientAutoSeasonalThemeWib(nowOpt) {
+    var now = nowOpt || new Date();
+    var wib = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+    var year = wib.getUTCFullYear();
+    var month = wib.getUTCMonth() + 1;
+    var day = wib.getUTCDate();
+
+    try {
+      if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+        var fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          timeZone: 'Asia/Jakarta',
+          month: 'numeric',
+          day: 'numeric'
+        });
+        var parts = fmt.formatToParts(now);
+        var hm = 0;
+        var hd = 0;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'month') hm = parseInt(parts[i].value, 10) || 0;
+          if (parts[i].type === 'day') hd = parseInt(parts[i].value, 10) || 0;
+        }
+        if (hm === 10 && hd >= 1 && hd <= 7) {
+          return { preset: 'idul_fitri', palette: 'emerald', badge: 'Idul Fitri', judul: 'Selamat Hari Raya Idul Fitri', pesan: 'Taqabbalallahu minna wa minkum. Mohon maaf lahir dan batin.', source: 'AUTO' };
+        }
+        if (hm === 12 && hd >= 10 && hd <= 13) {
+          return { preset: 'idul_adha', palette: 'emerald', badge: 'Idul Adha', judul: 'Selamat Hari Raya Idul Adha', pesan: 'Semoga semangat keikhlasan, kebersamaan, dan kepedulian senantiasa menyertai kita semua.', source: 'AUTO' };
+        }
+        if (hm === 12 && hd >= 4 && hd <= 9) {
+          return { preset: 'idul_adha', palette: 'emerald', badge: (10 - hd) + ' Hari Lagi', judul: 'Menjelang Hari Raya Idul Adha', pesan: 'Menyambut Hari Raya Kurban dengan semangat keikhlasan dan kepedulian bersama.', source: 'AUTO' };
+        }
+        if (hm === 9 && hd >= 25) {
+          return { preset: 'idul_fitri', palette: 'emerald', badge: 'Menjelang Idul Fitri', judul: 'Menjelang Hari Raya Idul Fitri', pesan: 'Semoga amal ibadah Ramadhan kita diterima dan membawa keberkahan bagi semua.', source: 'AUTO' };
+        }
+        if (hm === 9 && hd >= 1 && hd <= 24) {
+          return { preset: 'ramadhan', palette: 'indigo', badge: 'Ramadhan Mubarak', judul: 'Marhaban ya Ramadhan', pesan: 'Selamat menunaikan ibadah puasa. Semoga penuh berkah, kelancaran, dan kedamaian.', source: 'AUTO' };
+        }
+        if (hm === 8 && hd >= 23) {
+          return { preset: 'ramadhan', palette: 'indigo', badge: 'Menjelang Ramadhan', judul: 'Menjelang Bulan Suci Ramadhan', pesan: 'Mari sambut bulan penuh berkah dengan hati bersih dan semangat pengabdian terbaik.', source: 'AUTO' };
+        }
+      }
+    } catch (eHjC) {}
+
+    if (month === 12 && day >= 26) {
+      var nextYear = year + 1;
+      return { preset: 'tahun_baru', palette: 'navy', badge: Math.max(1, 32 - day) + ' Hari Lagi', judul: 'Menjelang Tahun Baru ' + nextYear, pesan: 'Terima kasih atas dedikasi dan pengabdian sepanjang ' + year + '. Mari sambut ' + nextYear + ' dengan semangat baru.', source: 'AUTO' };
+    }
+    if (month === 1 && day >= 1 && day <= 7) {
+      return { preset: 'tahun_baru', palette: 'navy', badge: 'Tahun Baru ' + year, judul: 'Selamat Tahun Baru ' + year, pesan: 'Semoga tahun ini membawa semangat baru, kesehatan, dan keberkahan dalam pengabdian.', source: 'AUTO' };
+    }
+    if (month === 12 && day >= 18 && day <= 24) {
+      return { preset: 'natal', palette: 'festive', badge: (25 - day) + ' Hari Lagi', judul: 'Menjelang Hari Natal ' + year, pesan: 'Semoga damai, sukacita, dan kehangatan menyertai seluruh pegawai dan keluarga.', source: 'AUTO' };
+    }
+    if (month === 12 && day === 25) {
+      return { preset: 'natal', palette: 'festive', badge: 'Selamat Natal', judul: 'Selamat Hari Natal ' + year, pesan: 'Semoga damai, sukacita, dan harapan baik senantiasa menyertai kita semua.', source: 'AUTO' };
+    }
+    if (month === 8 && day >= 1 && day <= 21) {
+      var hutKe = Math.max(1, year - 1945);
+      if (day < 17) {
+        return { preset: 'kemerdekaan', palette: 'crimson', badge: (17 - day) + ' Hari Lagi', judul: 'Menjelang HUT ke-' + hutKe + ' Kemerdekaan RI', pesan: 'Semangat kemerdekaan, bersatu melayani masyarakat dengan sepenuh hati.', source: 'AUTO' };
+      }
+      return { preset: 'kemerdekaan', palette: 'crimson', badge: '17 Agustus ' + year, judul: 'Dirgahayu ke-' + hutKe + ' Republik Indonesia', pesan: 'Bersatu dalam pengabdian, terus melaju melayani masyarakat dengan sepenuh hati.', source: 'AUTO' };
+    }
+    if ((month === 11 && day >= 24 && day <= 30) || (month === 12 && day === 1)) {
+      if (month === 11 && day < 29) {
+        return { preset: 'hari_korpri', palette: 'navy', badge: (29 - day) + ' Hari Lagi', judul: 'Menjelang Hari Ulang Tahun Korpri', pesan: 'Menjaga integritas ASN BerAKHLAK, bangga melayani bangsa.', source: 'AUTO' };
+      }
+      return { preset: 'hari_korpri', palette: 'navy', badge: 'HUT Korpri', judul: 'Selamat Hari Ulang Tahun Korpri', pesan: 'ASN BerAKHLAK, menjaga integritas, dan bangga melayani bangsa.', source: 'AUTO' };
+    }
+    return null;
+  }
+
+  function applyPortalSeasonalTheme(themeCfg, forceShow) {
+    var banner = document.getElementById('portal-seasonal-banner');
+    var body = document.body;
+    var cfg = (themeCfg && typeof themeCfg === 'object')
+      ? themeCfg
+      : { mode: 'auto', aktif: 'Ya', preset: 'default', palette: 'navy', badge: '', judul: '', pesan: '', tanggalMulai: '', tanggalSelesai: '', animasi: 'Ya', autoDetected: detectClientAutoSeasonalThemeWib() };
+    if (!cfg.autoDetected && cfg.mode === 'auto' && (!cfg.activePreset || cfg.activePreset === 'default')) {
+      cfg.autoDetected = detectClientAutoSeasonalThemeWib();
+    }
+    APP_STATE.portalTheme = cfg;
+
+    var eff = resolveEffectivePortalTheme(cfg, forceShow);
+    if (!eff) {
+      if (body) body.removeAttribute('data-portal-palette');
+      if (banner) banner.classList.add('hidden');
+      return;
+    }
+
+    var allowedPalettes = ['navy', 'emerald', 'crimson', 'indigo', 'amber', 'festive'];
+    var palette = allowedPalettes.indexOf(eff.palette) !== -1 ? eff.palette : 'navy';
+    if (body) body.setAttribute('data-portal-palette', palette);
+
+    if (!banner) return;
+    var sig = buildPortalThemeSignature(eff);
+    var dismissedSig = '';
+    try { dismissedSig = sessionStorage.getItem('ptm_theme_dismissed_pk') || ''; } catch (eDs) {}
+    if (!forceShow && dismissedSig && dismissedSig === sig) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    banner.className = 'seasonal-banner-wrap seasonal-palette-' + palette + (eff.animasi === 'Tidak' ? '' : ' seasonal-animated') + ' no-print';
+    banner.setAttribute('data-theme-sig', sig);
+
+    var iconEl = document.getElementById('psb-icon');
+    var badgeEl = document.getElementById('psb-badge');
+    var titleEl = document.getElementById('psb-title');
+    var msgEl = document.getElementById('psb-message');
+    if (iconEl) iconEl.innerHTML = getPortalThemeIconSvg(eff.preset);
+    if (badgeEl) {
+      if (eff.badge) {
+        badgeEl.textContent = eff.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.textContent = '';
+        badgeEl.classList.add('hidden');
+      }
+    }
+    if (titleEl) titleEl.textContent = eff.judul || '';
+    if (msgEl) {
+      if (eff.pesan) {
+        msgEl.textContent = eff.pesan;
+        msgEl.classList.remove('hidden');
+      } else {
+        msgEl.textContent = '';
+        msgEl.classList.add('hidden');
+      }
+    }
+    banner.classList.remove('hidden');
+  }
+
+  function dismissPortalSeasonalBanner() {
+    var banner = document.getElementById('portal-seasonal-banner');
+    if (!banner) return;
+    var sig = banner.getAttribute('data-theme-sig') || '';
+    try {
+      if (sig) sessionStorage.setItem('ptm_theme_dismissed_pk', sig);
+    } catch (eDs2) {}
+    banner.classList.add('hidden');
+  }
+
+  function readPortalThemeFormValues() {
+    var presetEl = document.getElementById('pt-preset');
+    var modeEl = document.getElementById('pt-aktif');
+    var paletteEl = document.getElementById('pt-palette');
+    var badgeEl = document.getElementById('pt-badge');
+    var judulEl = document.getElementById('pt-judul');
+    var pesanEl = document.getElementById('pt-pesan');
+    var mulaiEl = document.getElementById('pt-mulai');
+    var selesaiEl = document.getElementById('pt-selesai');
+    var animEl = document.getElementById('pt-animasi');
+    var mode = modeEl ? modeEl.value : 'auto';
+    if (mode !== 'auto' && mode !== 'manual' && mode !== 'off') mode = 'auto';
+    var preset = presetEl ? presetEl.value : 'default';
+    return {
+      mode: mode,
+      aktif: (mode === 'auto' || (mode === 'manual' && preset !== 'default')) ? 'Ya' : 'Tidak',
+      preset: preset,
+      palette: paletteEl ? paletteEl.value : 'navy',
+      badge: badgeEl ? badgeEl.value.trim() : '',
+      judul: judulEl ? judulEl.value.trim() : '',
+      pesan: pesanEl ? pesanEl.value.trim() : '',
+      tanggalMulai: mulaiEl ? mulaiEl.value.trim() : '',
+      tanggalSelesai: selesaiEl ? selesaiEl.value.trim() : '',
+      animasi: (animEl && animEl.checked) ? 'Ya' : 'Tidak',
+      autoDetected: (APP_STATE.portalTheme && APP_STATE.portalTheme.autoDetected) || detectClientAutoSeasonalThemeWib()
+    };
+  }
+
+  function hydratePortalThemeAdminForm(configMap) {
+    var raw = (configMap && configMap.PORTAL_THEME_CONFIG_JSON) || '';
+    var parsed = null;
+    if (raw && typeof raw === 'string') {
+      try { parsed = JSON.parse(raw); } catch (eHp) { parsed = null; }
+    } else if (raw && typeof raw === 'object') {
+      parsed = raw;
+    }
+    var baseAuto = (APP_STATE.portalTheme && APP_STATE.portalTheme.autoDetected) || detectClientAutoSeasonalThemeWib();
+    var cfg = parsed || (APP_STATE.portalTheme || { mode: 'auto', aktif: 'Ya', preset: 'default', palette: 'navy', badge: '', judul: '', pesan: '', tanggalMulai: '', tanggalSelesai: '', animasi: 'Ya' });
+    if (!cfg.autoDetected && baseAuto) cfg.autoDetected = baseAuto;
+    var mode = String(cfg.mode || '').toLowerCase();
+    if (mode !== 'auto' && mode !== 'manual' && mode !== 'off') {
+      mode = (cfg.aktif === 'Ya' && cfg.preset && cfg.preset !== 'default') ? 'manual' : 'auto';
+    }
+
+    var modeEl = document.getElementById('pt-aktif');
+    var presetEl = document.getElementById('pt-preset');
+    var paletteEl = document.getElementById('pt-palette');
+    var badgeEl = document.getElementById('pt-badge');
+    var judulEl = document.getElementById('pt-judul');
+    var pesanEl = document.getElementById('pt-pesan');
+    var mulaiEl = document.getElementById('pt-mulai');
+    var selesaiEl = document.getElementById('pt-selesai');
+    var animEl = document.getElementById('pt-animasi');
+    if (modeEl) modeEl.value = mode;
+    if (presetEl) presetEl.value = cfg.preset || 'default';
+    if (paletteEl) paletteEl.value = cfg.palette || 'navy';
+    if (badgeEl) badgeEl.value = cfg.badge || '';
+    if (judulEl) judulEl.value = cfg.judul || '';
+    if (pesanEl) pesanEl.value = cfg.pesan || '';
+    if (mulaiEl) mulaiEl.value = cfg.tanggalMulai || '';
+    if (selesaiEl) selesaiEl.value = cfg.tanggalSelesai || '';
+    if (animEl) animEl.checked = cfg.animasi !== 'Tidak';
+
+    var savedEl = document.getElementById('pt-saved-status');
+    var presets = getPortalThemePresetsMap();
+    if (savedEl) {
+      if (mode === 'auto') {
+        savedEl.textContent = cfg.autoDetected ? ('Otomatis Aktif: ' + cfg.autoDetected.judul) : 'Mode: Otomatis (Menunggu Momen)';
+        savedEl.className = 'px-2.5 py-1 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800 font-semibold whitespace-nowrap shrink-0';
+      } else if (mode === 'manual' && cfg.preset && cfg.preset !== 'default') {
+        var lbl = (presets[cfg.preset] && presets[cfg.preset].label) || cfg.preset;
+        savedEl.textContent = 'Manual: ' + lbl;
+        savedEl.className = 'px-2.5 py-1 rounded-md border border-sky-200 bg-sky-50 text-sky-800 font-semibold whitespace-nowrap shrink-0';
+      } else {
+        savedEl.textContent = 'Status: Default Resmi';
+        savedEl.className = 'px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-slate-600 font-semibold whitespace-nowrap shrink-0';
+      }
+    }
+    renderPortalThemeAdminPreview();
+  }
+
+  function onPortalThemePresetChange() {
+    var presetEl = document.getElementById('pt-preset');
+    var modeEl = document.getElementById('pt-aktif');
+    var paletteEl = document.getElementById('pt-palette');
+    var badgeEl = document.getElementById('pt-badge');
+    var judulEl = document.getElementById('pt-judul');
+    var pesanEl = document.getElementById('pt-pesan');
+    var key = presetEl ? presetEl.value : 'default';
+    var presets = getPortalThemePresetsMap();
+    var p = presets[key] || presets.default;
+
+    if (key === 'default') {
+      if (modeEl) modeEl.value = 'off';
+      if (paletteEl) paletteEl.value = 'navy';
+    } else {
+      if (modeEl) modeEl.value = 'manual';
+      if (paletteEl) paletteEl.value = p.palette || 'navy';
+      if (key !== 'custom') {
+        if (badgeEl) badgeEl.value = p.badge || '';
+        if (judulEl) judulEl.value = p.judul || '';
+        if (pesanEl) pesanEl.value = p.pesan || '';
+      }
+    }
+    renderPortalThemeAdminPreview();
+  }
+
+  function renderPortalThemeAdminPreview() {
+    var box = document.getElementById('pt-live-preview');
+    if (!box) return;
+    var cfg = readPortalThemeFormValues();
+    var eff = resolveEffectivePortalTheme(cfg, true);
+    if (!eff) {
+      var msgEmpty = cfg.mode === 'auto'
+        ? 'Mode <strong>Otomatis Menjelang Momen</strong> aktif — saat ini sedang tidak memasuki jadwal momen khusus sehingga tampil sebagai Default Resmi.'
+        : 'Mode <strong>Default Resmi</strong> — banner ucapan tidak ditampilkan. Pilih <strong>Otomatis Menjelang Momen</strong> atau pilih nuansa manual untuk melihat pratinjau.';
+      box.innerHTML = '<div class="px-4 py-3 bg-slate-50 text-slate-500 text-xs">' + msgEmpty + '</div>';
+      return;
+    }
+    var palette = ['navy', 'emerald', 'crimson', 'indigo', 'amber', 'festive'].indexOf(eff.palette) !== -1 ? eff.palette : 'navy';
+    var animCls = eff.animasi === 'Tidak' ? '' : ' seasonal-animated';
+    box.innerHTML =
+      '<div class="seasonal-banner-wrap seasonal-palette-' + escapeHtml(palette) + animCls + '">' +
+        '<span class="seasonal-deco-dot w-1.5 h-1.5 top-2 left-[8%]"></span>' +
+        '<span class="seasonal-deco-dot d2 w-2 h-2 bottom-2 left-[26%]"></span>' +
+        '<span class="seasonal-deco-dot d3 w-1.5 h-1.5 top-2.5 right-[16%]"></span>' +
+        '<div class="relative z-10 px-4 py-2.5 flex items-center gap-3">' +
+          '<div class="w-9 h-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200 shrink-0">' + getPortalThemeIconSvg(eff.preset) + '</div>' +
+          '<div class="min-w-0">' +
+            '<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">' +
+              (eff.badge ? '<span class="text-[10px] font-semibold tracking-wide uppercase text-amber-200 bg-white/10 border border-white/20 px-1.5 py-0.5 rounded">' + escapeHtml(eff.badge) + '</span>' : '') +
+              '<span class="text-sm font-bold text-white leading-snug">' + escapeHtml(eff.judul || 'Ucapan Portal') + '</span>' +
+            '</div>' +
+            (eff.pesan ? '<p class="text-xs text-white/90 leading-snug mt-0.5">' + escapeHtml(eff.pesan) + '</p>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function previewPortalThemeLive() {
+    var cfg = readPortalThemeFormValues();
+    applyPortalSeasonalTheme(cfg, true);
+    if (resolveEffectivePortalTheme(cfg, true)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function resetPortalThemeToDefault() {
+    var presetEl = document.getElementById('pt-preset');
+    var modeEl = document.getElementById('pt-aktif');
+    var paletteEl = document.getElementById('pt-palette');
+    var badgeEl = document.getElementById('pt-badge');
+    var judulEl = document.getElementById('pt-judul');
+    var pesanEl = document.getElementById('pt-pesan');
+    var mulaiEl = document.getElementById('pt-mulai');
+    var selesaiEl = document.getElementById('pt-selesai');
+    var animEl = document.getElementById('pt-animasi');
+    if (modeEl) modeEl.value = 'auto';
+    if (presetEl) presetEl.value = 'default';
+    if (paletteEl) paletteEl.value = 'navy';
+    if (badgeEl) badgeEl.value = '';
+    if (judulEl) judulEl.value = '';
+    if (pesanEl) pesanEl.value = '';
+    if (mulaiEl) mulaiEl.value = '';
+    if (selesaiEl) selesaiEl.value = '';
+    if (animEl) animEl.checked = true;
+    renderPortalThemeAdminPreview();
+    applyPortalSeasonalTheme(readPortalThemeFormValues(), true);
+  }
+
+  function handleSavePortalThemeConfig(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var cfg = readPortalThemeFormValues();
+    if (cfg.mode === 'manual' && cfg.preset !== 'default' && !cfg.judul && !cfg.pesan) {
+      Swal.fire({ icon: 'warning', title: 'Lengkapi Ucapan', text: 'Isi minimal Judul Ucapan Utama atau Pesan Ucapan sebelum menyimpan mode manual.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    if (cfg.tanggalMulai && cfg.tanggalSelesai && cfg.tanggalMulai > cfg.tanggalSelesai) {
+      Swal.fire({ icon: 'warning', title: 'Rentang Tanggal Tidak Valid', text: 'Tanggal Mulai Tampil tidak boleh melebihi Tanggal Selesai Tampil.', confirmButtonColor: '#13293D' });
+      return;
+    }
+    showLoading('Menyimpan nuansa & ucapan portal...');
+    gasCall('savePortalThemeConfig', [APP_STATE.token, {
+      mode: cfg.mode,
+      aktif: cfg.aktif,
+      preset: cfg.preset,
+      palette: cfg.palette,
+      badge: cfg.badge,
+      judul: cfg.judul,
+      pesan: cfg.pesan,
+      tanggalMulai: cfg.tanggalMulai,
+      tanggalSelesai: cfg.tanggalSelesai,
+      animasi: cfg.animasi
+    }])
+      .then(function (res) {
+        var saved = (res && res.portalTheme) || cfg;
+        try {
+          sessionStorage.removeItem('ptm_theme_dismissed_pk');
+          var pubCache = gasSessionGet('ptm_public_info_v1');
+          if (pubCache && pubCache.data) {
+            pubCache.data.portalTheme = saved;
+            gasSessionSet('ptm_public_info_v1', pubCache);
+          }
+        } catch (eSc) {}
+        if (APP_STATE.adminData && APP_STATE.adminData.config) {
+          APP_STATE.adminData.config.PORTAL_THEME_CONFIG_JSON = JSON.stringify(saved);
+        }
+        APP_STATE.portalTheme = saved;
+        hydratePortalThemeAdminForm({ PORTAL_THEME_CONFIG_JSON: saved });
+        applyPortalSeasonalTheme(saved, false);
+        var infoTxt = saved.mode === 'auto'
+          ? 'Mode Otomatis Menjelang Momen aktif.'
+          : (saved.mode === 'manual' && saved.preset !== 'default'
+              ? ('Banner ucapan "' + (saved.judul || saved.preset) + '" sudah diterapkan ke portal.')
+              : 'Portal dikembalikan ke tampilan Default Resmi.');
+        Swal.fire({
+          icon: 'success',
+          title: 'Nuansa Portal Tersimpan',
+          text: infoTxt,
+          confirmButtonColor: '#13293D'
+        });
+      })
+      .catch(showError);
+  }
+
   function loadPublicInfo() {
     var preloaded = (typeof window !== 'undefined' && window.__INITIAL_PUBLIC_INFO__) ? window.__INITIAL_PUBLIC_INFO__ : null;
     if (preloaded && preloaded.appTitle) {
@@ -7328,7 +8273,7 @@
         if (card) card.classList.remove('hidden');
         document.getElementById('upd-portal-nama').textContent = (res.nama || ni) + ' (' + res.niPppk + ')';
         document.getElementById('upd-portal-jabatan-unit').textContent = (res.jabatan || '-') + ' — ' + (res.unitKerja || '-');
-        document.getElementById('upd-portal-asli-tmt').textContent = res.tmtAsli || '-';
+        document.getElementById('upd-portal-asli-tmt').textContent = formatGasTmtDmy(res.tmtAsli);
         document.getElementById('upd-portal-asli-masa').textContent = res.masaPerjanjianAsli || '-';
 
         var badgeEl = document.getElementById('upd-portal-existing-badge');
@@ -7343,7 +8288,7 @@
             badgeEl.textContent = 'Sudah Update (' + (ex.Updated_At || '-') + ')';
             badgeEl.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800';
           }
-          if (tmtIn) tmtIn.value = (ex.TMT_Update && ex.TMT_Update !== '-') ? ex.TMT_Update : '';
+          if (tmtIn) tmtIn.value = (ex.TMT_Update && ex.TMT_Update !== '-') ? toGasIsoDateInput(ex.TMT_Update) : '';
           if (awalIn) awalIn.value = (ex.Awal_Kerja_Update && ex.Awal_Kerja_Update !== '-') ? ex.Awal_Kerja_Update : '';
           if (akhirIn) akhirIn.value = (ex.Akhir_Kerja_Update && ex.Akhir_Kerja_Update !== '-') ? ex.Akhir_Kerja_Update : '';
         } else {
@@ -7883,11 +8828,12 @@
         var mstTmtVal = data.masterTmt ? String(data.masterTmt).trim() : '';
         defaultManualTmt = (updTmtVal && updTmtVal !== '-') ? updTmtVal : ((mstTmtVal && mstTmtVal !== '-') ? mstTmtVal : '');
       }
+      if (defaultManualTmt && defaultManualTmt !== '-') defaultManualTmt = formatGasTmtDmy(defaultManualTmt);
       if (mTmtEl && document.activeElement !== mTmtEl) mTmtEl.value = defaultManualTmt;
       if (mTmtHintEl) {
         var rawMstTmtHint = data.masterTmt ? String(data.masterTmt).trim() : '';
         if (rawMstTmtHint && rawMstTmtHint !== '-') {
-          mTmtHintEl.textContent = 'Data master: ' + rawMstTmtHint;
+          mTmtHintEl.textContent = 'Data master: ' + formatGasTmtDmy(rawMstTmtHint);
           mTmtHintEl.classList.remove('hidden');
         } else {
           mTmtHintEl.textContent = '';
@@ -8161,8 +9107,7 @@
     var u = APP_STATE.pppkData && APP_STATE.pppkData.user ? APP_STATE.pppkData.user : null;
     var link = u ? (u.Link_Drive_Kontrak_Kerja || u.Link_PK_Final || '') : '';
     if (!u || !link) return;
-    var dlName = u.Nama_File_Kontrak || ('KONTRAK_EMETERAI_' + u.NI_PPPK + '.pdf');
-    downloadRawDriveFile(link, dlName);
+    downloadRawDriveFile(link, u.Nama_File_Kontrak || ('KONTRAK_EMETERAI_' + u.NI_PPPK + '.pdf'));
   }
 
   function submitPPPKKontrakEMeteraiFile(inputEl) {
@@ -8922,7 +9867,7 @@
       title: item.Nama_Dokumen,
       metaSuffix: 'Status: ' + (item.Status_Dokumen || '-'),
       noteText: item.Catatan ? ('Catatan Verifikator: ' + item.Catatan) : '',
-      fallbackFileName: item.ID_Dokumen + '.pdf'
+      fallbackFileName: item.Nama_File_Upload || (item.ID_Dokumen + '.pdf')
     });
   }
 
@@ -9744,7 +10689,7 @@
             var npEl = document.getElementById('pppk-live-nomor-pk-label');
             if (npEl) npEl.textContent = res.nomorPk + ' (Eksklusif Anda · Tahun Unduh ' + new Date().getFullYear() + ')';
           }
-          var outFileName = res.fileName || ('PK_' + (APP_STATE.pppkData && APP_STATE.pppkData.user ? APP_STATE.pppkData.user.NI_PPPK : 'PPPK') + '.pdf');
+          var outFileName = res.fileName || ('PERJANJIAN_KERJA_' + ((APP_STATE.pppkData && APP_STATE.pppkData.user && APP_STATE.pppkData.user.NI_PPPK) || 'PPPK') + '.pdf');
           triggerBase64Download(res.base64Pdf || res.base64File, 'application/pdf', outFileName);
           var box = document.getElementById('pppk-draft-result');
           if (box) {
@@ -10899,15 +11844,32 @@
   }
 
   function populateOpdTidakMasterDatalist_() {
-    var dl = document.getElementById('opd-tidak-master-datalist');
-    if (!dl) return;
     var list = getActiveOpdMasterCandidates();
-    dl.innerHTML = list.map(function (m) {
-      var ni = String(m.NI_PPPK || '').trim();
-      var nm = String(m.Nama || '-').trim();
-      var uk = String(m.Unit_Kerja || '-').trim();
-      return '<option value="' + escapeHtml(ni) + '">' + escapeHtml(nm + ' — ' + uk) + '</option>';
-    }).join('');
+    var dl = document.getElementById('opd-tidak-master-datalist');
+    if (dl) {
+      dl.innerHTML = list.map(function (m) {
+        var ni = String(m.NI_PPPK || '').trim();
+        var nm = String(m.Nama || '-').trim();
+        var uk = String(m.Unit_Kerja || '-').trim();
+        return '<option value="' + escapeHtml(ni) + '">' + escapeHtml(nm + ' — ' + uk) + '</option>';
+      }).join('');
+    }
+    var sel = document.getElementById('opd-tidak-quick-select');
+    if (sel) {
+      var prevVal = String(sel.value || '');
+      if (!list.length) {
+        sel.innerHTML = '<option value="">-- Data Master PPPK naungan belum tersedia (tetap bisa klik + Tambah Pegawai) --</option>';
+      } else {
+        sel.innerHTML = '<option value="">-- Pilih cepat ASN dari Master PPPK untuk ditambahkan (' + list.length + ') --</option>' +
+          list.map(function (m) {
+            var ni = String(m.NI_PPPK || '').trim();
+            var nm = String(m.Nama || '-').trim();
+            var uk = String(m.Unit_Kerja || '-').trim();
+            return '<option value="' + escapeHtml(ni) + '">' + escapeHtml(ni + ' — ' + nm + ' (' + uk + ')') + '</option>';
+          }).join('');
+        if (prevVal) sel.value = prevVal;
+      }
+    }
   }
 
   function getOpdTidakRowValidation_(row, extendedSet, seenSet, maps) {
@@ -11002,8 +11964,45 @@
       alasan: String(p.alasan || '').trim(),
       keterangan: String(p.keterangan || '').trim()
     });
+    var newIdx = APP_STATE._opdTidakDiperpanjangRows.length - 1;
     renderOpdTidakDiperpanjangList();
     refreshOpdUsulanStepCards();
+    var targetId = p.niPppk ? ('opd-tidak-alasan-select-' + newIdx) : ('opd-tidak-ni-input-' + newIdx);
+    setTimeout(function () {
+      var focusEl = document.getElementById(targetId);
+      if (focusEl) {
+        if (focusEl.scrollIntoView) focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (focusEl.focus) focusEl.focus();
+      }
+    }, 30);
+  }
+
+  function addOpdTidakFromQuickSelect() {
+    var sel = document.getElementById('opd-tidak-quick-select');
+    var ni = sel ? String(sel.value || '').replace(/\s+/g, '').trim() : '';
+    if (!ni) {
+      addOpdTidakDiperpanjangRow();
+      return;
+    }
+    if (!Array.isArray(APP_STATE._opdTidakDiperpanjangRows)) {
+      APP_STATE._opdTidakDiperpanjangRows = [];
+    }
+    for (var i = 0; i < APP_STATE._opdTidakDiperpanjangRows.length; i++) {
+      var existingNi = String((APP_STATE._opdTidakDiperpanjangRows[i] && APP_STATE._opdTidakDiperpanjangRows[i].niPppk) || '').replace(/\s+/g, '').trim();
+      if (existingNi === ni) {
+        Swal.fire({ icon: 'info', title: 'Sudah Ada di Daftar', text: 'NI PPPK ' + ni + ' sudah ditambahkan pada Daftar Tidak Diperpanjang.' });
+        return;
+      }
+    }
+    var maps = getOpdMasterLookupMaps_();
+    var m = maps.masterByNi[ni];
+    var u = maps.userByNi[ni];
+    if (sel) sel.value = '';
+    addOpdTidakDiperpanjangRow({
+      niPppk: ni,
+      nama: (m && m.Nama) || (u && u.Nama) || '',
+      unitKerja: (m && m.Unit_Kerja) || (u && u.Unit_Kerja) || ''
+    });
   }
 
   function removeOpdTidakDiperpanjangRow(idx) {
@@ -11015,14 +12014,18 @@
 
   function updateOpdTidakDiperpanjangField(idx, field, val) {
     if (!Array.isArray(APP_STATE._opdTidakDiperpanjangRows) || !APP_STATE._opdTidakDiperpanjangRows[idx]) return;
-    APP_STATE._opdTidakDiperpanjangRows[idx][field] = String(val || '');
-    var maps = getOpdMasterLookupMaps_();
+    var rawVal = String(val || '');
     if (field === 'niPppk') {
-      var cleanNi = String(val || '').replace(/\s+/g, '').trim();
+      var extractedMatch = rawVal.match(/\b(\d{8,20})\b/);
+      var cleanNi = extractedMatch ? extractedMatch[1] : rawVal.replace(/\s+/g, '').trim();
+      APP_STATE._opdTidakDiperpanjangRows[idx].niPppk = cleanNi;
+      var maps = getOpdMasterLookupMaps_();
       var m = maps.masterByNi[cleanNi];
       var u = maps.userByNi[cleanNi];
       APP_STATE._opdTidakDiperpanjangRows[idx].nama = (m && m.Nama) || (u && u.Nama) || '';
       APP_STATE._opdTidakDiperpanjangRows[idx].unitKerja = (m && m.Unit_Kerja) || (u && u.Unit_Kerja) || '';
+    } else {
+      APP_STATE._opdTidakDiperpanjangRows[idx][field] = rawVal;
     }
     refreshOpdTidakRowHints_();
     refreshOpdUsulanStepCards();
@@ -11134,8 +12137,8 @@
       if (isNihil) wrapEl.classList.add('hidden');
       else wrapEl.classList.remove('hidden');
     }
-    if (addBtn) addBtn.disabled = isNihil;
-    if (autoBtn) autoBtn.disabled = isNihil;
+    if (addBtn) addBtn.disabled = false;
+    if (autoBtn) autoBtn.disabled = false;
 
     if (isNihil) {
       updateOpdTidakOverlapBanner_([]);
@@ -11176,11 +12179,11 @@
         '<tr class="align-top hover:bg-slate-50/70">' +
           '<td class="py-2 px-2.5 text-slate-500 font-mono">' + (idx + 1) + '</td>' +
           '<td class="py-2 px-2.5">' +
-            '<input type="text" list="opd-tidak-master-datalist" value="' + escapeHtml(r.niPppk || '') + '" oninput="updateOpdTidakDiperpanjangField(' + idx + ', \'niPppk\', this.value)" placeholder="18 digit NI PPPK..." class="w-full px-2 py-1.5 border border-slate-300 rounded font-mono text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]" />' +
+            '<input id="opd-tidak-ni-input-' + idx + '" type="text" list="opd-tidak-master-datalist" value="' + escapeHtml(r.niPppk || '') + '" oninput="updateOpdTidakDiperpanjangField(' + idx + ', \'niPppk\', this.value)" onchange="updateOpdTidakDiperpanjangField(' + idx + ', \'niPppk\', this.value)" placeholder="18 digit NI PPPK..." class="w-full px-2 py-1.5 border border-slate-300 rounded font-mono text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]" />' +
             '<div id="opd-tidak-row-info-' + idx + '" class="text-[10px] mt-1 ' + v.cls + '">' + escapeHtml(v.note) + '</div>' +
           '</td>' +
           '<td class="py-2 px-2.5">' +
-            '<select onchange="updateOpdTidakDiperpanjangField(' + idx + ', \'alasan\', this.value)" class="w-full px-2 py-1.5 border border-slate-300 rounded text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]">' +
+            '<select id="opd-tidak-alasan-select-' + idx + '" onchange="updateOpdTidakDiperpanjangField(' + idx + ', \'alasan\', this.value)" class="w-full px-2 py-1.5 border border-slate-300 rounded text-[11px] bg-white focus:outline-none focus:ring-1 focus:ring-[#13293D]">' +
               selectOpts +
             '</select>' +
           '</td>' +
@@ -11286,10 +12289,10 @@
     if (tmtSel) {
       var tmtMap = {};
       list.forEach(function (m) {
-        var t = String(m.TMT || '').trim();
+        var t = formatGasTmtDmy(m.TMT);
         if (t && t !== '-') tmtMap[t] = true;
       });
-      var tmtOpts = Object.keys(tmtMap).sort();
+      var tmtOpts = Object.keys(tmtMap).sort(compareGasTmtAsc);
       tmtSel.innerHTML = '<option value="ALL">Semua TMT</option>' + tmtOpts.map(function (t) {
         return '<option value="' + escapeHtml(t) + '"' + (t === selectedTmt ? ' selected' : '') + '>' + escapeHtml('TMT ' + t) + '</option>';
       }).join('');
@@ -11302,7 +12305,7 @@
     var qEl = document.getElementById('opd-master-search');
     var q = qEl ? qEl.value.trim().toLowerCase() : '';
     var filtered = list.filter(function (m) {
-      if (selectedTmt !== 'ALL' && String(m.TMT || '').trim() !== selectedTmt) return false;
+      if (selectedTmt !== 'ALL' && formatGasTmtDmy(m.TMT) !== selectedTmt) return false;
       if (q) {
         return String(m.NI_PPPK || '').toLowerCase().indexOf(q) !== -1 ||
           String(m.Nama || '').toLowerCase().indexOf(q) !== -1 ||
@@ -11324,7 +12327,8 @@
     wrap.innerHTML = filtered.map(function (m) {
       var ni = String(m.NI_PPPK || '').trim();
       var checked = Boolean(selectedMap[ni]);
-      var tmtLabel = m.TMT && m.TMT !== '-' ? (' · TMT ' + escapeHtml(m.TMT)) : '';
+      var mTmtFmt = formatGasTmtDmy(m.TMT);
+      var tmtLabel = (mTmtFmt && mTmtFmt !== '-') ? (' · TMT ' + escapeHtml(mTmtFmt)) : '';
       return (
         '<label class="flex items-start gap-2.5 px-3 py-2 hover:bg-slate-50 cursor-pointer text-xs">' +
           '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleOpdMasterCandidate(\'' + escapeHtml(ni) + '\')" class="mt-0.5 rounded border-slate-300 text-[#13293D]" />' +
@@ -11359,7 +12363,7 @@
     var seen = {};
     arr.forEach(function (n) { seen[n] = true; });
     getActiveOpdMasterCandidates().filter(function (m) {
-      if (selectedTmt !== 'ALL' && String(m.TMT || '').trim() !== selectedTmt) return false;
+      if (selectedTmt !== 'ALL' && formatGasTmtDmy(m.TMT) !== selectedTmt) return false;
       if (q) {
         return String(m.NI_PPPK || '').toLowerCase().indexOf(q) !== -1 ||
           String(m.Nama || '').toLowerCase().indexOf(q) !== -1 ||
@@ -12199,11 +13203,12 @@
         : '<span class="text-xs text-slate-400">Belum diunggah PPPK</span>';
 
       var tteLink = String(u.Link_Dokumen_TTE || '').trim();
+      var tteNameDkm = String(u.Nama_Dokumen_TTE || '').trim() || ('DOKUMEN_TTE_' + u.NI_PPPK + '.pdf');
       var tteHtml = tteLink
         ? '<div class="space-y-1 text-xs">' +
             '<div class="font-semibold text-emerald-700 truncate max-w-[200px]" title="' + escapeHtml(u.Nama_Dokumen_TTE || '') + '">' + escapeHtml(u.Nama_Dokumen_TTE || 'Dokumen TTE') + '</div>' +
             '<div class="text-[11px] text-slate-500 font-mono">' + escapeHtml(u.Tanggal_Upload_TTE || '-') + (u.Sha256_Dokumen_TTE ? (' · ' + escapeHtml(String(u.Sha256_Dokumen_TTE).slice(0, 10)) + '...') : '') + '</div>' +
-            '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(tteLink) + '\', \'' + escapeHtml(u.Nama_Dokumen_TTE || ('DOKUMEN_TTE_' + u.NI_PPPK + '.pdf')) + '\')" class="text-[#13293D] font-semibold hover:underline">Unduh PDF TTE &rarr;</button>' +
+            '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(tteLink) + '\', \'' + escapeHtml(tteNameDkm) + '\')" class="text-[#13293D] font-semibold hover:underline">Unduh PDF TTE &rarr;</button>' +
           '</div>'
         : '<span class="text-xs text-amber-700 font-medium">Belum diunggah</span>';
 
@@ -12701,6 +13706,7 @@
     tbody.innerHTML = pppkMeta.items.map(function (row) {
       var u = row.user;
       var kNameRow = u.Nama_File_Kontrak || ('KONTRAK_EMETERAI_' + u.NI_PPPK + '.pdf');
+      var tteNameRow = u.Nama_Dokumen_TTE || ('DOKUMEN_TTE_' + u.NI_PPPK + '.pdf');
       var kontrakCell = u.Link_Drive_Kontrak_Kerja
         ? (/\/folders\//i.test(String(u.Link_Drive_Kontrak_Kerja))
             ? '<a href="' + escapeHtml(u.Link_Drive_Kontrak_Kerja) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#13293D] hover:underline">Buka Folder Drive</a>'
@@ -12714,7 +13720,7 @@
         : '';
 
       var tteBtn = (!isDashboardOnly && u.Link_Dokumen_TTE)
-        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_Dokumen_TTE) + '\', \'' + escapeHtml(u.Nama_Dokumen_TTE || ('DOKUMEN_TTE_' + u.NI_PPPK + '.pdf')) + '\')" class="block text-[11px] font-semibold text-teal-700 hover:underline mt-0.5">PK Hasil TTE</button>'
+        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_Dokumen_TTE) + '\', \'' + escapeHtml(tteNameRow) + '\')" class="block text-[11px] font-semibold text-teal-700 hover:underline mt-0.5">PK Hasil TTE</button>'
         : '';
 
       var pkAction = u.Link_PK_Final
@@ -12766,7 +13772,7 @@
     gasCall('generateDraftPK', [APP_STATE.token, '', niPppk], { retries: 1 })
       .then(function (res) {
         Swal.close();
-        triggerBase64Download(res.base64Pdf, 'application/pdf', res.fileName);
+        triggerBase64Download(res.base64Pdf, 'application/pdf', res.fileName || ('DRAFT_PK_' + niPppk + '.pdf'));
       })
       .catch(showError);
   }
@@ -12929,13 +13935,13 @@
         prevEnd = r2;
         prevMulai = formatGasIndoDatePK(r1);
         prevSampai = formatGasIndoDatePK(r2);
-        tmtClean = prevMulai;
+        tmtClean = formatGasTmtDmy(r1);
       }
     }
     if (!prevStart) {
       var pTmt = parseGasIndoDatePK(tmtRaw);
       prevStart = pTmt || parseGasIndoDatePK(periodeObj && periodeObj.Tanggal_Buka);
-      tmtClean = pTmt ? formatGasIndoDatePK(pTmt) : ((tmtRaw && tmtRaw !== '-') ? tmtRaw : '-');
+      tmtClean = pTmt ? formatGasTmtDmy(pTmt) : ((tmtRaw && tmtRaw !== '-') ? formatGasTmtDmy(tmtRaw) : '-');
       prevMulai = prevStart ? formatGasIndoDatePK(prevStart) : ((tmtRaw && tmtRaw !== '-') ? tmtRaw : '-');
       if (prevStart) {
         prevEnd = addGasDurationMinusOneDayPK(prevStart, effectiveLama);
@@ -13485,7 +14491,7 @@
       title: namaDok + ' — ' + (found.entry.user.Nama || found.entry.user.NI_PPPK),
       metaSuffix: 'NIP: ' + found.entry.user.NI_PPPK + ' · Status: ' + (found.trx.Status_Dokumen || '-'),
       noteText: found.trx.Catatan ? ('Catatan Verifikator: ' + found.trx.Catatan) : '',
-      fallbackFileName: found.entry.user.NI_PPPK + '_' + idDokumen + '.pdf'
+      fallbackFileName: found.trx.Nama_File_Upload || (idDokumen + '.pdf')
     });
   }
 
@@ -14434,10 +15440,10 @@
       var prevTmt = tmtSel.value || 'ALL';
       var tmtMap = {};
       mList.forEach(function (m) {
-        var t = String(m.TMT || '').trim();
+        var t = formatGasTmtDmy(m.TMT);
         if (t && t !== '-') tmtMap[t] = true;
       });
-      var tmtList = Object.keys(tmtMap).sort();
+      var tmtList = Object.keys(tmtMap).sort(compareGasTmtAsc);
       tmtSel.innerHTML = '<option value="ALL">Semua TMT</option>' + tmtList.map(function (t) {
         return '<option value="' + escapeHtml(t) + '"' + (t === prevTmt ? ' selected' : '') + '>' + escapeHtml('TMT ' + t) + '</option>';
       }).join('');
@@ -14490,7 +15496,7 @@
     var q = String((document.getElementById('p-quick-search') || {}).value || '').trim().toLowerCase();
     return mList.filter(function (m) {
       if (opdVal !== 'ALL' && !doesUnitBelongToBinaanGas(m.Unit_Kerja, opdVal)) return false;
-      if (tmtVal !== 'ALL' && String(m.TMT || '').trim() !== tmtVal) return false;
+      if (tmtVal !== 'ALL' && formatGasTmtDmy(m.TMT) !== tmtVal) return false;
       if (q) {
         return String(m.NI_PPPK || '').toLowerCase().indexOf(q) !== -1 ||
           formatGasMasterFullName(m).toLowerCase().indexOf(q) !== -1 ||
@@ -14519,7 +15525,8 @@
     listEl.innerHTML = visible.map(function (m) {
       var ni = String(m.NI_PPPK || '').trim();
       var checked = Boolean(selectedMap[ni]);
-      var tmtTxt = (m.TMT && m.TMT !== '-') ? (' · TMT ' + escapeHtml(m.TMT)) : '';
+      var qTmtFmt = formatGasTmtDmy(m.TMT);
+      var tmtTxt = (qTmtFmt && qTmtFmt !== '-') ? (' · TMT ' + escapeHtml(qTmtFmt)) : '';
       return (
         '<label class="flex items-start gap-2 px-2.5 py-1.5 hover:bg-slate-50 cursor-pointer text-[11px]">' +
           '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="togglePeriodeQuickAsn(\'' + escapeHtml(ni) + '\')" class="mt-0.5 rounded border-slate-300 text-[#13293D]" />' +
@@ -15216,6 +16223,7 @@
         String(m.Golongan || '').toLowerCase().indexOf(q) !== -1 ||
         String(m.Masa_Kerja || '').toLowerCase().indexOf(q) !== -1 ||
         String(m.Masa_Perjanjian_Kerja || '').toLowerCase().indexOf(q) !== -1 ||
+        formatGasTmtDmy(m.TMT).toLowerCase().indexOf(q) !== -1 ||
         String(m.TMT || '').toLowerCase().indexOf(q) !== -1 ||
         String(m.Instansi || '').toLowerCase().indexOf(q) !== -1 ||
         String(m.Alamat || '').toLowerCase().indexOf(q) !== -1;
@@ -15249,7 +16257,7 @@
           '<td class="py-2.5 px-4 font-mono text-slate-700">' + escapeHtml(m.Golongan || '-') + '</td>' +
           '<td class="py-2.5 px-4 font-mono text-slate-700 whitespace-nowrap">' + escapeHtml(m.Gaji || '-') + '</td>' +
           '<td class="py-2.5 px-4 text-slate-700 whitespace-nowrap">' + escapeHtml(m.Masa_Kerja || '-') + '</td>' +
-          '<td class="py-2.5 px-4 text-slate-700 whitespace-nowrap">' + escapeHtml(m.TMT || '-') + '</td>' +
+          '<td class="py-2.5 px-4 font-mono text-slate-700 whitespace-nowrap">' + escapeHtml(formatGasTmtDmy(m.TMT)) + '</td>' +
           '<td class="py-2.5 px-4 text-slate-700">' + escapeHtml(m.Unit_Kerja) + '</td>' +
           '<td class="py-2.5 px-4 text-slate-700">' + escapeHtml(m.Instansi || '-') + '</td>' +
           '<td class="py-2.5 px-4 text-slate-700 max-w-[200px] truncate" title="' + escapeHtml(m.Alamat || '-') + '">' + escapeHtml(m.Alamat || '-') + '</td>' +
@@ -15293,7 +16301,7 @@
     document.getElementById('mp-masa-kerja').value = (item.Masa_Kerja && item.Masa_Kerja !== '-') ? item.Masa_Kerja : '';
     var mpPerjEl = document.getElementById('mp-masa-perjanjian');
     if (mpPerjEl) mpPerjEl.value = (item.Masa_Perjanjian_Kerja && item.Masa_Perjanjian_Kerja !== '-') ? item.Masa_Perjanjian_Kerja : '';
-    document.getElementById('mp-tmt').value = (item.TMT && item.TMT !== '-') ? item.TMT : '';
+    document.getElementById('mp-tmt').value = (item.TMT && item.TMT !== '-') ? formatGasTmtDmy(item.TMT) : '';
     document.getElementById('mp-unit').value = item.Unit_Kerja || '';
     document.getElementById('mp-instansi').value = item.Instansi || 'Pemerintah Kabupaten Bangkalan';
     document.getElementById('mp-alamat').value = (item.Alamat && item.Alamat !== '-') ? item.Alamat : '';
@@ -15365,7 +16373,7 @@
       gaji: document.getElementById('mp-gaji').value.trim(),
       masaKerja: document.getElementById('mp-masa-kerja').value.trim(),
       masaPerjanjianKerja: (document.getElementById('mp-masa-perjanjian') || {}).value ? document.getElementById('mp-masa-perjanjian').value.trim() : '',
-      tmt: document.getElementById('mp-tmt').value.trim(),
+      tmt: formatGasTmtDmy(document.getElementById('mp-tmt').value.trim()),
       unitKerja: document.getElementById('mp-unit').value.trim(),
       instansi: document.getElementById('mp-instansi').value.trim(),
       alamat: document.getElementById('mp-alamat').value.trim(),
@@ -15861,6 +16869,9 @@
           Status_Pegawai: normalizeGasStatusPegawai(dataCols[10])
         });
       }
+    });
+    records.forEach(function (rec) {
+      if (rec && rec.TMT !== undefined) rec.TMT = formatGasTmtDmy(rec.TMT);
     });
     return records;
   }
@@ -16608,6 +17619,7 @@
 
   function renderSuperAdminSection() {
     var data = APP_STATE.adminData;
+    hydratePortalThemeAdminForm((data && data.config) || {});
     document.getElementById('cfg-template-id').value = data.config.TEMPLATE_PK_DOC_ID || '';
     var tplSavedEl = document.getElementById('cfg-template-id-saved-info');
     if (tplSavedEl) {
@@ -18639,7 +19651,7 @@
 
   function formatGasBupDate(d) {
     if (!d) return '-';
-    return String(d.getDate()).padStart(2, '0') + ' ' + GAS_MONTH_NAMES_ID[d.getMonth()] + ' ' + d.getFullYear();
+    return String(d.getDate()).padStart(2, '0') + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
   }
 
   function diffGasMonths(fromD, toD) {
@@ -18948,7 +19960,9 @@
               ? 'Menyusun Dashboard Lengkap Perpanjangan ' + labelFmt + '...'
               : (reportType === 'admin_manual_perpanjangan'
                   ? 'Menyusun Daftar Perpanjangan Manual ' + labelFmt + '...'
-                  : 'Menyusun laporan ' + labelFmt + '...')));
+                  : (reportType === 'admin_sk_siasn'
+                      ? 'Menyusun Daftar SK SIASN BKN ' + labelFmt + '...'
+                      : 'Menyusun laporan ' + labelFmt + '...'))));
     showLoading(loadingText);
     gasCall('exportMenuReport', [APP_STATE.token, reportType, format, periodeId, extraFilterJson], { retries: 1 })
       .then(function (res) {
@@ -19575,7 +20589,7 @@
     var akhirIn = document.getElementById('pppk-upd-akhir');
     var subBtn = document.getElementById('pppk-upd-submit-btn');
 
-    if (asliTmt) asliTmt.textContent = data.masterTmt || '-';
+    if (asliTmt) asliTmt.textContent = formatGasTmtDmy(data.masterTmt);
     if (asliMasa) asliMasa.textContent = data.masterMasaPerjanjian || data.user.Lama_Perjanjian || '-';
 
     var hasUploadedKontrak = Boolean(data.hasUploadedKontrak || hasGasUploadedKontrakEMeterai(data.user));
@@ -19607,7 +20621,7 @@
       }
     }
 
-    if (tmtIn) tmtIn.value = (upd && upd.TMT_Update && upd.TMT_Update !== '-') ? upd.TMT_Update : '';
+    if (tmtIn) tmtIn.value = (upd && upd.TMT_Update && upd.TMT_Update !== '-') ? toGasIsoDateInput(upd.TMT_Update) : '';
     if (awalIn) awalIn.value = (upd && upd.Awal_Kerja_Update && upd.Awal_Kerja_Update !== '-') ? upd.Awal_Kerja_Update : '';
     if (akhirIn) akhirIn.value = (upd && upd.Akhir_Kerja_Update && upd.Akhir_Kerja_Update !== '-') ? upd.Akhir_Kerja_Update : '';
 
@@ -19693,9 +20707,9 @@
         jabatan: jab || (upd && upd.Jabatan) || '-',
         unitKerja: unit || (upd && upd.Unit_Kerja) || '-',
         parentOpd: resolveParentOpdGas(unit || (upd && upd.Unit_Kerja) || '-'),
-        tmtAsli: (tmtAsli && tmtAsli !== '-') ? tmtAsli : ((upd && upd.TMT_Asli) || '-'),
+        tmtAsli: formatGasTmtDmy((tmtAsli && tmtAsli !== '-') ? tmtAsli : ((upd && upd.TMT_Asli) || '-')),
         mpAsli: (mpAsli && mpAsli !== '-') ? mpAsli : ((upd && upd.Masa_Perjanjian_Asli) || '-'),
-        tmtUpdate: upd ? upd.TMT_Update : '-',
+        tmtUpdate: upd ? formatGasTmtDmy(upd.TMT_Update) : '-',
         awalKerjaUpdate: upd ? upd.Awal_Kerja_Update : '-',
         akhirKerjaUpdate: upd ? upd.Akhir_Kerja_Update : '-',
         statusUpdate: upd ? 'Sudah Update' : 'Belum Update',
@@ -19783,7 +20797,7 @@
         if (r.tmtUpdate && r.tmtUpdate !== '-') tmtMap[r.tmtUpdate] = true;
         if (r.parentOpd && r.parentOpd !== '-') opdMap[r.parentOpd] = true;
       });
-      tmts = Object.keys(tmtMap).sort();
+      tmts = Object.keys(tmtMap).sort(compareGasTmtAsc);
       opds = Object.keys(opdMap).sort();
       if (APP_STATE._clientCaches) {
         APP_STATE._clientCaches.upd = { cacheKey: updCacheKey, allRows: allRows, tmts: tmts, opds: opds, tmtMap: tmtMap, opdMap: opdMap };
@@ -20134,8 +21148,8 @@
         var ni = String(u.NI_PPPK || '').replace(/\s+/g, '').trim();
         var m = masterByNi[ni] || null;
         var upd = updByNi[ni] || null;
-        var tmtAsli = (m && m.TMT) ? String(m.TMT).trim() : '-';
-        var tmtEff = (upd && upd.TMT_Update) ? upd.TMT_Update : tmtAsli;
+        var tmtAsli = formatGasTmtDmy((m && m.TMT) ? String(m.TMT).trim() : '-');
+        var tmtEff = formatGasTmtDmy((upd && upd.TMT_Update && upd.TMT_Update !== '-') ? upd.TMT_Update : tmtAsli);
         var parentOpd = resolveParentOpdGas(u.Unit_Kerja || '-');
         if (u.Link_PK_Final) finalCount++;
         if (u.Link_Dokumen_TTE) tteCount++;
@@ -20151,7 +21165,7 @@
           parentOpd: parentOpd
         };
       });
-      tmtsPks = Object.keys(tmtMapPks).sort();
+      tmtsPks = Object.keys(tmtMapPks).sort(compareGasTmtAsc);
       opdsPks = Object.keys(opdMapPks).sort();
       if (APP_STATE._clientCaches) {
         APP_STATE._clientCaches.pks = {
@@ -20223,6 +21237,7 @@
         tbody.innerHTML = meta.items.map(function (x) {
           var u = x.user;
           var kNamePks = u.Nama_File_Kontrak || ('KONTRAK_EMETERAI_' + u.NI_PPPK + '.pdf');
+          var tteNamePks = u.Nama_Dokumen_TTE || ('DOKUMEN_TTE_' + u.NI_PPPK + '.pdf');
           var kontrakDriveCell = u.Link_Drive_Kontrak_Kerja
             ? (/\/folders\//i.test(String(u.Link_Drive_Kontrak_Kerja))
                 ? '<a href="' + escapeHtml(u.Link_Drive_Kontrak_Kerja) + '" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#13293D] hover:underline">Buka Folder Drive &rarr;</a>'
@@ -20247,7 +21262,7 @@
           }
           if (!isDashboardOnly && u.Link_Dokumen_TTE) {
             finishedButtons.push(
-              '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_Dokumen_TTE) + '\', \'' + escapeHtml(u.Nama_Dokumen_TTE || ('DOKUMEN_TTE_' + u.NI_PPPK + '.pdf')) + '\')" class="px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-700 text-white font-semibold text-[11px]">Unduh Hasil TTE</button>'
+              '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_Dokumen_TTE) + '\', \'' + escapeHtml(tteNamePks) + '\')" class="px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-700 text-white font-semibold text-[11px]">Unduh Hasil TTE</button>'
             );
           } else if (isDashboardOnly && u.Link_Dokumen_TTE) {
             finishedButtons.push('<span class="text-teal-700 font-semibold">Dokumen TTE Tersedia</span>');
@@ -20660,8 +21675,8 @@
         var nama = (u && u.Nama) || (m ? formatGasMasterFullName(m) : ni);
         var jabatan = (u && u.Jabatan) || (m && m.Jabatan) || '-';
         var golongan = (u && u.Golongan) || (m && m.Golongan) || '-';
-        var tmtAsli = (m && m.TMT && m.TMT !== '-' ? String(m.TMT).trim() : '') || (upd && upd.TMT_Asli && upd.TMT_Asli !== '-' ? upd.TMT_Asli : '') || '-';
-        var tmtEff = (upd && upd.TMT_Update && upd.TMT_Update !== '-' ? upd.TMT_Update : '') || tmtAsli;
+        var tmtAsli = formatGasTmtDmy((m && m.TMT && m.TMT !== '-' ? String(m.TMT).trim() : '') || (upd && upd.TMT_Asli && upd.TMT_Asli !== '-' ? upd.TMT_Asli : '') || '-');
+        var tmtEff = formatGasTmtDmy((upd && upd.TMT_Update && upd.TMT_Update !== '-' ? upd.TMT_Update : '') || tmtAsli);
         var mpText = upd
           ? (upd.Awal_Kerja_Update + ' s.d. ' + upd.Akhir_Kerja_Update)
           : ((m && m.Masa_Perjanjian_Baru && m.Masa_Perjanjian_Baru !== '-' ? m.Masa_Perjanjian_Baru : '') || (m && m.Masa_Perjanjian_Kerja) || '-');
@@ -20722,7 +21737,7 @@
         if (oa !== ob) return oa - ob;
         return a.parentOpd.localeCompare(b.parentOpd) || a.nama.localeCompare(b.nama);
       });
-      tmtsDl = Object.keys(tmtMapDl).sort();
+      tmtsDl = Object.keys(tmtMapDl).sort(compareGasTmtAsc);
       opdKeysDl = Object.keys(opdOptMapDl).sort();
       if (APP_STATE._clientCaches) {
         APP_STATE._clientCaches.dl = {
@@ -20881,7 +21896,7 @@
     var tmtBody = document.getElementById('dl-tmt-recap-tbody');
     if (tmtBody) {
       var tmtArr = Object.keys(tmtRecapMap).map(function (k) { return tmtRecapMap[k]; }).sort(function (a, b) {
-        return a.tmt.localeCompare(b.tmt);
+        return compareGasTmtAsc(a.tmt, b.tmt);
       });
       if (tmtArr.length === 0) {
         tmtBody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">Belum ada data TMT.</td></tr>';
@@ -21122,8 +22137,8 @@
         var nama = (u && u.Nama) || (m ? formatGasMasterFullName(m) : ni);
         var jabatan = (u && u.Jabatan) || (m && m.Jabatan) || '-';
         var golongan = (u && u.Golongan) || (m && m.Golongan) || '-';
-        var tmtAsli = (m && m.TMT && m.TMT !== '-' ? String(m.TMT).trim() : '') || (upd && upd.TMT_Asli && upd.TMT_Asli !== '-' ? upd.TMT_Asli : '') || '-';
-        var tmtEff = (upd && upd.TMT_Update && upd.TMT_Update !== '-' ? upd.TMT_Update : '') || tmtAsli;
+        var tmtAsli = formatGasTmtDmy((m && m.TMT && m.TMT !== '-' ? String(m.TMT).trim() : '') || (upd && upd.TMT_Asli && upd.TMT_Asli !== '-' ? upd.TMT_Asli : '') || '-');
+        var tmtEff = formatGasTmtDmy((upd && upd.TMT_Update && upd.TMT_Update !== '-' ? upd.TMT_Update : '') || tmtAsli);
         var lamaRaw = (u && u.Lama_Perjanjian) || (m && m.Masa_Perjanjian_Kerja && m.Masa_Perjanjian_Kerja !== '-' ? m.Masa_Perjanjian_Kerja : '') || '';
 
         var startDate = null;
@@ -21653,8 +22668,8 @@
     var dateEl = document.getElementById('pppk-manual-tmt-date');
     var tmtEl = document.getElementById('pppk-manual-tmt');
     if (!dateEl || !tmtEl) return;
-    var formatted = formatGasIndoDateFromYmd(dateEl.value);
-    if (formatted) {
+    var formatted = dateEl.value ? formatGasTmtDmy(dateEl.value) : '';
+    if (formatted && formatted !== '-') {
       tmtEl.value = formatted;
     }
   }
@@ -22291,13 +23306,11 @@
 
     var selMap = APP_STATE.manualSelectedMap || {};
     tbody.innerHTML = meta.items.map(function (u) {
-      var skDlName = buildGasOrderedManualFilename(u, 'SK', u.Nama_SK_Manual);
-      var pkDlName = buildGasOrderedManualFilename(u, 'PK', u.Nama_PK_Manual);
       var skBtn = u.Link_SK_Manual
-        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_SK_Manual) + '\', \'' + escapeHtml(skDlName) + '\')" class="text-[#13293D] font-semibold hover:underline">Unduh SK</button>'
+        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_SK_Manual) + '\', \'' + escapeHtml(buildGasOrderedManualFilename(u, 'SK', u.Nama_SK_Manual)) + '\')" class="text-[#13293D] font-semibold hover:underline">Unduh SK</button>'
         : '<span class="text-slate-400">Belum upload</span>';
       var pkBtn = u.Link_PK_Manual
-        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_PK_Manual) + '\', \'' + escapeHtml(pkDlName) + '\')" class="text-[#13293D] font-semibold hover:underline">Unduh PK</button>'
+        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(u.Link_PK_Manual) + '\', \'' + escapeHtml(buildGasOrderedManualFilename(u, 'PK', u.Nama_PK_Manual)) + '\')" class="text-[#13293D] font-semibold hover:underline">Unduh PK</button>'
         : '<span class="text-slate-400">Belum upload</span>';
       var stInfo = classifyGasManualRowStatus(u);
       var badgeCls = stInfo.bucket === 'LENGKAP'
@@ -22979,7 +23992,7 @@
         u.Nama || '-',
         u.Unit_Kerja || '-',
         u.Periode_Usul || '-',
-        u.TMT_Pengangkatan_Manual || '-',
+        formatGasTmtDmy(u.TMT_Pengangkatan_Manual),
         u.Lama_Perjanjian || '-',
         u.Masa_Perjanjian_Manual || '-',
         stInfo.hasSk ? 'Sudah Upload' : 'Belum Upload',
@@ -23002,20 +24015,255 @@
 
   function buildGasCombinedEmpMapForSiasn(data) {
     var map = {};
+    var periodeByNi = (data && data.siasnPeriodeByNi) || {};
     (data.masterPPPK || []).forEach(function (m) {
       var ni = String(m.NI_PPPK || '').replace(/\s+/g, '').trim();
       if (!ni) return;
-      map[ni] = { niPppk: ni, nama: formatGasMasterFullName(m), unitKerja: m.Unit_Kerja || '-' };
+      map[ni] = {
+        niPppk: ni,
+        nama: formatGasMasterFullName(m),
+        unitKerja: m.Unit_Kerja || '-',
+        periodeId: String(periodeByNi[ni] || '').trim()
+      };
     });
     (data.pppkList || []).forEach(function (r) {
       var u = r.user;
       var ni = String((u && u.NI_PPPK) || '').replace(/\s+/g, '').trim();
       if (!ni) return;
+      var uPer = String((u && u.Periode_Usul) || periodeByNi[ni] || '').trim();
       if (!map[ni]) {
-        map[ni] = { niPppk: ni, nama: u.Nama || ni, unitKerja: u.Unit_Kerja || '-' };
+        map[ni] = {
+          niPppk: ni,
+          nama: u.Nama || ni,
+          unitKerja: u.Unit_Kerja || '-',
+          periodeId: uPer
+        };
+      } else if (uPer) {
+        map[ni].periodeId = uPer;
+      }
+    });
+    (data.skSiasnList || []).forEach(function (s) {
+      var ni = String((s && s.NI_PPPK) || '').replace(/\s+/g, '').trim();
+      if (!ni) return;
+      var sPer = String((s && s.Periode_Usul) || periodeByNi[ni] || '').trim();
+      if (!map[ni]) {
+        map[ni] = {
+          niPppk: ni,
+          nama: s.Nama || ni,
+          unitKerja: s.Unit_Kerja || '-',
+          periodeId: sPer
+        };
+      } else if (!map[ni].periodeId && sPer) {
+        map[ni].periodeId = sPer;
       }
     });
     return map;
+  }
+
+  function buildGasSiasnPeriodeLabelMap(data) {
+    var labels = {};
+    ((data && data.periodes) || []).forEach(function (p) {
+      var id = String((p && p.ID_Periode) || '').trim();
+      if (!id) return;
+      labels[id] = String(p.Nama_Periode || id).trim();
+    });
+    return labels;
+  }
+
+  function buildGasSiasnCombinedRows(data, empMap, periodeLabels) {
+    var skByNi = {};
+    var periodeByNi = (data && data.siasnPeriodeByNi) || {};
+    var rows = [];
+    var seen = {};
+    ((data && data.skSiasnList) || []).forEach(function (s) {
+      var ni = String((s && s.NI_PPPK) || '').replace(/\s+/g, '').trim();
+      if (ni && !skByNi[ni]) skByNi[ni] = s;
+    });
+    ((data && data.pppkList) || []).forEach(function (item) {
+      var u = item && item.user;
+      var ni = String((u && u.NI_PPPK) || '').replace(/\s+/g, '').trim();
+      if (!ni || skByNi[ni] || !u.Link_SK_SIASN) return;
+      skByNi[ni] = {
+        NI_PPPK: ni,
+        Nama: u.Nama || ni,
+        Unit_Kerja: u.Unit_Kerja || '-',
+        Periode_Usul: u.Periode_Usul || '',
+        Link_SK_SIASN: u.Link_SK_SIASN || '',
+        Nama_SK_SIASN: u.Nama_SK_SIASN || '',
+        Tanggal_Upload_SK_SIASN: u.Tanggal_Upload_SK_SIASN || '',
+        Diupload_Oleh_SK_SIASN: u.Diupload_Oleh_SK_SIASN || ''
+      };
+    });
+
+    Object.keys(empMap).forEach(function (ni) {
+      var emp = empMap[ni];
+      var sk = skByNi[ni] || null;
+      var pId = String((sk && sk.Periode_Usul) || emp.periodeId || periodeByNi[ni] || '').trim();
+      var pKey = pId || 'TANPA_PERIODE';
+      var pLabel = pId ? (periodeLabels[pId] || pId) : 'Tanpa Periode';
+      var hasSk = Boolean(sk && sk.Link_SK_SIASN);
+      seen[ni] = true;
+      rows.push({
+        NI_PPPK: ni,
+        Nama: (sk && sk.Nama) || emp.nama || ni,
+        Unit_Kerja: (sk && sk.Unit_Kerja) || emp.unitKerja || '-',
+        Periode_Usul: pId,
+        periodeKey: pKey,
+        periodeLabel: pLabel,
+        hasSk: hasSk,
+        Link_SK_SIASN: hasSk ? String(sk.Link_SK_SIASN || '') : '',
+        Nama_SK_SIASN: hasSk ? String(sk.Nama_SK_SIASN || '') : '',
+        Tanggal_Upload_SK_SIASN: hasSk ? String(sk.Tanggal_Upload_SK_SIASN || '') : '',
+        Diupload_Oleh_SK_SIASN: hasSk ? String(sk.Diupload_Oleh_SK_SIASN || '') : ''
+      });
+    });
+
+    rows.sort(function (a, b) {
+      if (a.hasSk !== b.hasSk) return a.hasSk ? -1 : 1;
+      if (a.hasSk && b.hasSk) {
+        var cmpTime = String(b.Tanggal_Upload_SK_SIASN || '').localeCompare(String(a.Tanggal_Upload_SK_SIASN || ''));
+        if (cmpTime !== 0) return cmpTime;
+      }
+      var cmpPer = String(a.periodeLabel || '').localeCompare(String(b.periodeLabel || ''));
+      if (cmpPer !== 0) return cmpPer;
+      return String(a.Nama || a.NI_PPPK).localeCompare(String(b.Nama || b.NI_PPPK));
+    });
+    return rows;
+  }
+
+  function resetAndRenderAdminSkSiasnSection() {
+    var pag = getPaginationState('siasnTable');
+    if (pag) pag.page = 1;
+    renderAdminSkSiasnSection();
+  }
+
+  function setGasSiasnStatusFilter(statusVal) {
+    var stSel = document.getElementById('siasn-filter-status');
+    var nextVal = (statusVal === 'UPLOADED' || statusVal === 'PENDING') ? statusVal : 'ALL';
+    if (stSel) stSel.value = nextVal;
+    resetAndRenderAdminSkSiasnSection();
+  }
+
+  function exportGasSkSiasnReport(fmt, statusOverride) {
+    var data = APP_STATE.adminData;
+    if (!data) return;
+    var outFmt = String(fmt || 'xlsx').toLowerCase() === 'pdf' ? 'pdf' : 'xlsx';
+    var perFilter = (document.getElementById('siasn-filter-periode') && document.getElementById('siasn-filter-periode').value) || 'ALL';
+    var opdFilter = (document.getElementById('siasn-filter-opd') && document.getElementById('siasn-filter-opd').value) || 'ALL';
+    var stFilterRaw = statusOverride
+      ? String(statusOverride).trim().toUpperCase()
+      : ((document.getElementById('siasn-filter-status') && document.getElementById('siasn-filter-status').value) || 'ALL');
+    var stFilter = (stFilterRaw === 'UPLOADED' || stFilterRaw === 'PENDING') ? stFilterRaw : 'ALL';
+    var qFilter = statusOverride
+      ? ''
+      : ((document.getElementById('siasn-filter-search') && document.getElementById('siasn-filter-search').value.trim()) || '');
+
+    var empMap = buildGasCombinedEmpMapForSiasn(data);
+    var periodeLabels = buildGasSiasnPeriodeLabelMap(data);
+    var scopedRows = Array.isArray(APP_STATE.skSiasnScopedRows)
+      ? APP_STATE.skSiasnScopedRows
+      : buildGasSiasnCombinedRows(data, empMap, periodeLabels).filter(function (row) {
+          if (perFilter !== 'ALL' && row.periodeKey !== perFilter) return false;
+          if (opdFilter !== 'ALL' && !doesUnitBelongToBinaanGas(row.Unit_Kerja, opdFilter)) return false;
+          return true;
+        });
+
+    var list;
+    if (statusOverride) {
+      list = scopedRows.filter(function (row) {
+        if (stFilter === 'UPLOADED') return Boolean(row.hasSk);
+        if (stFilter === 'PENDING') return !row.hasSk;
+        return true;
+      });
+    } else if (Array.isArray(APP_STATE.skSiasnFilteredRows)) {
+      list = APP_STATE.skSiasnFilteredRows;
+    } else {
+      var qLower = qFilter.toLowerCase();
+      list = scopedRows.filter(function (row) {
+        if (stFilter === 'UPLOADED' && !row.hasSk) return false;
+        if (stFilter === 'PENDING' && row.hasSk) return false;
+        if (qLower) {
+          return String(row.NI_PPPK || '').toLowerCase().indexOf(qLower) !== -1 ||
+            String(row.Nama || '').toLowerCase().indexOf(qLower) !== -1 ||
+            String(row.Unit_Kerja || '').toLowerCase().indexOf(qLower) !== -1 ||
+            String(row.periodeLabel || '').toLowerCase().indexOf(qLower) !== -1 ||
+            String(row.Nama_SK_SIASN || '').toLowerCase().indexOf(qLower) !== -1;
+        }
+        return true;
+      });
+    }
+
+    if (!list.length) {
+      var emptyMsg = stFilter === 'UPLOADED'
+        ? 'Belum ada SK SIASN BKN yang sudah terupload pada filter ini.'
+        : (stFilter === 'PENDING'
+            ? 'Seluruh pegawai pada filter ini sudah memiliki SK SIASN BKN.'
+            : 'Belum ada data pegawai pada filter ini untuk diekspor.');
+      Swal.fire({
+        icon: 'info',
+        title: 'Tidak Ada Data',
+        text: emptyMsg,
+        confirmButtonColor: '#13293D'
+      });
+      return;
+    }
+
+    var perLabelMap = APP_STATE.skSiasnPeriodeLabelMap || periodeLabels;
+    var periodeLabelDisp = perFilter === 'ALL'
+      ? 'Semua Periode'
+      : (perFilter === 'TANPA_PERIODE' ? 'Tanpa Periode' : (perLabelMap[perFilter] || perFilter));
+
+    var clientRows = list.map(function (row, idx) {
+      var stTxt = row.hasSk ? 'Sudah Terupload' : 'Belum Terupload';
+      if (outFmt === 'pdf') {
+        return [
+          String(idx + 1),
+          row.NI_PPPK || '-',
+          row.Nama || '-',
+          row.periodeLabel || '-',
+          row.Unit_Kerja || '-',
+          stTxt,
+          row.hasSk ? (row.Nama_SK_SIASN || '-') : '-',
+          row.hasSk ? (row.Tanggal_Upload_SK_SIASN || '-') : '-',
+          row.hasSk ? (row.Diupload_Oleh_SK_SIASN || '-') : '-'
+        ];
+      }
+      return [
+        String(idx + 1),
+        row.NI_PPPK || '-',
+        row.Nama || '-',
+        row.periodeLabel || '-',
+        row.Unit_Kerja || '-',
+        stTxt,
+        row.hasSk ? (row.Nama_SK_SIASN || '-') : '-',
+        row.hasSk ? (row.Link_SK_SIASN || '-') : '-',
+        row.hasSk ? (row.Tanggal_Upload_SK_SIASN || '-') : '-',
+        row.hasSk ? (row.Diupload_Oleh_SK_SIASN || '-') : '-'
+      ];
+    });
+
+    exportGasMenuReport('admin_sk_siasn', outFmt, JSON.stringify({
+      periode: perFilter,
+      periodeLabel: periodeLabelDisp,
+      opd: opdFilter,
+      status: stFilter,
+      search: qFilter,
+      clientRows: clientRows
+    }));
+  }
+
+  function prefillGasSkSiasnQuickUpload(niPppk) {
+    var niEl = document.getElementById('siasn-quick-ni');
+    var formEl = document.getElementById('siasn-quick-form');
+    var fileEl = document.getElementById('siasn-quick-file');
+    if (niEl) niEl.value = String(niPppk || '').replace(/\s+/g, '').trim();
+    if (formEl && formEl.scrollIntoView) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    setTimeout(function () {
+      if (fileEl && fileEl.focus) fileEl.focus();
+      else if (niEl && niEl.focus) niEl.focus();
+    }, 80);
   }
 
   function uploadGasSkSiasnSingle(niPppk, file, silentRefresh) {
@@ -23028,12 +24276,20 @@
       }], { retries: 1 });
     }).then(function (res) {
       if (APP_STATE.adminData && res) {
+        var niRes = String(res.NI_PPPK || niPppk || '').replace(/\s+/g, '').trim();
+        var perMap = APP_STATE.adminData.siasnPeriodeByNi || {};
+        if (!res.Periode_Usul && perMap[niRes]) {
+          res.Periode_Usul = perMap[niRes];
+        } else if (res.Periode_Usul) {
+          perMap[niRes] = res.Periode_Usul;
+          APP_STATE.adminData.siasnPeriodeByNi = perMap;
+        }
         var list = APP_STATE.adminData.skSiasnList || [];
-        var filtered = list.filter(function (x) { return String(x.NI_PPPK || '').trim() !== res.NI_PPPK; });
+        var filtered = list.filter(function (x) { return String(x.NI_PPPK || '').trim() !== niRes; });
         filtered.unshift(res);
         APP_STATE.adminData.skSiasnList = filtered;
         (APP_STATE.adminData.pppkList || []).forEach(function (item) {
-          if (item.user && String(item.user.NI_PPPK || '').trim() === res.NI_PPPK) {
+          if (item.user && String(item.user.NI_PPPK || '').trim() === niRes) {
             item.user.Link_SK_SIASN = res.Link_SK_SIASN;
             item.user.Nama_SK_SIASN = res.Nama_SK_SIASN;
             item.user.Tanggal_Upload_SK_SIASN = res.Tanggal_Upload_SK_SIASN;
@@ -23189,6 +24445,8 @@
               if (item.user && String(item.user.NI_PPPK || '').trim() === niPppk) {
                 item.user.Link_SK_SIASN = '';
                 item.user.Nama_SK_SIASN = '';
+                item.user.Tanggal_Upload_SK_SIASN = '';
+                item.user.Diupload_Oleh_SK_SIASN = '';
               }
             });
           }
@@ -23203,16 +24461,8 @@
     var data = APP_STATE.adminData;
     if (!data) return;
     var empMap = buildGasCombinedEmpMapForSiasn(data);
-    var totalEmp = Object.keys(empMap).length;
-    var skList = (data.skSiasnList || []).slice();
-    var uploadedCount = skList.length;
-
-    var elTot = document.getElementById('siasn-stat-total');
-    var elUp = document.getElementById('siasn-stat-uploaded');
-    var elPend = document.getElementById('siasn-stat-pending');
-    if (elTot) elTot.textContent = totalEmp;
-    if (elUp) elUp.textContent = uploadedCount;
-    if (elPend) elPend.textContent = Math.max(0, totalEmp - uploadedCount);
+    var periodeLabels = buildGasSiasnPeriodeLabelMap(data);
+    var allRows = buildGasSiasnCombinedRows(data, empMap, periodeLabels);
 
     var datalist = document.getElementById('siasn-ni-datalist');
     var keys = Object.keys(empMap);
@@ -23222,6 +24472,31 @@
         var e = empMap[k];
         return '<option value="' + escapeHtml(e.niPppk) + '">' + escapeHtml(e.nama + ' - ' + e.unitKerja) + '</option>';
       }).join('');
+    }
+
+    var periodeMap = {};
+    var hasNoPeriode = false;
+    Object.keys(periodeLabels).forEach(function (id) {
+      periodeMap[id] = periodeLabels[id];
+    });
+    allRows.forEach(function (r) {
+      if (r.periodeKey === 'TANPA_PERIODE') hasNoPeriode = true;
+      else if (!periodeMap[r.periodeKey]) periodeMap[r.periodeKey] = r.periodeLabel;
+    });
+    var periodeKeys = Object.keys(periodeMap).sort(function (a, b) {
+      return String(periodeMap[a]).localeCompare(String(periodeMap[b]));
+    });
+
+    var perSel = document.getElementById('siasn-filter-periode');
+    var selectedPeriode = (perSel && perSel.value) || 'ALL';
+    if (perSel) {
+      var perOptsHtml = '<option value="ALL">Semua Periode</option>' +
+        periodeKeys.map(function (id) {
+          return '<option value="' + escapeHtml(id) + '">' + escapeHtml(periodeMap[id]) + '</option>';
+        }).join('') +
+        (hasNoPeriode ? '<option value="TANPA_PERIODE">Tanpa Periode (Belum Nominasi)</option>' : '');
+      setSelectOptionsIfChanged(perSel, 'siasn-filter-periode', 'siasnPer:' + periodeKeys.join('|') + ':' + (hasNoPeriode ? 1 : 0), perOptsHtml, selectedPeriode);
+      selectedPeriode = perSel.value || 'ALL';
     }
 
     var opdSel = document.getElementById('siasn-filter-opd');
@@ -23235,42 +24510,111 @@
       selectedOpd = opdSel.value || 'ALL';
     }
 
-    var q = (document.getElementById('siasn-filter-search') && document.getElementById('siasn-filter-search').value.trim().toLowerCase()) || '';
-    var filtered = skList.filter(function (row) {
+    var stSel = document.getElementById('siasn-filter-status');
+    var selectedStatus = (stSel && stSel.value) || 'ALL';
+    if (selectedStatus !== 'UPLOADED' && selectedStatus !== 'PENDING') selectedStatus = 'ALL';
+
+    var scopedRows = allRows.filter(function (row) {
+      if (selectedPeriode !== 'ALL' && row.periodeKey !== selectedPeriode) return false;
       if (selectedOpd !== 'ALL' && !doesUnitBelongToBinaanGas(row.Unit_Kerja, selectedOpd)) return false;
+      return true;
+    });
+    var scopedTotal = scopedRows.length;
+    var scopedUploaded = scopedRows.filter(function (r) { return r.hasSk; }).length;
+    var scopedPending = Math.max(0, scopedTotal - scopedUploaded);
+
+    var elTot = document.getElementById('siasn-stat-total');
+    var elUp = document.getElementById('siasn-stat-uploaded');
+    var elPend = document.getElementById('siasn-stat-pending');
+    var elScope = document.getElementById('siasn-stat-scope');
+    var elPillUp = document.getElementById('siasn-pill-uploaded');
+    var elPillPend = document.getElementById('siasn-pill-pending');
+    if (elTot) elTot.textContent = String(scopedTotal);
+    if (elUp) elUp.textContent = String(scopedUploaded);
+    if (elPend) elPend.textContent = String(scopedPending);
+    if (elPillUp) elPillUp.textContent = String(scopedUploaded);
+    if (elPillPend) elPillPend.textContent = String(scopedPending);
+    if (elScope) {
+      var perTxt = selectedPeriode === 'ALL'
+        ? 'Semua Periode'
+        : (selectedPeriode === 'TANPA_PERIODE' ? 'Tanpa Periode' : (periodeMap[selectedPeriode] || selectedPeriode));
+      var opdTxt = selectedOpd === 'ALL' ? 'Semua OPD' : selectedOpd;
+      elScope.textContent = perTxt + ' · ' + opdTxt;
+    }
+
+    var cardAll = document.getElementById('siasn-card-all');
+    var cardUp = document.getElementById('siasn-card-uploaded');
+    var cardPend = document.getElementById('siasn-card-pending');
+    if (cardAll) cardAll.className = 'text-left bg-white rounded-xl p-4 transition border ' + (selectedStatus === 'ALL' ? 'border-[#13293D] ring-2 ring-[#13293D]/20' : 'border-slate-200 hover:border-slate-400');
+    if (cardUp) cardUp.className = 'text-left bg-white rounded-xl p-4 transition border ' + (selectedStatus === 'UPLOADED' ? 'border-emerald-600 ring-2 ring-emerald-500/20' : 'border-emerald-200 hover:border-emerald-400');
+    if (cardPend) cardPend.className = 'text-left bg-white rounded-xl p-4 transition border ' + (selectedStatus === 'PENDING' ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-amber-200 hover:border-amber-400');
+
+    var q = (document.getElementById('siasn-filter-search') && document.getElementById('siasn-filter-search').value.trim().toLowerCase()) || '';
+    var filtered = scopedRows.filter(function (row) {
+      if (selectedStatus === 'UPLOADED' && !row.hasSk) return false;
+      if (selectedStatus === 'PENDING' && row.hasSk) return false;
       if (q) {
         return (
           String(row.NI_PPPK || '').toLowerCase().indexOf(q) !== -1 ||
           String(row.Nama || '').toLowerCase().indexOf(q) !== -1 ||
           String(row.Unit_Kerja || '').toLowerCase().indexOf(q) !== -1 ||
+          String(row.periodeLabel || '').toLowerCase().indexOf(q) !== -1 ||
           String(row.Nama_SK_SIASN || '').toLowerCase().indexOf(q) !== -1
         );
       }
       return true;
     });
 
+    APP_STATE.skSiasnScopedRows = scopedRows;
+    APP_STATE.skSiasnFilteredRows = filtered;
+    APP_STATE.skSiasnPeriodeLabelMap = periodeMap;
+
     var titleEl = document.getElementById('siasn-table-title');
-    if (titleEl) titleEl.textContent = 'Daftar SK SIASN BKN Terunggah (' + filtered.length + ')';
+    if (titleEl) {
+      var titlePrefix = selectedStatus === 'UPLOADED'
+        ? 'Daftar SK SIASN BKN Sudah Terupload'
+        : (selectedStatus === 'PENDING' ? 'Daftar SK SIASN BKN Belum Terupload' : 'Daftar SK SIASN BKN');
+      titleEl.textContent = titlePrefix + ' (' + filtered.length + ')';
+    }
 
     var tbody = document.getElementById('siasn-list-tbody');
     if (!tbody) return;
     var meta = paginateGasItems('siasnTable', filtered);
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-500">Belum ada file SK SIASN BKN yang diunggah pada filter ini.</td></tr>';
+      var emptyMsg = selectedStatus === 'UPLOADED'
+        ? 'Belum ada file SK SIASN BKN yang sudah terupload pada filter ini.'
+        : (selectedStatus === 'PENDING'
+            ? 'Semua pegawai pada filter ini sudah memiliki SK SIASN BKN.'
+            : 'Tidak ada data pegawai sesuai filter periode / status / pencarian.');
+      tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-xs text-slate-500">' + escapeHtml(emptyMsg) + '</td></tr>';
       renderGasPaginationBar('pag-siasn-list', 'siasnTable', meta, 'renderAdminSkSiasnSection', false);
       return;
     }
 
     tbody.innerHTML = meta.items.map(function (row) {
-      return '<tr class="hover:bg-slate-50/70">' +
+      var safeNi = escapeHtml(row.NI_PPPK).replace(/'/g, '&#39;');
+      var perBadge = row.periodeKey !== 'TANPA_PERIODE'
+        ? '<span class="inline-block px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 font-semibold text-[11px]">' + escapeHtml(row.periodeLabel) + '</span>'
+        : '<span class="inline-block px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 text-[11px]">Tanpa Periode</span>';
+      var statusCell = row.hasSk
+        ? '<span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px] mb-1">Sudah Terupload</span>' +
+          '<div class="font-semibold text-emerald-800 truncate max-w-[230px]" title="' + escapeHtml(row.Nama_SK_SIASN || '') + '">' + escapeHtml(row.Nama_SK_SIASN || '-') + '</div>'
+        : '<span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[10px]">Belum Terupload</span>' +
+          '<div class="text-[11px] text-slate-400 mt-0.5">SK belum diunggah</div>';
+      var timeCell = row.hasSk
+        ? '<div class="text-[11px] text-slate-600">' + escapeHtml(row.Tanggal_Upload_SK_SIASN || '-') + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(row.Diupload_Oleh_SK_SIASN || '-') + '</div>'
+        : '<span class="text-slate-400">-</span>';
+      var actionCell = row.hasSk
+        ? '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(row.Link_SK_SIASN || '').replace(/'/g, '&#39;') + '\', \'' + escapeHtml(row.Nama_SK_SIASN || ('SK_SIASN_' + row.NI_PPPK + '.pdf')).replace(/'/g, '&#39;') + '\')" class="px-2.5 py-1 text-[11px] font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-md">Unduh SK</button>' +
+          '<button type="button" onclick="handleDeleteGasSkSiasn(\'' + safeNi + '\')" class="px-2.5 py-1 text-[11px] font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-md">Hapus</button>'
+        : '<button type="button" onclick="prefillGasSkSiasnQuickUpload(\'' + safeNi + '\')" class="px-2.5 py-1 text-[11px] font-semibold text-[#13293D] bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-md">Upload SK</button>';
+      return '<tr class="hover:bg-slate-50/70 align-top">' +
         '<td class="py-3 px-4"><div class="font-semibold text-slate-900">' + escapeHtml(row.Nama || row.NI_PPPK) + '</div><div class="font-mono text-[11px] text-slate-500">' + escapeHtml(row.NI_PPPK) + '</div></td>' +
+        '<td class="py-3 px-4 whitespace-nowrap">' + perBadge + '</td>' +
         '<td class="py-3 px-4 text-slate-700">' + escapeHtml(row.Unit_Kerja || '-') + '</td>' +
-        '<td class="py-3 px-4"><div class="font-semibold text-emerald-800 truncate max-w-[240px]" title="' + escapeHtml(row.Nama_SK_SIASN || '') + '">' + escapeHtml(row.Nama_SK_SIASN || '-') + '</div></td>' +
-        '<td class="py-3 px-4 text-[11px] text-slate-500"><div>' + escapeHtml(row.Tanggal_Upload_SK_SIASN || '-') + '</div><div>' + escapeHtml(row.Diupload_Oleh_SK_SIASN || '-') + '</div></td>' +
-        '<td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">' +
-          '<button type="button" onclick="downloadRawDriveFile(\'' + escapeHtml(row.Link_SK_SIASN || '') + '\', \'' + escapeHtml(row.Nama_SK_SIASN || ('SK_SIASN_' + row.NI_PPPK + '.pdf')) + '\')" class="px-2.5 py-1 text-[11px] font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-md">Unduh SK</button>' +
-          '<button type="button" onclick="handleDeleteGasSkSiasn(\'' + escapeHtml(row.NI_PPPK) + '\')" class="px-2.5 py-1 text-[11px] font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-md">Hapus</button>' +
-        '</td>' +
+        '<td class="py-3 px-4">' + statusCell + '</td>' +
+        '<td class="py-3 px-4 whitespace-nowrap">' + timeCell + '</td>' +
+        '<td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">' + actionCell + '</td>' +
       '</tr>';
     }).join('');
     renderGasPaginationBar('pag-siasn-list', 'siasnTable', meta, 'renderAdminSkSiasnSection', false);
@@ -23450,43 +24794,90 @@
     return resolveGasTimelineByDate(item, todayYmd);
   }
 
-  function buildGasTimelineHtml(tlCfg, pppkData, isPreview) {
+  function resolveGasTimelineSimulatedState(item, idx, total, simMode) {
+    if (simMode === 'done') return 'selesai';
+    if (simMode === 'start') return idx === 0 ? 'berlangsung' : 'mendatang';
+    if (simMode === 'mid') {
+      var midIdx = Math.floor(total / 2);
+      if (idx < midIdx) return 'selesai';
+      if (idx === midIdx) return 'berlangsung';
+      return 'mendatang';
+    }
+    return resolveGasTimelineStepState(item, null);
+  }
+
+  function getGasTimelinePeriodeLabel(periodeId) {
+    var pid = String(periodeId || 'DEFAULT').trim() || 'DEFAULT';
+    if (pid === 'DEFAULT') return 'Default / Global';
+    var periodes = (APP_STATE.adminData && APP_STATE.adminData.periodes) || [];
+    for (var i = 0; i < periodes.length; i++) {
+      var p = periodes[i];
+      var pId = String((p && (p.ID_Periode || p.Periode_ID || p.id)) || '').trim();
+      if (pId === pid) {
+        var nm = String(p.Nama_Periode || p.nama || pid).trim();
+        return nm || pid;
+      }
+    }
+    return pid;
+  }
+
+  function buildGasTimelineHtml(tlCfg, pppkData, isPreview, previewOpts) {
     var cfg = tlCfg || {};
+    var opts = (isPreview && previewOpts) ? previewOpts : {};
+    var showInactive = Boolean(isPreview && opts.showInactive);
+    var simMode = (isPreview && opts.simMode) ? String(opts.simMode) : 'actual';
+    var highlightId = (isPreview && opts.highlightId) ? String(opts.highlightId) : '';
+    var forceMobile = Boolean(isPreview && opts.viewport === 'mobile');
+
     var rawItems = Array.isArray(cfg.items) ? cfg.items : getDefaultGasTimelineItems();
     var activeItems = rawItems
-      .filter(function (it) { return it && it.aktif !== 'Tidak'; })
+      .filter(function (it) { return it && (showInactive || it.aktif !== 'Tidak'); })
       .sort(function (a, b) { return (Number(a.urutan) || 0) - (Number(b.urutan) || 0); });
 
+    var visibleOnlyItems = activeItems.filter(function (it) { return it.aktif !== 'Tidak'; });
+    var visibleCursor = 0;
     var resolvedList = activeItems.map(function (it) {
+      var isHiddenItem = it.aktif === 'Tidak';
+      var vIdx = isHiddenItem ? -1 : visibleCursor++;
+      var resolved = isPreview
+        ? (isHiddenItem ? 'nonaktif' : resolveGasTimelineSimulatedState(it, vIdx, visibleOnlyItems.length, simMode))
+        : resolveGasTimelineStepState(it, pppkData);
       return {
         item: it,
-        resolved: resolveGasTimelineStepState(it, pppkData)
+        resolved: resolved,
+        isHiddenItem: isHiddenItem
       };
     });
 
-    var completedCount = resolvedList.filter(function (s) { return s.resolved === 'selesai'; }).length;
+    var visibleCount = resolvedList.filter(function (s) { return !s.isHiddenItem; }).length;
+    var completedCount = resolvedList.filter(function (s) { return !s.isHiddenItem && s.resolved === 'selesai'; }).length;
     var activeIdx = -1;
     for (var i = 0; i < resolvedList.length; i++) {
-      if (resolvedList[i].resolved === 'berlangsung') {
+      if (!resolvedList[i].isHiddenItem && resolvedList[i].resolved === 'berlangsung') {
         activeIdx = i;
         break;
       }
     }
-    var pct = resolvedList.length > 0 ? Math.round((completedCount / resolvedList.length) * 100) : 0;
+    var pct = visibleCount > 0 ? Math.round((completedCount / visibleCount) * 100) : 0;
     var judul = String(cfg.judul || '').trim() || 'Timeline Alur & Jadwal Perpanjangan Kontrak PPPK';
     var subjudul = String(cfg.subjudul || '').trim() || 'Pantau tahapan alur dan jadwal resmi proses perpanjangan kontrak PPPK pada periode berjalan.';
-    var periodeBadgeName = (!isPreview && pppkData && pppkData.periode && pppkData.periode.Nama_Periode)
-      ? String(pppkData.periode.Nama_Periode).trim()
-      : '';
+    var periodeBadgeName = '';
+    if (!isPreview && pppkData && pppkData.periode && pppkData.periode.Nama_Periode) {
+      periodeBadgeName = String(pppkData.periode.Nama_Periode).trim();
+    } else if (isPreview && opts.periodeLabel) {
+      periodeBadgeName = String(opts.periodeLabel).trim();
+    }
     var periodeBadgeHtml = periodeBadgeName
       ? '<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 ml-0 sm:ml-2 mt-1 sm:mt-0">' + escapeHtml(periodeBadgeName) + '</span>'
       : '';
-    var isExpanded = APP_STATE.pppkTimelineExpanded !== false;
-    var colsCls = resolvedList.length <= 2
-      ? 'md:grid-cols-2'
-      : (resolvedList.length === 3
-        ? 'md:grid-cols-3'
-        : (resolvedList.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'));
+    var isExpanded = isPreview ? true : (APP_STATE.pppkTimelineExpanded !== false);
+    var colsCls = forceMobile
+      ? 'grid-cols-1'
+      : (resolvedList.length <= 2
+        ? 'md:grid-cols-2'
+        : (resolvedList.length === 3
+          ? 'md:grid-cols-3'
+          : (resolvedList.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5')));
 
     var cardsHtml = '';
     if (isExpanded) {
@@ -23499,22 +24890,39 @@
             var res = entry.resolved;
             var isDone = res === 'selesai';
             var isCur = res === 'berlangsung';
-            var cardCls = isDone
-              ? 'bg-emerald-50/40 border-emerald-200'
-              : (isCur ? 'bg-slate-50 border-[#13293D]/40' : 'bg-white border-slate-200');
-            var nodeCls = isDone
-              ? 'bg-emerald-700 text-white'
-              : (isCur ? 'bg-[#13293D] text-white' : 'bg-white text-slate-400 border border-slate-300');
-            var statusLabel = isDone ? 'Selesai' : (isCur ? 'Sedang Berlangsung' : (isPreview ? 'Mendatang' : 'Belum Dilalui'));
-            var statusTxtCls = isDone ? 'text-emerald-800' : (isCur ? 'text-[#13293D]' : 'text-slate-400');
-            var nodeText = isDone ? '&#10003;' : String(idx + 1);
+            var isInactive = res === 'nonaktif';
+            var isHighlighted = Boolean(highlightId && String(it.id || '') === highlightId);
+            var cardCls = isInactive
+              ? 'bg-slate-50 border-dashed border-slate-300 opacity-70'
+              : (isDone
+                ? 'bg-emerald-50/40 border-emerald-200'
+                : (isCur ? 'bg-slate-50 border-[#13293D]/40' : 'bg-white border-slate-200'));
+            if (isHighlighted) {
+              cardCls += ' ring-2 ring-[#13293D] ring-offset-1';
+            }
+            var nodeCls = isInactive
+              ? 'bg-slate-200 text-slate-500'
+              : (isDone
+                ? 'bg-emerald-700 text-white'
+                : (isCur ? 'bg-[#13293D] text-white' : 'bg-white text-slate-400 border border-slate-300'));
+            var statusLabel = isInactive
+              ? 'Nonaktif (Disembunyikan)'
+              : (isDone ? 'Selesai' : (isCur ? 'Sedang Berlangsung' : (isPreview ? 'Mendatang' : 'Belum Dilalui')));
+            var statusTxtCls = isInactive
+              ? 'text-slate-500'
+              : (isDone ? 'text-emerald-800' : (isCur ? 'text-[#13293D]' : 'text-slate-400'));
+            var nodeText = isDone ? '&#10003;' : String(it.urutan || (idx + 1));
             var titleCls = (isDone || isCur) ? 'text-slate-900' : 'text-slate-500';
             var descTextCls = (isDone || isCur) ? 'text-slate-600' : 'text-slate-400';
             var dateTextCls = (isDone || isCur) ? 'text-slate-500' : 'text-slate-400';
             var descHtml = it.deskripsi
               ? '<p class="text-[11px] leading-relaxed border-t border-slate-200/70 pt-2 ' + descTextCls + '">' + escapeHtml(it.deskripsi) + '</p>'
               : '';
-            return '<div class="rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 ' + cardCls + '">' +
+            var clickAttr = (isPreview && opts.allowCardClick)
+              ? ' onclick="selectGasTimelinePreviewStageById(\'' + escapeHtml(String(it.id || '')).replace(/'/g, '&#39;') + '\')" role="button" tabindex="0"'
+              : '';
+            var cursorCls = (isPreview && opts.allowCardClick) ? ' cursor-pointer hover:border-[#13293D]/60 transition-colors' : '';
+            return '<div' + clickAttr + ' class="rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 ' + cardCls + cursorCls + '">' +
               '<div class="space-y-2">' +
                 '<div class="flex items-center gap-2">' +
                   '<span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold tabular-nums shrink-0 ' + nodeCls + '">' + nodeText + '</span>' +
@@ -23532,7 +24940,7 @@
 
     var activeSummary = activeIdx >= 0
       ? ('Tahap aktif: #' + (activeIdx + 1) + ' ' + resolvedList[activeIdx].item.judul)
-      : (completedCount === resolvedList.length && resolvedList.length > 0 ? 'Seluruh tahapan selesai' : 'Menunggu tahapan berikutnya');
+      : (completedCount === visibleCount && visibleCount > 0 ? 'Seluruh tahapan selesai' : 'Menunggu tahapan berikutnya');
 
     var toggleBtnHtml = isPreview
       ? ''
@@ -23549,8 +24957,8 @@
           '<p class="text-xs text-slate-500 mt-0.5 leading-relaxed">' + escapeHtml(subjudul) + '</p>' +
         '</div>' +
         '<div class="flex items-center gap-3 self-start sm:self-center shrink-0">' +
-          '<div class="text-right">' +
-            '<div class="text-xs font-bold text-slate-900 tabular-nums">' + completedCount + '/' + resolvedList.length + ' Tahap Selesai &middot; <span class="' + (pct > 0 ? 'text-emerald-700' : 'text-slate-500') + '">' + pct + '%</span></div>' +
+          '<div class="' + (forceMobile ? 'text-left' : 'text-right') + '">' +
+            '<div class="text-xs font-bold text-slate-900 tabular-nums">' + completedCount + '/' + visibleCount + ' Tahap Selesai &middot; <span class="' + (pct > 0 ? 'text-emerald-700' : 'text-slate-500') + '">' + pct + '%</span></div>' +
             '<div class="text-[11px] text-slate-500 truncate max-w-[240px]">' + escapeHtml(activeSummary) + '</div>' +
           '</div>' +
           toggleBtnHtml +
@@ -23795,7 +25203,222 @@
     }
     if (previewEl) {
       previewEl.className = 'bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4' + (draft.aktif === 'Tidak' ? ' opacity-55' : '');
-      previewEl.innerHTML = buildGasTimelineHtml(draft, null, true);
+      previewEl.innerHTML = buildGasTimelineHtml(draft, null, true, {
+        periodeLabel: getGasTimelinePeriodeLabel(pid),
+        simMode: 'actual',
+        showInactive: false
+      });
+    }
+    var modalEl = document.getElementById('tl-preview-modal');
+    if (modalEl && !modalEl.classList.contains('hidden')) {
+      renderGasTimelinePreviewModal();
+    }
+  }
+
+  function ensureGasTimelinePreviewState() {
+    if (!APP_STATE.tlPreviewModalState) {
+      APP_STATE.tlPreviewModalState = {
+        simMode: 'actual',
+        viewport: 'desktop',
+        showInactive: false,
+        selectedIdx: null
+      };
+    }
+    return APP_STATE.tlPreviewModalState;
+  }
+
+  function openGasTimelinePreviewModal(stageIdx) {
+    var draft = syncGasTimelineHeaderFromDom();
+    var st = ensureGasTimelinePreviewState();
+    if (typeof stageIdx === 'number' && stageIdx >= 0 && stageIdx < draft.items.length) {
+      st.selectedIdx = stageIdx;
+      if (draft.items[stageIdx].aktif === 'Tidak') {
+        st.showInactive = true;
+      }
+    } else {
+      st.selectedIdx = null;
+    }
+    var modal = document.getElementById('tl-preview-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    renderGasTimelinePreviewModal();
+    if (!APP_STATE._tlPreviewEscBound) {
+      APP_STATE._tlPreviewEscBound = true;
+      document.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Escape') {
+          var m = document.getElementById('tl-preview-modal');
+          if (m && !m.classList.contains('hidden')) {
+            closeGasTimelinePreviewModal();
+          }
+        }
+      });
+    }
+  }
+
+  function closeGasTimelinePreviewModal() {
+    var modal = document.getElementById('tl-preview-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function setGasTimelinePreviewSim(simMode) {
+    var st = ensureGasTimelinePreviewState();
+    st.simMode = simMode || 'actual';
+    renderGasTimelinePreviewModal();
+  }
+
+  function setGasTimelinePreviewViewport(vp) {
+    var st = ensureGasTimelinePreviewState();
+    st.viewport = vp === 'mobile' ? 'mobile' : 'desktop';
+    renderGasTimelinePreviewModal();
+  }
+
+  function toggleGasTimelinePreviewInactive(checked) {
+    var st = ensureGasTimelinePreviewState();
+    st.showInactive = Boolean(checked);
+    renderGasTimelinePreviewModal();
+  }
+
+  function selectGasTimelinePreviewStageById(stageId) {
+    var draft = ensureGasTimelineDraft(false);
+    var st = ensureGasTimelinePreviewState();
+    var foundIdx = null;
+    for (var i = 0; i < draft.items.length; i++) {
+      if (String(draft.items[i].id || '') === String(stageId || '')) {
+        foundIdx = i;
+        break;
+      }
+    }
+    st.selectedIdx = foundIdx;
+    renderGasTimelinePreviewModal();
+  }
+
+  function navigateGasTimelinePreviewStage(dir) {
+    var draft = ensureGasTimelineDraft(false);
+    if (!draft.items.length) return;
+    var st = ensureGasTimelinePreviewState();
+    var nextIdx = st.selectedIdx === null ? 0 : (st.selectedIdx + dir);
+    if (nextIdx < 0) nextIdx = draft.items.length - 1;
+    if (nextIdx >= draft.items.length) nextIdx = 0;
+    st.selectedIdx = nextIdx;
+    if (draft.items[nextIdx].aktif === 'Tidak') st.showInactive = true;
+    renderGasTimelinePreviewModal();
+  }
+
+  function editGasTimelineStepFromPreview(idx) {
+    closeGasTimelinePreviewModal();
+    editGasTimelineStep(idx);
+    var formTitle = document.getElementById('tl-form-title');
+    if (formTitle && formTitle.scrollIntoView) {
+      formTitle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function renderGasTimelinePreviewModal() {
+    var draft = syncGasTimelineHeaderFromDom();
+    var pid = getSelectedGasTimelinePeriodeId();
+    var st = ensureGasTimelinePreviewState();
+    var periodeLabel = getGasTimelinePeriodeLabel(pid);
+
+    var pBadge = document.getElementById('tl-modal-periode-badge');
+    if (pBadge) pBadge.textContent = periodeLabel;
+
+    var dBadge = document.getElementById('tl-modal-dirty-badge');
+    if (dBadge) {
+      if (draft.dirty) dBadge.classList.remove('hidden');
+      else dBadge.classList.add('hidden');
+    }
+
+    var simBtns = document.querySelectorAll('#tl-modal-sim-group button[data-sim]');
+    for (var s = 0; s < simBtns.length; s++) {
+      var isActSim = simBtns[s].getAttribute('data-sim') === st.simMode;
+      simBtns[s].className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ' +
+        (isActSim ? 'bg-[#13293D] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70');
+    }
+
+    var vpBtns = document.querySelectorAll('#tl-modal-vp-group button[data-vp]');
+    for (var v = 0; v < vpBtns.length; v++) {
+      var isActVp = vpBtns[v].getAttribute('data-vp') === st.viewport;
+      vpBtns[v].className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ' +
+        (isActVp ? 'bg-[#13293D] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70');
+    }
+
+    var inactiveChk = document.getElementById('tl-modal-show-inactive');
+    if (inactiveChk) inactiveChk.checked = Boolean(st.showInactive);
+
+    var alertEl = document.getElementById('tl-modal-global-alert');
+    if (alertEl) {
+      if (draft.aktif === 'Tidak') alertEl.classList.remove('hidden');
+      else alertEl.classList.add('hidden');
+    }
+
+    var vpWrap = document.getElementById('tl-modal-viewport-wrap');
+    if (vpWrap) {
+      vpWrap.className = st.viewport === 'mobile'
+        ? 'mx-auto w-full max-w-[400px] transition-all duration-200'
+        : 'mx-auto w-full transition-all duration-200';
+    }
+
+    var selectedItem = (st.selectedIdx !== null && draft.items[st.selectedIdx]) ? draft.items[st.selectedIdx] : null;
+    if (st.selectedIdx !== null && !selectedItem) {
+      st.selectedIdx = null;
+    }
+
+    var detailEl = document.getElementById('tl-modal-stage-detail');
+    if (detailEl) {
+      if (!selectedItem) {
+        detailEl.classList.add('hidden');
+        detailEl.innerHTML = '';
+      } else {
+        var sIdx = st.selectedIdx;
+        var modeTxt = selectedItem.statusMode === 'selesai'
+          ? 'Manual: Selesai'
+          : (selectedItem.statusMode === 'berlangsung'
+            ? 'Manual: Berlangsung'
+            : (selectedItem.statusMode === 'mendatang' ? 'Manual: Mendatang' : 'Otomatis (Progres & Tanggal)'));
+        var visTxt = selectedItem.aktif === 'Tidak' ? 'Nonaktif (Disembunyikan dari PPPK)' : 'Aktif (Ditampilkan ke PPPK)';
+        var visCls = selectedItem.aktif === 'Tidak' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+        detailEl.innerHTML =
+          '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">' +
+            '<div class="space-y-1.5 min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="inline-flex items-center px-2 py-0.5 rounded bg-[#13293D] text-white text-[11px] font-bold tabular-nums">Tahap #' + (sIdx + 1) + '</span>' +
+                '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ' + visCls + '">' + visTxt + '</span>' +
+                '<span class="text-[11px] font-mono text-slate-500">Kode: ' + escapeHtml(selectedItem.kodeTahap || 'UMUM') + '</span>' +
+              '</div>' +
+              '<div class="text-sm font-bold text-slate-900">' + escapeHtml(selectedItem.judul || '-') + '</div>' +
+              '<div class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(selectedItem.deskripsi || 'Belum ada deskripsi panduan untuk tahap ini.') + '</div>' +
+              '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 pt-1">' +
+                '<span>Jadwal: <strong class="font-mono text-slate-800">' + escapeHtml(formatGasTimelineDateRange(selectedItem.tanggalMulai, selectedItem.tanggalSelesai)) + '</strong></span>' +
+                '<span>Mode Status: <strong class="text-slate-800">' + escapeHtml(modeTxt) + '</strong></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+              '<button type="button" onclick="navigateGasTimelinePreviewStage(-1)" class="px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg" title="Tahap sebelumnya">&larr; Sebelumnya</button>' +
+              '<button type="button" onclick="navigateGasTimelinePreviewStage(1)" class="px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg" title="Tahap berikutnya">Berikutnya &rarr;</button>' +
+              '<button type="button" onclick="editGasTimelineStepFromPreview(' + sIdx + ')" class="px-2.5 py-1.5 text-[11px] font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg">Ubah Tahap</button>' +
+            '</div>' +
+          '</div>';
+        detailEl.classList.remove('hidden');
+      }
+    }
+
+    var bodyEl = document.getElementById('tl-modal-preview-body');
+    if (bodyEl) {
+      bodyEl.innerHTML = buildGasTimelineHtml(draft, null, true, {
+        periodeLabel: periodeLabel,
+        simMode: st.simMode,
+        showInactive: st.showInactive,
+        viewport: st.viewport,
+        highlightId: selectedItem ? String(selectedItem.id || '') : '',
+        allowCardClick: true
+      });
+    }
+
+    var activeCnt = draft.items.filter(function (it) { return it && it.aktif !== 'Tidak'; }).length;
+    var inactiveCnt = draft.items.length - activeCnt;
+    var metaEl = document.getElementById('tl-modal-footer-meta');
+    if (metaEl) {
+      metaEl.textContent = 'Menampilkan ' + activeCnt + ' tahap aktif' + (inactiveCnt > 0 ? (' · ' + inactiveCnt + ' nonaktif') : '') + ' · Klik kartu tahap untuk melihat detail.';
     }
   }
 
@@ -23840,6 +25463,12 @@
     if (headingEl) {
       headingEl.textContent = 'Daftar Tahapan Timeline (' + draft.items.length + ' Tahap)' + (pid !== 'DEFAULT' ? ' — ' + pid : ' — Default/Global');
     }
+    var activeCountBadge = document.getElementById('tl-active-count-badge');
+    if (activeCountBadge) {
+      var actCnt = draft.items.filter(function (x) { return x && x.aktif !== 'Tidak'; }).length;
+      var inactCnt = draft.items.length - actCnt;
+      activeCountBadge.textContent = actCnt + ' Aktif' + (inactCnt > 0 ? (' · ' + inactCnt + ' Nonaktif') : '');
+    }
 
     var tbody = document.getElementById('tl-admin-tbody');
     if (tbody) {
@@ -23877,6 +25506,7 @@
               '</button>' +
             '</td>' +
             '<td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">' +
+              '<button type="button" onclick="openGasTimelinePreviewModal(' + idx + ')" class="px-2.5 py-1 text-[11px] font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-md">Preview</button>' +
               '<button type="button" onclick="editGasTimelineStep(' + idx + ')" class="px-2.5 py-1 text-[11px] font-semibold text-[#13293D] bg-slate-100 hover:bg-slate-200 rounded-md">Ubah</button>' +
               '<button type="button" onclick="deleteGasTimelineStep(' + idx + ')" class="px-2.5 py-1 text-[11px] font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-md">Hapus</button>' +
             '</td>' +
