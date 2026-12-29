@@ -1743,9 +1743,9 @@
               <div class="font-bold text-slate-900">3. NIP PPPK Diperpanjang</div>
               <div id="opd-step-status-nip" class="text-[11px] text-amber-800 mt-0.5">Belum ada NIP diinput (Wajib)</div>
             </div>
-            <div id="opd-step-card-tidak" class="p-3.5 rounded-lg border border-amber-200 bg-amber-50/70">
-              <div class="font-bold text-slate-900">4. Tidak Diperpanjang <span class="text-red-600">*</span></div>
-              <div id="opd-step-status-tidak" class="text-[11px] text-amber-800 mt-0.5">Belum diisi / konfirmasi (Wajib)</div>
+            <div id="opd-step-card-tidak" class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/70">
+              <div class="font-bold text-slate-900">4. Tidak Diperpanjang <span class="text-slate-500 font-normal">(Opsional)</span></div>
+              <div id="opd-step-status-tidak" class="text-[11px] text-slate-600 mt-0.5">Opsional (kosongkan bila tidak ada)</div>
             </div>
           </div>
 
@@ -1805,10 +1805,10 @@
               <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
                   <label class="font-bold text-slate-900 text-xs">
-                    Daftar PPPK yang Tidak Diperpanjang <span class="text-red-600">*</span>
+                    Daftar PPPK yang Tidak Diperpanjang <span class="text-slate-500 font-normal">(Opsional)</span>
                   </label>
                   <p class="text-[11px] text-slate-500 mt-0.5">
-                    Wajib mencatat setiap PPPK naungan yang tidak diusulkan perpanjangan beserta <strong>Alasan</strong> dan <strong>Keterangan</strong> jelasnya. Centang <strong>Nihil</strong> apabila seluruh PPPK diusulkan diperpanjang.
+                    Opsional &mdash; catat PPPK naungan yang tidak diusulkan perpanjangan beserta <strong>Alasan</strong> dan <strong>Keterangan</strong> jelasnya. Anda dapat mencentang <strong>Nihil</strong> atau membiarkan bagian ini kosong apabila tidak ada.
                   </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1857,7 +1857,7 @@
                   <tbody id="opd-tidak-list-body" class="divide-y divide-slate-100">
                     <tr>
                       <td colspan="5" class="py-4 px-3 text-center text-slate-500">
-                        Belum ada pegawai ditambahkan. Klik <strong>+ Tambah Pegawai</strong> / <strong>Isi Otomatis Sisa ASN Aktif</strong>, atau centang <strong>Nihil</strong> bila semua diperpanjang.
+                        Opsional &mdash; belum ada pegawai ditambahkan. Biarkan kosong, centang <strong>Nihil</strong>, atau klik <strong>+ Tambah Pegawai</strong> / <strong>Isi Otomatis Sisa ASN Aktif</strong> bila ada pegawai yang tidak diperpanjang.
                       </td>
                     </tr>
                   </tbody>
@@ -12408,7 +12408,7 @@
       return { ok: true, status: 'NIHIL', total: 0, valid: 0, invalid: 0, overlaps: [] };
     }
     if (rows.length === 0) {
-      return { ok: false, status: '', total: 0, valid: 0, invalid: 0, overlaps: [] };
+      return { ok: true, status: '', total: 0, valid: 0, invalid: 0, overlaps: [] };
     }
     var extSet = {};
     (diperpanjangNis || []).forEach(function (n) { extSet[n] = true; });
@@ -12656,7 +12656,7 @@
     var rows = Array.isArray(APP_STATE._opdTidakDiperpanjangRows) ? APP_STATE._opdTidakDiperpanjangRows : [];
     if (rows.length === 0) {
       updateOpdTidakOverlapBanner_([]);
-      tbody.innerHTML = '<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500">Belum ada pegawai ditambahkan. Klik <strong>+ Tambah Pegawai</strong> / <strong>Isi Otomatis Sisa ASN Aktif</strong>, atau centang <strong>Nihil</strong> bila semua diperpanjang.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500">Opsional &mdash; belum ada pegawai ditambahkan. Biarkan kosong, centang <strong>Nihil</strong>, atau klik <strong>+ Tambah Pegawai</strong> / <strong>Isi Otomatis Sisa ASN Aktif</strong> bila ada pegawai yang tidak diperpanjang.</td></tr>';
       return;
     }
 
@@ -12937,15 +12937,21 @@
     if (tCard && tStat) {
       var extArr = parseGasOpdNipList((document.getElementById('opd-nip-textarea') || {}).value);
       var td = getOpdTidakSummaryState_(extArr);
-      tCard.className = td.ok ? 'p-3.5 rounded-lg border border-emerald-200 bg-emerald-50/70' : 'p-3.5 rounded-lg border border-amber-200 bg-amber-50/70';
-      tStat.className = td.ok ? 'text-[11px] text-emerald-800 mt-0.5 font-semibold' : 'text-[11px] text-amber-800 mt-0.5';
       if (td.status === 'NIHIL') {
+        tCard.className = 'p-3.5 rounded-lg border border-emerald-200 bg-emerald-50/70';
+        tStat.className = 'text-[11px] text-emerald-800 mt-0.5 font-semibold';
         tStat.textContent = 'Nihil (semua diperpanjang)';
       } else if (td.total === 0) {
-        tStat.textContent = 'Belum diisi / konfirmasi (Wajib)';
+        tCard.className = 'p-3.5 rounded-lg border border-slate-200 bg-slate-50/70';
+        tStat.className = 'text-[11px] text-slate-600 mt-0.5';
+        tStat.textContent = 'Opsional (kosongkan bila tidak ada)';
       } else if (td.ok) {
+        tCard.className = 'p-3.5 rounded-lg border border-emerald-200 bg-emerald-50/70';
+        tStat.className = 'text-[11px] text-emerald-800 mt-0.5 font-semibold';
         tStat.textContent = td.valid + ' pegawai lengkap';
       } else {
+        tCard.className = 'p-3.5 rounded-lg border border-amber-200 bg-amber-50/70';
+        tStat.className = 'text-[11px] text-amber-800 mt-0.5';
         tStat.textContent = td.valid + '/' + td.total + ' lengkap (' + td.invalid + ' belum valid)';
       }
     }
@@ -13033,14 +13039,6 @@
     }
 
     var tdState = getOpdTidakSummaryState_(nis);
-    if (tdState.status === '') {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Daftar Tidak Diperpanjang Wajib Diisi',
-        text: 'Tambahkan pegawai yang tidak diperpanjang beserta alasan dan keterangannya, atau centang "Nihil" bila seluruh PPPK diperpanjang.'
-      });
-      return;
-    }
     if (tdState.status === 'ADA' && !tdState.ok) {
       var errMsg = tdState.overlaps.length > 0
         ? ('Terdapat NI PPPK yang masuk kedua daftar sekaligus: ' + tdState.overlaps.join(', ') + '.')
@@ -13049,9 +13047,8 @@
       return;
     }
 
-    var payloadTidakList = tdState.status === 'NIHIL'
-      ? []
-      : (APP_STATE._opdTidakDiperpanjangRows || []).map(function (r) {
+    var payloadTidakList = tdState.status === 'ADA'
+      ? (APP_STATE._opdTidakDiperpanjangRows || []).map(function (r) {
           return {
             niPppk: String((r && r.niPppk) || '').replace(/\s+/g, '').trim(),
             nama: String((r && r.nama) || '').trim(),
@@ -13059,7 +13056,8 @@
             alasan: String((r && r.alasan) || '').trim(),
             keterangan: String((r && r.keterangan) || '').trim()
           };
-        });
+        })
+      : [];
 
     showLoading('Mengunggah Pengantar, SPTJM & menyinkronkan daftar NIP...');
     var pPromise = pFile
@@ -13083,9 +13081,12 @@
       .then(function (res) {
         APP_STATE._opdTidakLoadedKey = null;
         APP_STATE.activeAdminTab = 'dashboard-lengkap';
+        var tdCountRes = res.tidakDiperpanjangCount || payloadTidakList.length;
         var tdInfoText = (res.statusTidakDiperpanjang === 'NIHIL')
           ? 'Daftar tidak diperpanjang: Nihil.'
-          : ('Daftar tidak diperpanjang: ' + (res.tidakDiperpanjangCount || payloadTidakList.length) + ' pegawai.');
+          : (tdCountRes > 0
+              ? ('Daftar tidak diperpanjang: ' + tdCountRes + ' pegawai.')
+              : 'Daftar tidak diperpanjang: tidak diisi (opsional).');
         Swal.fire({
           icon: 'success',
           title: 'Usulan Awal OPD Terkirim ke Admin BKPSDM',
