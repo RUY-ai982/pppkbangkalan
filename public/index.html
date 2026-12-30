@@ -777,6 +777,20 @@
                 Sistem otomatis memvalidasi status nominasi Anda serta jadwal aktif periode usul. Pengisian Alamat Domisili dilakukan setelah masuk ke portal pegawai.
               </p>
             </div>
+            <label
+              for="input-pppk-self-confirm"
+              class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-slate-50/80 hover:bg-slate-50 cursor-pointer transition-colors"
+            >
+              <input
+                id="input-pppk-self-confirm"
+                type="checkbox"
+                required
+                class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#13293D] focus:ring-[#13293D] cursor-pointer"
+              />
+              <span class="text-xs leading-relaxed text-slate-700 select-none">
+                Saya menyatakan dengan sadar bahwa yang login menggunakan NI PPPK ini adalah <strong class="font-semibold text-slate-900">benar-benar diri saya yang bersangkutan</strong>, bukan pihak lain.
+              </span>
+            </label>
             <button
               type="submit"
               class="w-full py-2.5 px-4 bg-[#13293D] hover:bg-[#1b3a56] text-white text-sm font-semibold rounded-lg transition-colors"
@@ -8806,8 +8820,20 @@
   function submitLoginPPPK(e) {
     e.preventDefault();
     var ni = document.getElementById('input-ni-pppk').value.trim();
+    var selfConfirmEl = document.getElementById('input-pppk-self-confirm');
+    var isSelfConfirmed = Boolean(selfConfirmEl && selfConfirmEl.checked);
+    if (!isSelfConfirmed) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Pernyataan Wajib Dicentang',
+        text: 'Centang pernyataan bahwa yang login adalah benar-benar diri Anda yang bersangkutan terlebih dahulu.',
+        confirmButtonColor: '#13293D'
+      });
+      if (selfConfirmEl) selfConfirmEl.focus();
+      return;
+    }
     showLoading('Memverifikasi NI PPPK...');
-    gasCall('loginPPPK', [ni], { retries: 1 })
+    gasCall('loginPPPK', [ni, '', true], { retries: 1 })
       .then(function (res) {
         Swal.close();
         APP_STATE.token = res.token;
@@ -8946,6 +8972,8 @@
       tabEl.classList.add('hidden');
     });
     document.getElementById('view-login').classList.remove('hidden');
+    var selfConfirmLogout = document.getElementById('input-pppk-self-confirm');
+    if (selfConfirmLogout) selfConfirmLogout.checked = false;
     document.getElementById('header-user-area').classList.add('hidden');
     document.getElementById('header-user-area').classList.remove('flex');
     var acctBtnLogout = document.getElementById('btn-admin-akun-profil');
